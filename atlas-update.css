@@ -1,0 +1,45 @@
+/* ATLAS update layer */
+.stop-generation {
+  display: none;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border: 1px solid #555;
+  border-radius: 50%;
+  background: #171717;
+  color: #f5f5f5;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .18s, transform .18s;
+}
+.stop-generation:hover { background: #303030; transform: scale(1.04); }
+.typing-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 145px;
+  color: #c9c9c9;
+}
+.typing-label { color: #aaa; font-size: 11px; }
+.typing-dots { display: inline-flex; align-items: center; gap: 4px; height: 14px; }
+.typing-dots i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f0a36b;
+  opacity: .35;
+  animation: atlasTyping 1.05s infinite ease-in-out;
+}
+.typing-dots i:nth-child(2) { animation-delay: .15s; }
+.typing-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes atlasTyping {
+  0%, 60%, 100% { transform: translateY(0); opacity: .35; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+.message-mark { color: #f1a06b; }
+.brand-icon { object-fit: contain; border-radius: 8px; }
+.hero-mark img { filter: none !important; object-fit: contain; border-radius: 13px; }
+@media (prefers-reduced-motion: reduce) {
+  .typing-dots i { animation: none; opacity: .8; }
+}
