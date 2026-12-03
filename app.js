@@ -77,7 +77,7 @@ function renderMessages(){
   if(m.role==="assistant"){
    const mark=document.createElement("div");
    mark.className="message-mark";
-   mark.textContent="N";
+   mark.textContent="A";
    row.appendChild(mark);
   }
 
