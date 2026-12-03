@@ -19,3 +19,16 @@ body{overflow:hidden}button,input,select,textarea{font:inherit}button{ -webkit-t
 @keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:740px){.sidebar{position:fixed;inset:0 auto 0 0;width:270px;transform:translateX(-105%);box-shadow:20px 0 50px #0009}.sidebar.open{transform:translateX(0)}[dir="rtl"] .sidebar{inset:0 0 0 auto;transform:translateX(105%)}[dir="rtl"] .sidebar.open{transform:translateX(0)}.mobile-only,.menu-btn{display:block}.topbar{height:54px;flex-basis:54px;padding:0 13px}.top-left-note{display:none}.mobile-brand{display:block;margin-right:auto;margin-left:12px;font-size:12px;letter-spacing:1.4px;font-weight:700}.mobile-brand span{color:#777}.top-actions{gap:10px}.welcome{padding:15px 0 20px}.hero-mark{width:57px;height:57px;margin-bottom:19px}.hero-mark img{width:47px;height:47px}.welcome h1{font-size:34px}.welcome-copy{font-size:10px;margin-bottom:22px}.suggestion-grid{gap:7px}.suggestion{min-height:55px;padding:8px 9px;gap:7px}.suggestion b{font-size:10px}.suggestion small{font-size:8px}.suggestion-icon{font-size:16px;width:18px}.composer-wrap{padding:5px 10px 7px}.composer{min-height:52px}.send-button{width:37px;height:37px;flex-basis:37px}.composer-bottom{font-size:7px}.mobile-nav{height:61px;flex:0 0 61px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #202020;background:#030303;padding:4px 4px 2px}.mobile-nav-item{border:0;background:transparent;color:#777;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}.mobile-nav-item span{font-size:20px}.mobile-nav-item small{font-size:8px}.mobile-nav-item.active{color:#fff}.content-page{padding:25px 15px}.page-heading h1{font-size:26px}.feature-grid{grid-template-columns:1fr 1fr}.feature-card{min-height:104px;padding:12px}.settings-card{padding:0 11px}.setting-row{min-height:65px}.messages{padding-top:14px}.overlay.show{display:block;position:fixed;inset:0;background:#0009;z-index:15}}
 @media(max-width:360px){.suggestion{gap:5px;padding:7px}.suggestion small{font-size:7px}.welcome h1{font-size:30px}}
+
+
+/* ATLAS identity and response state */
+.brand-icon{filter:none;width:28px;height:28px;object-fit:contain}
+.hero-mark img{filter:none;width:54px;height:54px;object-fit:contain}
+.stop-button{color:#f0a08b;border-color:#754638}
+.stop-button[hidden]{display:none}
+.thinking-bubble{color:#bdbdbd}
+.thinking-dots{display:inline-flex;gap:4px;margin-inline-start:7px;vertical-align:middle}
+.thinking-dots i{width:5px;height:5px;border-radius:50%;background:#d6a18d;animation:atlasPulse 1s infinite ease-in-out}
+.thinking-dots i:nth-child(2){animation-delay:.16s}
+.thinking-dots i:nth-child(3){animation-delay:.32s}
+@keyframes atlasPulse{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
