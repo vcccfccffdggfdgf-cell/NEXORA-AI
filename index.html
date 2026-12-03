@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
-<title>NEXORA — AI Workspace</title>
+<title>ATLAS — AI Workspace</title>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="styles.css">
@@ -16,7 +16,7 @@
 <div class="app">
   <aside class="sidebar" id="sidebar">
     <div class="brand-row">
-      <a class="brand" href="#" data-page="home"><img src="icon.svg" alt="" class="brand-icon"><span>NEXORA</span><small>AI</small></a>
+      <a class="brand" href="#" data-page="home"><img src="mark.svg" alt="" class="brand-icon"><span>ATLAS</span><small>AI</small></a>
       <button class="icon-btn close-sidebar mobile-only" id="closeSidebar" aria-label="Close">×</button>
     </div>
     <button class="new-chat" id="newChat"><span>＋</span><span data-i18n="newChat">New chat</span></button>
@@ -30,7 +30,7 @@
     <div class="side-section-label recent-label" data-i18n="recent">RECENT CONVERSATIONS</div>
     <div class="recent-list" id="recentList"></div>
     <div class="sidebar-footer">
-      <div class="account-row"><div class="account-avatar">N</div><div><b>NEXORA</b><small data-i18n="personalWorkspace">Personal workspace</small></div><span class="account-dots">···</span></div>
+      <div class="account-row"><div class="account-avatar">N</div><div><b>ATLAS</b><small data-i18n="personalWorkspace">Personal workspace</small></div><span class="account-dots">···</span></div>
       <div class="sidebar-tagline" data-i18n="tagline">Intelligence, refined.</div>
     </div>
   </aside>
@@ -38,7 +38,7 @@
   <main class="main">
     <header class="topbar">
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-      <div class="mobile-brand">NEXORA <span>AI</span></div>
+      <div class="mobile-brand">ATLAS <span>AI</span></div>
       <div class="top-left-note" data-i18n="workspaceTitle">AI WORKSPACE</div>
       <div class="top-actions">
         <button class="icon-btn" id="topSearch" title="Search" aria-label="Search">⌕</button>
@@ -48,7 +48,7 @@
 
     <section class="page active" id="homePage">
       <div class="welcome" id="welcome">
-        <div class="hero-mark"><img src="icon.svg" alt="NEXORA logo"></div>
+        <div class="hero-mark"><img src="mark.svg" alt="ATLAS logo"></div>
         <div class="eyebrow" data-i18n="eyebrow">A CLEARER WAY TO THINK</div>
         <h1 data-i18n="greeting">What would you like<br><em>to explore?</em></h1>
         <p class="welcome-copy" data-i18n="welcomeCopy">A thoughtful space to ask, create, learn and get things done.</p>
@@ -76,11 +76,11 @@
         <button class="feature-card" data-prompt-en="Help me review and improve this code." data-prompt-ar="ساعدني في مراجعة هذا الكود وتحسينه." data-prompt-fr="Aide-moi à réviser et améliorer ce code."><span>‹/›</span><b data-i18n="programming">Programming</b><small data-i18n="programmingDesc">Understand, write and debug code</small></button>
         <button class="feature-card" data-prompt-en="Help me write a clear and polished text." data-prompt-ar="ساعدني في كتابة نص واضح ومنسق." data-prompt-fr="Aide-moi à rédiger un texte clair et soigné."><span>▤</span><b data-i18n="writing">Writing</b><small data-i18n="writingDesc">Draft, rewrite and improve text</small></button>
       </div>
-      <div class="feature-note"><b data-i18n="inspiredBy">Inspired by modern AI workspaces</b><p data-i18n="inspiredCopy">NEXORA brings together a clean chat experience, saved conversations, writing and coding shortcuts, and a focused workspace. External AI models and live web search can be connected in a later version.</p></div>
+      <div class="feature-note"><b data-i18n="inspiredBy">Inspired by modern AI workspaces</b><p data-i18n="inspiredCopy">ATLAS brings together a clean chat experience, saved conversations, writing and coding shortcuts, and a focused workspace. External AI models and live web search can be connected in a later version.</p></div>
     </section>
 
     <section class="page content-page" id="settingsPage">
-      <div class="page-heading"><div class="eyebrow" data-i18n="preferences">PREFERENCES</div><h1 data-i18n="settingsTitle">Settings</h1><p data-i18n="settingsCopy">Configure your NEXORA workspace.</p></div>
+      <div class="page-heading"><div class="eyebrow" data-i18n="preferences">PREFERENCES</div><h1 data-i18n="settingsTitle">Settings</h1><p data-i18n="settingsCopy">Configure your ATLAS workspace.</p></div>
       <div class="settings-card">
         <div class="setting-row"><div><b data-i18n="language">Language</b><small data-i18n="languageDesc">Change the interface language.</small></div><select id="languageSelect"><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option></select></div>
         <div class="setting-row"><div><b data-i18n="appearance">Appearance</b><small data-i18n="appearanceDesc">A minimal black interface.</small></div><span class="setting-value" data-i18n="blackTheme">Black / White</span></div>
@@ -102,12 +102,13 @@
         </select>
         <span class="tool-spacer"></span>
         <button class="tool-button" id="voiceButton" title="Voice input" aria-label="Voice input">♩</button>
+        <button class="tool-button stop-button" id="stopButton" title="Stop response" aria-label="Stop response" hidden>■</button>
       </div>
       <form class="composer" id="chatForm">
-        <textarea id="messageInput" rows="1" data-i18n-placeholder="messagePlaceholder" placeholder="Message NEXORA..." aria-label="Message NEXORA"></textarea>
+        <textarea id="messageInput" rows="1" data-i18n-placeholder="messagePlaceholder" placeholder="Message ATLAS..." aria-label="Message ATLAS"></textarea>
         <button class="send-button" type="submit" aria-label="Send">↑</button>
       </form>
-      <div class="composer-bottom"><span id="attachmentLabel"></span><span data-i18n="disclaimer">NEXORA may make mistakes. Verify important information.</span></div>
+      <div class="composer-bottom"><span id="attachmentLabel"></span><span data-i18n="disclaimer">ATLAS may make mistakes. Verify important information.</span></div>
     </div>
 
     <nav class="mobile-nav">
