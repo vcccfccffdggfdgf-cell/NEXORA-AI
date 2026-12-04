@@ -46,11 +46,22 @@ async function askGemini(apiKey, model, message) {
     }
   );
 
-  const data = await response.json();
+  const rawResponse = await response.text();
+  let data = {};
+  try {
+    data = rawResponse ? JSON.parse(rawResponse) : {};
+  } catch {
+    data = {};
+  }
 
   if (!response.ok) {
+    const details =
+      data.error?.message ||
+      data.message ||
+      rawResponse.slice(0, 500) ||
+      "No error details were returned by Gemini.";
     const error = new Error(
-      data.error?.message || "Gemini request failed."
+      `Gemini API HTTP ${response.status}: ${details}`
     );
     error.status = response.status;
     throw error;
