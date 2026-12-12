@@ -1,4 +1,4 @@
-const CACHE="atlas-v3";
+const CACHE="atlas-violet-v4";
 const ASSETS=["./","./index.html","./styles.css","./app.js","./icon.svg","./mark.svg","./manifest.webmanifest"];
 
 self.addEventListener("install",event=>{
