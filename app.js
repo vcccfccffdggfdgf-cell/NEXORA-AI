@@ -288,3 +288,13 @@ applyLanguage(currentLang);
 renderRecent();
 renderMessages();
     
+
+
+// Register the ATLAS service worker so the installed PWA can cache and update its app shell.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+      console.warn("ATLAS offline support could not be enabled:", error);
+    });
+  });
+}
