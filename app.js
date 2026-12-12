@@ -10,6 +10,34 @@ ar:{newChat:"محادثة جديدة",workspace:"مساحة العمل",home:"ا
 fr:{newChat:"Nouvelle discussion",workspace:"ESPACE DE TRAVAIL",home:"Accueil",history:"Historique",discover:"Découvrir",settings:"Paramètres",recent:"DISCUSSIONS RÉCENTES",personalWorkspace:"Espace personnel",tagline:"L’intelligence, avec précision.",workspaceTitle:"ESPACE IA",eyebrow:"UNE FAÇON PLUS CLAIRE DE PENSER",greeting:"Que souhaitez-vous<br><em>explorer ?</em>",welcomeCopy:"Un espace pour poser des questions, créer, apprendre et avancer.",learn:"Apprendre",learnDesc:"Comprendre quelque chose",create:"Créer",createDesc:"Transformer une idée en plan",code:"Coder",codeDesc:"Créer et résoudre",plan:"Organiser",planDesc:"Structurer votre journée",historyTitle:"Historique des discussions",historyCopy:"Vos discussions précédentes, enregistrées sur cet appareil.",searchConversations:"Rechercher des discussions...",exportAll:"Tout exporter",discoverTitle:"Explorer les possibilités",discoverCopy:"Choisissez un point de départ.",research:"Recherche et apprentissage",researchDesc:"Comprendre des sujets et explorer des idées",brainstorm:"Brainstorming",brainstormDesc:"Générer et développer des idées",programming:"Programmation",programmingDesc:"Comprendre, écrire et corriger du code",writing:"Rédaction",writingDesc:"Rédiger, reformuler et améliorer",inspiredBy:"Inspiré des espaces IA modernes",inspiredCopy:"ATLAS réunit une interface de discussion claire, un historique enregistré et des raccourcis pour l’écriture et le code. Des modèles IA externes et la recherche web pourront être connectés ultérieurement.",preferences:"PRÉFÉRENCES",settingsTitle:"Paramètres",settingsCopy:"Configurez votre espace ATLAS.",language:"Langue",languageDesc:"Changer la langue de l’interface.",appearance:"Apparence",appearanceDesc:"Une interface noire minimaliste.",blackTheme:"Noir / Blanc",privacy:"Stockage des discussions",privacyDesc:"Les discussions restent dans ce navigateur sur cet appareil.",localStorage:"Local",aiProvider:"Connexion IA",aiProviderDesc:"Gemini est connecté via Netlify.",notConnected:"Connexion Gemini",clearChats:"Supprimer toutes les discussions",generalMode:"Général",creativeMode:"Créatif",reasoningMode:"Raisonnement",codingMode:"Code",messagePlaceholder:"Écrivez à ATLAS...",disclaimer:"ATLAS peut se tromper. Vérifiez les informations importantes.",noChats:"Aucune discussion pour le moment.",noResults:"Aucune discussion correspondante.",saved:"Enregistré sur cet appareil.",attachUnsupported:"Fichier sélectionné. La lecture du contenu des fichiers n’est pas encore activée.",voiceUnsupported:"La saisie vocale n’est pas prise en charge par ce navigateur.",voiceListening:"Écoute en cours… parlez maintenant.",confirmClear:"Supprimer toutes les discussions enregistrées dans ce navigateur ?",deleted:"Toutes les discussions ont été supprimées.",exported:"Export des discussions préparé.",aiNotice:"Connexion à Gemini...",file:"Fichier",thinking:"ATLAS réfléchit…"}
 };
 
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+}
+function formatAssistantText(value){
+ const escaped=escapeHTML(value);
+ const lines=escaped.split("\n");
+ let out="",listType=null;
+ const closeList=()=>{if(listType){out+=listType==="ul"?"</ul>":"</ol>";listType=null;}};
+ for(const raw of lines){
+  const line=raw.trim();
+  if(!line){closeList();continue;}
+  const heading=line.match(/^(#{1,3})\s+(.+)$/);
+  const bullet=line.match(/^[-*]\s+(.+)$/);
+  const numbered=line.match(/^\d+[.)]\s+(.+)$/);
+  if(heading){closeList();const level=heading[1].length;out+=`<h${level}>${heading[2]}</h${level}>`;continue;}
+  if(bullet||numbered){
+   const type=bullet?"ul":"ol";
+   if(listType!==type){closeList();listType=type;out+=type==="ul"?"<ul>":"<ol>";}
+   out+=`<li>${bullet?bullet[1]:numbered[1]}</li>`;continue;
+  }
+  closeList();
+  let text=line.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+  out+=`<p>${text}</p>`;
+ }
+ closeList();return out;
+}
+
 function t(k){return translations[currentLang]?.[k]||translations.en[k]||k}
 function readChats(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch{return []}}
 function save(){localStorage.setItem(KEY,JSON.stringify(chats))}
