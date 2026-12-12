@@ -48,16 +48,11 @@
     </header>
 
     <section class="page active" id="homePage">
-      <div class="welcome" id="welcome">
-        <div class="hero-mark"><img src="mark.svg" alt="ATLAS logo"></div>
-        <div class="eyebrow" data-i18n="eyebrow">A CLEARER WAY TO THINK</div>
-        <h1 data-i18n="greeting">What would you like<br><em>to explore?</em></h1>
-        <p class="welcome-copy" data-i18n="welcomeCopy">A thoughtful space to ask, create, learn and get things done.</p>
-        <div class="suggestion-grid">
-          <button class="suggestion" data-prompt-en="Explain a complex topic in simple terms." data-prompt-ar="اشرح لي موضوعًا صعبًا بكلمات بسيطة." data-prompt-fr="Explique un sujet complexe avec des mots simples."><span class="suggestion-icon">✧</span><span><b data-i18n="learn">Learn</b><small data-i18n="learnDesc">Understand something new</small></span><span class="suggestion-arrow">↗</span></button>
-          <button class="suggestion" data-prompt-en="Help me develop a creative idea." data-prompt-ar="ساعدني على تطوير فكرة إبداعية." data-prompt-fr="Aide-moi à développer une idée créative."><span class="suggestion-icon">◇</span><span><b data-i18n="create">Create</b><small data-i18n="createDesc">Turn ideas into a plan</small></span><span class="suggestion-arrow">↗</span></button>
-          <button class="suggestion" data-prompt-en="Help me write clean, useful code." data-prompt-ar="ساعدني في كتابة كود واضح ومفيد." data-prompt-fr="Aide-moi à écrire du code clair et utile."><span class="suggestion-icon">‹/›</span><span><b data-i18n="code">Code</b><small data-i18n="codeDesc">Build and solve problems</small></span><span class="suggestion-arrow">↗</span></button>
-          <button class="suggestion" data-prompt-en="Help me organize my tasks and priorities." data-prompt-ar="ساعدني في تنظيم مهامي وأولوياتي." data-prompt-fr="Aide-moi à organiser mes tâches et priorités."><span class="suggestion-icon">▤</span><span><b data-i18n="plan">Plan</b><small data-i18n="planDesc">Bring structure to your day</small></span><span class="suggestion-arrow">↗</span></button>
+      <div class="welcome" id="welcome" aria-label="ATLAS">
+        <div class="atlas-splash-mark" aria-hidden="true">
+          <span class="splash-orbit orbit-one"></span>
+          <span class="splash-orbit orbit-two"></span>
+          <img src="mark.svg" alt="">
         </div>
       </div>
       <div class="messages" id="messages"></div>
