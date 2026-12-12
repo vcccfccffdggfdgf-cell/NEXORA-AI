@@ -21,14 +21,36 @@ body{overflow:hidden}button,input,select,textarea{font:inherit}button{ -webkit-t
 @media(max-width:360px){.suggestion{gap:5px;padding:7px}.suggestion small{font-size:7px}.welcome h1{font-size:30px}}
 
 
-/* ATLAS identity and response state */
-.brand-icon{filter:none;width:28px;height:28px;object-fit:contain}
-.hero-mark img{filter:none;width:54px;height:54px;object-fit:contain}
-.stop-button{color:#f0a08b;border-color:#754638}
-.stop-button[hidden]{display:none}
-.thinking-bubble{color:#bdbdbd}
-.thinking-dots{display:inline-flex;gap:4px;margin-inline-start:7px;vertical-align:middle}
-.thinking-dots i{width:5px;height:5px;border-radius:50%;background:#d6a18d;animation:atlasPulse 1s infinite ease-in-out}
-.thinking-dots i:nth-child(2){animation-delay:.16s}
-.thinking-dots i:nth-child(3){animation-delay:.32s}
-@keyframes atlasPulse{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+
+
+/* ATLAS — quiet, focused interface */
+.welcome{width:100%;min-height:100%;padding:0;margin:0;display:flex;align-items:center;justify-content:center;animation:none}
+.atlas-splash-mark{width:112px;height:112px;position:relative;display:grid;place-items:center;isolation:isolate;animation:splashFloat 6s ease-in-out infinite}
+.atlas-splash-mark img{width:49px;height:49px;object-fit:contain;filter:drop-shadow(0 0 18px #fff3);z-index:2;animation:markBreathe 4.5s ease-in-out infinite}
+.splash-orbit{position:absolute;inset:7px;border:1px solid #ffffff18;border-radius:34px;transform:rotate(45deg);animation:orbitTurn 18s linear infinite}
+.splash-orbit:after{content:"";position:absolute;width:4px;height:4px;top:10px;left:13px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px #fff8}
+.orbit-two{inset:0;border-color:#ffffff0d;border-radius:50%;transform:rotate(-25deg);animation:orbitReverse 24s linear infinite}
+.orbit-two:after{width:3px;height:3px;top:17px;left:auto;right:8px;box-shadow:0 0 10px 2px #fff7}
+.message{gap:0}
+.message.assistant{justify-content:flex-start}
+.message.assistant .bubble{max-width:min(88%,680px);padding:2px 0;border:0;background:transparent;border-radius:0;color:#e5e5e5;font-size:13px;line-height:1.85}
+.message.user .bubble{max-width:min(82%,630px);border-radius:18px 18px 5px 18px;padding:10px 15px;background:#191919;border:1px solid #292929;color:#f2f2f2}
+.message-mark{display:none!important}
+.thinking{min-height:28px;align-items:center}
+.thinking-bubble{width:50px;height:25px;max-width:none!important;padding:0!important;display:flex;align-items:center;justify-content:center;border:0!important;background:transparent!important}
+.thinking-dots{display:inline-flex;gap:6px;margin:0;align-items:center}
+.thinking-dots i{width:5px;height:5px;border-radius:50%;background:#f2f2f2;animation:quietDot 1.25s infinite ease-in-out;box-shadow:0 0 9px #fff4}
+.thinking-dots i:nth-child(2){animation-delay:.17s}
+.thinking-dots i:nth-child(3){animation-delay:.34s}
+.composer{border-color:#303030;background:#080808;box-shadow:0 8px 35px #0008}
+.composer:focus-within{border-color:#666;box-shadow:0 0 0 3px #ffffff08,0 8px 35px #0008}
+.send-button{background:#f2f2f2;color:#090909}
+.send-button:hover{background:#fff;transform:scale(1.04)}
+.topbar{background:#030303}
+.suggestion-grid{display:none}
+@keyframes splashFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes markBreathe{0%,100%{opacity:.88;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes orbitTurn{to{transform:rotate(405deg)}}
+@keyframes orbitReverse{to{transform:rotate(-385deg)}}
+@keyframes quietDot{0%,65%,100%{opacity:.28;transform:translateY(0) scale(.82)}32%{opacity:1;transform:translateY(-4px) scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.atlas-splash-mark,.atlas-splash-mark img,.splash-orbit,.thinking-dots i{animation:none!important}}
