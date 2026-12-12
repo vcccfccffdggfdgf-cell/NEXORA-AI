@@ -118,3 +118,53 @@ textarea::placeholder{color:#8e829f}
  .atlas-splash-mark{width:128px;height:128px}
  .atlas-splash-mark img{width:58px;height:58px}
 }
+
+
+/* ATLAS monochrome identity refresh */
+:root{--bg:#050505;--panel:#0b0b0b;--panel2:#111;--line:#242424;--line2:#383838;--text:#f5f5f5;--muted:#929292}
+body,.app,.main{background:#050505}
+.sidebar{background:#080808;border-color:#202020}
+.brand-icon{width:30px;height:30px}
+.atlas-splash-mark{width:126px;height:126px}
+.atlas-splash-mark img{width:58px;height:58px;filter:drop-shadow(0 0 22px #ffffff24)}
+.splash-orbit{border-color:#ffffff18;border-radius:38px}
+.orbit-two{border-color:#ffffff0c;border-radius:50%}
+.message{animation:messageArrive .32s cubic-bezier(.2,.75,.25,1) both}
+.message.assistant .bubble{max-width:min(94%,760px);font-size:14px;line-height:1.9;letter-spacing:.005em;color:#e8e8e8}
+.message.assistant .bubble p{margin:0 0 12px}
+.message.assistant .bubble p:last-child{margin-bottom:0}
+.message.assistant .bubble strong{color:#fff;font-weight:700}
+.message.assistant .bubble h1,.message.assistant .bubble h2,.message.assistant .bubble h3{font-size:1.08em;line-height:1.45;color:#fff;margin:18px 0 8px;font-weight:650}
+.message.assistant .bubble ul,.message.assistant .bubble ol{padding-inline-start:23px;margin:8px 0 14px}
+.message.assistant .bubble li{padding-inline-start:4px;margin:5px 0}
+.message.assistant .bubble code{font-family:ui-monospace,monospace;background:#171717;border:1px solid #292929;border-radius:5px;padding:2px 5px;font-size:.9em}
+.message.user .bubble{font-size:14px;line-height:1.75;padding:12px 17px;background:#171717;border-color:#292929}
+.composer-wrap{padding:12px 20px 12px}
+.composer-tools{width:min(100%,820px)}
+.composer{width:min(100%,820px);min-height:72px;border-radius:23px;padding:12px 13px 12px 21px;background:#0b0b0b;border-color:#333;align-items:flex-end;box-shadow:0 12px 44px #000a;transition:border-color .25s,box-shadow .25s,transform .25s}
+.composer:focus-within{border-color:#777;box-shadow:0 0 0 3px #ffffff0a,0 14px 48px #000b}
+textarea{font-size:14px;line-height:1.65;min-height:42px;max-height:190px;padding:8px 0;resize:none}
+textarea::placeholder{color:#777}
+.send-button{width:44px;height:44px;flex-basis:44px;background:#f2f2f2;color:#050505;box-shadow:0 0 0 1px #ffffff18;transition:transform .2s,background .2s}
+.send-button:hover{transform:translateY(-2px) scale(1.04);background:#fff}
+.thinking{min-height:42px;align-items:center}
+.thinking-bubble{width:76px;height:38px;border:1px solid #292929!important;border-radius:18px!important;background:#0c0c0c!important;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 24px #0008}
+.thinking-dots{gap:7px}
+.thinking-dots i{width:6px;height:6px;background:#e7e7e7;box-shadow:0 0 12px #ffffff55;animation:thinkingPulse 1.35s ease-in-out infinite}
+.thinking-dots i:nth-child(2){animation-delay:.18s}
+.thinking-dots i:nth-child(3){animation-delay:.36s}
+.tool-button,.model-select{background:#0c0c0c;border-color:#292929}
+.tool-button:hover{border-color:#888;background:#171717}
+.nav-link.active{background:#191919}
+.feature-card:hover,.history-entry:hover,.suggestion:hover{border-color:#777}
+@keyframes messageArrive{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes thinkingPulse{0%,70%,100%{opacity:.28;transform:translateY(1px) scale(.78)}35%{opacity:1;transform:translateY(-5px) scale(1.12)}}
+@media(max-width:740px){
+ .composer-wrap{padding:8px 11px 9px}
+ .composer{min-height:66px;border-radius:21px;padding:9px 10px 9px 16px}
+ textarea{font-size:14px;min-height:40px;max-height:170px}
+ .send-button{width:42px;height:42px;flex-basis:42px}
+ .message.assistant .bubble{font-size:14px;line-height:1.85}
+ .messages{width:calc(100% - 30px);padding:20px 0 24px}
+}
+@media(prefers-reduced-motion:reduce){.message,.thinking-dots i{animation:none!important}}
