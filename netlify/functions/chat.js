@@ -43,7 +43,7 @@ exports.handler = async event => {
     const message = typeof body.message === "string" ? body.message.trim() : "";
     if (!message) return { statusCode: 400, body: JSON.stringify({ error: "Please enter a message." }) };
     const available = await getCachedModels(apiKey);
-    const preferred = ["models/gemini-2.5-flash", "models/gemini-3-flash-preview", "models/gemini-flash-latest"];
+    const preferred = ["models/gemini-3.5-flash-lite", "models/gemini-flash-latest", "models/gemini-3-flash-preview"];
     const model = preferred.find(name => available.includes(name)) || available.find(name => /flash/i.test(name)) || available[0];
     if (!model) throw new Error("No Gemini model supporting generateContent is available.");
     const history = Array.isArray(body.messages) ? body.messages : [];
