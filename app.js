@@ -74,13 +74,6 @@ function renderMessages(){
   const row=document.createElement("div");
   row.className="message "+m.role;
 
-  if(m.role==="assistant"){
-   const mark=document.createElement("div");
-   mark.className="message-mark";
-   mark.textContent="A";
-   row.appendChild(mark);
-  }
-
   const bubble=document.createElement("div");
   bubble.className="bubble";
   bubble.textContent=m.text;
