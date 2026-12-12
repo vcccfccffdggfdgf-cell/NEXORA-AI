@@ -137,76 +137,45 @@ function newChat(){
 async function sendMessage(text){
  const value=(text??$("messageInput").value).trim();
  if(!value)return;
-
  if(activeRequestController)activeRequestController.abort();
  const requestId=++activeRequestId;
  const controller=new AbortController();
  activeRequestController=controller;
-
  let chat=activeChat();
  if(!chat){
   chat={id:id(),title:value.length>42?value.slice(0,42)+"…":value,messages:[],created:Date.now()};
-  chats.push(chat);
-  activeId=chat.id;
+  chats.push(chat); activeId=chat.id;
  }
-
  let full=value;
- if(attachedFile)full+=`\n[${t("file")}: ${attachedFile}]`;
+ if(attachedFile)full+="\n["+t("file")+": "+attachedFile+"]";
  chat.messages.push({role:"user",text:full,mode:$("modeSelect").value});
- save();
-
- attachedFile=null;
- $("attachmentLabel").textContent="";
- $("messageInput").value="";
- $("messageInput").style.height="auto";
- renderMessages();
- renderRecent();
-
+ save(); attachedFile=null; $("attachmentLabel").textContent="";
+ $("messageInput").value=""; $("messageInput").style.height="auto";
+ renderMessages(); renderRecent();
  const thinking=document.createElement("div");
- thinking.id="thinkingRow";
- thinking.className="message assistant thinking";
- const mark=document.createElement("div");
- mark.className="message-mark";
- mark.textContent="A";
- const bubble=document.createElement("div");
- bubble.className="bubble thinking-bubble";
- bubble.textContent=t("thinking");
- const dots=document.createElement("span");
- dots.className="thinking-dots";
+ thinking.id="thinkingRow"; thinking.className="message assistant thinking";
+ const mark=document.createElement("div"); mark.className="message-mark"; mark.textContent="A";
+ const bubble=document.createElement("div"); bubble.className="bubble thinking-bubble"; bubble.textContent=t("thinking");
+ const dots=document.createElement("span"); dots.className="thinking-dots";
  for(let i=0;i<3;i++){const dot=document.createElement("i");dots.appendChild(dot);}
- bubble.appendChild(dots);
- thinking.append(mark,bubble);
- $("messages").appendChild(thinking);
+ bubble.appendChild(dots); thinking.append(mark,bubble); $("messages").appendChild(thinking);
  $("stopButton").hidden=false;
-
  try{
+  const history=chat.messages.slice(-16).map(item=>({role:item.role==="assistant"?"model":"user",text:item.text}));
   const response=await fetch("/.netlify/functions/chat",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   signal:controller.signal,
-   body:JSON.stringify({message:full,mode:chat.messages[chat.messages.length-1].mode})
+   method:"POST",headers:{"Content-Type":"application/json"},signal:controller.signal,
+   body:JSON.stringify({message:full,messages:history,mode:chat.messages[chat.messages.length-1].mode})
   });
-  let data;
-  try{data=await response.json();}
-  catch{throw new Error("The server returned an invalid response.");}
+  let data; try{data=await response.json();}catch{throw new Error("The server returned an invalid response.");}
   if(requestId!==activeRequestId)return;
-  if(!response.ok)throw new Error(data.error||"Gemini request failed.");
-  chat.messages.push({role:"assistant",text:data.answer||"No response received."});
-  save();
-  renderMessages();
+  if(!response.ok)throw new Error(data.error||"Server error ("+response.status+").");
+  if(!data.answer)throw new Error("The AI returned an empty response. Please try again.");
+  chat.messages.push({role:"assistant",text:data.answer}); save(); renderMessages();
  }catch(error){
   if(requestId!==activeRequestId)return;
-  if(error.name!=="AbortError"){
-   chat.messages.push({role:"assistant",text:"Connection error: "+error.message});
-   save();
-   renderMessages();
-  }
+  if(error.name!=="AbortError"){chat.messages.push({role:"assistant",text:"Connection error: "+error.message});save();renderMessages();}
  }finally{
-  if(requestId===activeRequestId){
-   activeRequestController=null;
-   $("stopButton").hidden=true;
-   $("thinkingRow")?.remove();
-  }
+  if(requestId===activeRequestId){activeRequestController=null;$("stopButton").hidden=true;$("thinkingRow")?.remove();}
  }
  renderRecent();
 }
