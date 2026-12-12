@@ -1,194 +1,58 @@
-
-const sleep = ms =>
-  new Promise(resolve => setTimeout(resolve, ms));
+let modelCache = { models: [], expiresAt: 0 };
 
 async function getAvailableModels(apiKey) {
-  const response = await fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models",
-    {
-      headers: {
-        "x-goog-api-key": apiKey
-      }
-    }
-  );
-
+  const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models", { headers: { "x-goog-api-key": apiKey } });
   const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(
-      data.error?.message || "Could not list available models."
-    );
-  }
-
-  return (data.models || [])
-    .filter(model =>
-      (model.supportedGenerationMethods || [])
-        .includes("generateContent")
-    )
-    .map(model => model.name);
+  if (!response.ok) throw new Error(data.error?.message || "Could not list available Gemini models.");
+  return (data.models || []).filter(m => (m.supportedGenerationMethods || []).includes("generateContent")).map(m => m.name);
 }
 
-async function askGemini(apiKey, model, message) {
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/${model}:generateContent`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey
-      },
-      body: JSON.stringify({
-        contents: [{
-          role: "user",
-          parts: [{ text: message }]
-        }]
-      })
-    }
-  );
+async function getCachedModels(apiKey) {
+  if (Date.now() < modelCache.expiresAt && modelCache.models.length) return modelCache.models;
+  const models = await getAvailableModels(apiKey);
+  modelCache = { models, expiresAt: Date.now() + 5 * 60 * 1000 };
+  return models;
+}
 
-  const rawResponse = await response.text();
-  let data = {};
+async function askGemini(apiKey, model, contents, mode) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 35000);
   try {
-    data = rawResponse ? JSON.parse(rawResponse) : {};
-  } catch {
-    data = {};
-  }
-
-  if (!response.ok) {
-    const details =
-      data.error?.message ||
-      data.message ||
-      rawResponse.slice(0, 500) ||
-      "No error details were returned by Gemini.";
-    const error = new Error(
-      `Gemini API HTTP ${response.status}: ${details}`
-    );
-    error.status = response.status;
-    throw error;
-  }
-
-  const answer = data.candidates?.[0]?.content?.parts
-    ?.map(part => part.text || "")
-    .join("");
-
-  if (!answer) {
-    throw new Error("Gemini returned an empty answer.");
-  }
-
-  return answer;
+    const instructions = { fast: "Answer directly and concisely.", balanced: "Give a clear, helpful answer with enough explanation.", deep: "Reason carefully and provide a thorough, structured answer." };
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/${model}:generateContent`, {
+      method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey }, signal: controller.signal,
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: instructions[mode] || instructions.balanced }] }, contents, generationConfig: { temperature: 0.7, maxOutputTokens: 2048 } })
+    });
+    const raw = await response.text();
+    let data = {}; try { data = raw ? JSON.parse(raw) : {}; } catch {}
+    if (!response.ok) { const error = new Error(data.error?.message || raw.slice(0, 400) || `Gemini HTTP ${response.status}`); error.status = response.status; throw error; }
+    const answer = data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("").trim();
+    if (!answer) throw new Error(data.promptFeedback?.blockReason ? `Gemini blocked the request: ${data.promptFeedback.blockReason}` : "Gemini returned an empty answer. Try again.");
+    return answer;
+  } catch (error) { if (error.name === "AbortError") throw new Error("Gemini took too long to respond. Please try again."); throw error; }
+  finally { clearTimeout(timeout); }
 }
 
 exports.handler = async event => {
   try {
     const apiKey = process.env.GEMINI_API_KEY;
-
-    if (!apiKey) {
-      throw new Error("GEMINI_API_KEY is missing in Netlify.");
-    }
-
-    // Diagnostic: list models available to this API key.
-    if (event.httpMethod === "GET") {
-      const models = await getAvailableModels(apiKey);
-
-      return {
-        statusCode: 200,
-        body: JSON.stringify({ models }, null, 2)
-      };
-    }
-
-    if (event.httpMethod !== "POST") {
-      return {
-        statusCode: 405,
-        body: JSON.stringify({
-          error: "Method not allowed."
-        })
-      };
-    }
-
-    const body = JSON.parse(event.body || "{}");
-    const message = body.message;
-
-    if (!message || typeof message !== "string") {
-      return {
-        statusCode: 400,
-        body: JSON.stringify({
-          error: "Please enter a message."
-        })
-      };
-    }
-
-    const available = await getAvailableModels(apiKey);
-
-    const preferred = [
-      "models/gemini-3.8-flash",
-      "models/gemini-3.7-flash",
-      "models/gemini-3.6-flash"
-    ];
-
-    const models = [
-      ...preferred.filter(name => available.includes(name)),
-      ...available.filter(name => !preferred.includes(name))
-    ].slice(0, 3);
-
-    if (models.length === 0) {
-      throw new Error(
-        "No models supporting generateContent are available for this API key."
-      );
-    }
-
-    let lastError;
-
-    for (const model of models) {
-      try {
-        const answer = await askGemini(
-          apiKey,
-          model,
-          message
-        );
-
-        return {
-          statusCode: 200,
-          body: JSON.stringify({
-            answer,
-            model
-          })
-        };
-
-      } catch (error) {
-        lastError = error;
-
-        if (
-          error.status !== 429 &&
-          error.status !== 503
-        ) {
-          return {
-            statusCode: error.status || 500,
-            body: JSON.stringify({
-              error: error.message,
-              model
-            })
-          };
-        }
-
-        await sleep(1000);
-      }
-    }
-
-    return {
-      statusCode: lastError?.status || 503,
-      body: JSON.stringify({
-        error: lastError?.message || "All models failed.",
-        modelsTried: models
-      })
-    };
-
+    if (!apiKey) throw new Error("GEMINI_API_KEY is missing in Netlify.");
+    if (event.httpMethod === "GET") return { statusCode: 200, body: JSON.stringify({ models: await getCachedModels(apiKey) }) };
+    if (event.httpMethod !== "POST") return { statusCode: 405, body: JSON.stringify({ error: "Method not allowed." }) };
+    let body; try { body = JSON.parse(event.body || "{}"); } catch { return { statusCode: 400, body: JSON.stringify({ error: "Invalid request body." }) }; }
+    const message = typeof body.message === "string" ? body.message.trim() : "";
+    if (!message) return { statusCode: 400, body: JSON.stringify({ error: "Please enter a message." }) };
+    const available = await getCachedModels(apiKey);
+    const preferred = ["models/gemini-2.5-flash", "models/gemini-3-flash-preview", "models/gemini-flash-latest"];
+    const model = preferred.find(name => available.includes(name)) || available.find(name => /flash/i.test(name)) || available[0];
+    if (!model) throw new Error("No Gemini model supporting generateContent is available.");
+    const history = Array.isArray(body.messages) ? body.messages : [];
+    const contents = history.filter(x => x && (x.role === "user" || x.role === "model") && typeof x.text === "string" && x.text.trim()).slice(-16).map(x => ({ role: x.role, parts: [{ text: x.text.slice(0, 12000) }] }));
+    if (!contents.length || contents[contents.length - 1].role !== "user") contents.push({ role: "user", parts: [{ text: message }] });
+    const answer = await askGemini(apiKey, model, contents, body.mode);
+    return { statusCode: 200, body: JSON.stringify({ answer, model }) };
   } catch (error) {
-    return {
-      statusCode: error.status || 500,
-      body: JSON.stringify({
-        error: error.message || "Internal server error."
-      })
-    };
+    const status = error.status || (error.message?.includes("too long") ? 504 : 500);
+    return { statusCode: status, body: JSON.stringify({ error: error.message || "Internal server error." }) };
   }
 };
-    
