@@ -64,6 +64,33 @@ function renderRecent(){
  });
 }
 
+
+// Safe, lightweight Markdown renderer for readable assistant replies.
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function renderRichText(value){
+ const lines=escapeHTML(value).split(/\r?\n/);
+ let out=[],inList=false;
+ const closeList=()=>{if(inList){out.push("</ul>");inList=false;}};
+ for(const line of lines){
+  const trimmed=line.trim();
+  if(!trimmed){closeList();out.push('<div class="md-gap"></div>');continue;}
+  const heading=trimmed.match(/^(#{1,3})\s+(.+)$/);
+  const bullet=trimmed.match(/^[-*•]\s+(.+)$/);
+  const numbered=trimmed.match(/^\d+[.)]\s+(.+)$/);
+  let content=trimmed
+   .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
+   .replace(/\*(.+?)\*/g,"<em>$1</em>")
+   .replace(/`([^`]+)`/g,'<code>$1</code>');
+  if(heading){closeList();out.push('<h'+heading[1].length+'>'+heading[2]+'</h'+heading[1].length+'>');}
+  else if(bullet||numbered){if(!inList){out.push('<ul>');inList=true;}out.push('<li>'+((bullet||numbered)[1].replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>"))+'</li>');}
+  else{closeList();out.push('<p>'+content+'</p>');}
+ }
+ closeList();
+ return out.join("");
+}
+
 function renderMessages(){
  const host=$("messages");
  host.innerHTML="";
@@ -76,7 +103,7 @@ function renderMessages(){
 
   const bubble=document.createElement("div");
   bubble.className="bubble";
-  bubble.textContent=m.text;
+  bubble.innerHTML=m.role==="assistant"?renderRichText(m.text):escapeHTML(m.text).replace(/\n/g,"<br>");
   row.appendChild(bubble);
   host.appendChild(row);
  });
@@ -147,11 +174,10 @@ async function sendMessage(text){
  renderMessages(); renderRecent();
  const thinking=document.createElement("div");
  thinking.id="thinkingRow"; thinking.className="message assistant thinking";
- const mark=document.createElement("div"); mark.className="message-mark"; mark.textContent="A";
- const bubble=document.createElement("div"); bubble.className="bubble thinking-bubble"; bubble.textContent=t("thinking");
+ const bubble=document.createElement("div"); bubble.className="bubble thinking-bubble";
  const dots=document.createElement("span"); dots.className="thinking-dots";
  for(let i=0;i<3;i++){const dot=document.createElement("i");dots.appendChild(dot);}
- bubble.appendChild(dots); thinking.append(mark,bubble); $("messages").appendChild(thinking);
+ bubble.appendChild(dots); thinking.appendChild(bubble); $("messages").appendChild(thinking);
  $("stopButton").hidden=false;
  try{
   const history=chat.messages.slice(-16).map(item=>({role:item.role==="assistant"?"model":"user",text:item.text}));
@@ -205,7 +231,7 @@ $("chatForm").addEventListener("submit",e=>{
 
 $("messageInput").addEventListener("input",e=>{
  e.target.style.height="auto";
- e.target.style.height=Math.min(e.target.scrollHeight,125)+"px";
+ e.target.style.height=Math.min(e.target.scrollHeight,210)+"px";
 });
 
 $("menuBtn").addEventListener("click",()=>{
