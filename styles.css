@@ -86,7 +86,7 @@ html,body,.app,.main,.page{background:#080808!important;color:#f4f4f4}
 .top-actions .icon-btn{font-size:24px}
 .page{background:#080808}
 .welcome{flex:1;min-height:0;width:100%;margin:0;display:grid;place-items:center;padding:0}
-.welcome-mark-symbol{width:62px;height:62px;object-fit:contain;color:#fff;--mark-cut:#080808;opacity:.94}
+.welcome-mark-symbol{width:62px;height:62px;object-fit:contain;filter:brightness(0) invert(1);opacity:.94}
 .messages{width:min(100% - 34px,820px);padding:24px 0 32px}
 .bubble{background:#1b1b1b;border:1px solid #303030;color:#f2f2f2;box-shadow:none;font-size:14px}
 .message.user .bubble{background:#303030;border-color:#303030;color:#fff}
