@@ -1,122 +1,75 @@
 <!doctype html>
-<!-- ATLAS deploy refresh: publish current main branch. -->
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000000">
-<title>ATLAS — AI Workspace</title>
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1932"><meta name="description" content="Qalam — مساعدك الذكي للكتابة والعمل.">
+<title>Qalam — مساعد الكتابة الذكي</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="app">
-  <aside class="sidebar" id="sidebar">
-    <div class="brand-row">
-      <a class="brand" href="#" data-page="home"><img src="mark.svg" alt="" class="brand-icon"><span>ATLAS</span><small>AI</small></a>
-      <button class="icon-btn close-sidebar mobile-only" id="closeSidebar" aria-label="Close">×</button>
-    </div>
-    <button class="new-chat" id="newChat"><span>＋</span><span data-i18n="newChat">New chat</span></button>
-    <div class="side-section-label" data-i18n="workspace">WORKSPACE</div>
-    <nav class="side-nav">
-      <button class="nav-link active" data-page="home"><span class="nav-symbol">⌂</span><span data-i18n="home">Home</span></button>
-      <button class="nav-link" data-page="history"><span class="nav-symbol">◷</span><span data-i18n="history">History</span></button>
-      <button class="nav-link" data-page="discover"><span class="nav-symbol">◇</span><span data-i18n="discover">Discover</span></button>
-      <button class="nav-link" data-page="settings"><span class="nav-symbol">⚙</span><span data-i18n="settings">Settings</span></button>
-    </nav>
-    <div class="side-section-label recent-label" data-i18n="recent">RECENT CONVERSATIONS</div>
-    <div class="recent-list" id="recentList"></div>
-    <div class="sidebar-footer">
-      <div class="account-row"><div class="account-avatar">A</div><div><b>ATLAS</b><small data-i18n="personalWorkspace">Personal workspace</small></div><span class="account-dots">···</span></div>
-      <div class="sidebar-tagline" data-i18n="tagline">Intelligence, refined.</div>
-    </div>
-  </aside>
-
-  <main class="main">
-    <header class="topbar">
-      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-      <div class="mobile-brand">ATLAS <span>AI</span></div>
-      <div class="top-left-note" data-i18n="workspaceTitle">AI WORKSPACE</div>
-      <div class="top-actions">
-        <button class="icon-btn" id="topSearch" title="Search" aria-label="Search">⌕</button>
-        <button class="profile-button" id="profileButton" title="Workspace">A</button>
-      </div>
-    </header>
-
-    <section class="page active" id="homePage">
-      <div class="welcome" id="welcome" aria-label="ATLAS">
-        <div class="atlas-splash-mark" aria-hidden="true">
-          <span class="splash-orbit orbit-one"></span>
-          <span class="splash-orbit orbit-two"></span>
-          <img src="mark.svg" alt="">
-        </div>
-      </div>
-      <div class="messages" id="messages"></div>
-    </section>
-
-    <section class="page content-page" id="historyPage">
-      <div class="page-heading"><div class="eyebrow" data-i18n="workspace">WORKSPACE</div><h1 data-i18n="historyTitle">Conversation history</h1><p data-i18n="historyCopy">Your previous conversations, saved on this device.</p></div>
-      <div class="history-tools"><input id="historySearch" type="search" data-i18n-placeholder="searchConversations" placeholder="Search conversations..."><button id="exportAll" class="subtle-button" data-i18n="exportAll">Export all</button></div>
-      <div class="history-list" id="historyList"></div>
-    </section>
-
-    <section class="page content-page" id="discoverPage">
-      <div class="page-heading"><div class="eyebrow" data-i18n="discover">DISCOVER</div><h1 data-i18n="discoverTitle">Explore possibilities</h1><p data-i18n="discoverCopy">Choose a starting point for your next task.</p></div>
-      <div class="feature-grid">
-        <button class="feature-card" data-prompt-en="Teach me an interesting new fact." data-prompt-ar="علّمني معلومة جديدة ومثيرة للاهتمام." data-prompt-fr="Apprends-moi un fait nouveau et intéressant."><span>✧</span><b data-i18n="research">Research & learn</b><small data-i18n="researchDesc">Break down topics and explore ideas</small></button>
-        <button class="feature-card" data-prompt-en="Help me brainstorm five original project ideas." data-prompt-ar="ساعدني في ابتكار خمس أفكار أصلية لمشروع." data-prompt-fr="Aide-moi à trouver cinq idées originales de projet."><span>◇</span><b data-i18n="brainstorm">Brainstorm</b><small data-i18n="brainstormDesc">Generate and shape new concepts</small></button>
-        <button class="feature-card" data-prompt-en="Help me review and improve this code." data-prompt-ar="ساعدني في مراجعة هذا الكود وتحسينه." data-prompt-fr="Aide-moi à réviser et améliorer ce code."><span>‹/›</span><b data-i18n="programming">Programming</b><small data-i18n="programmingDesc">Understand, write and debug code</small></button>
-        <button class="feature-card" data-prompt-en="Help me write a clear and polished text." data-prompt-ar="ساعدني في كتابة نص واضح ومنسق." data-prompt-fr="Aide-moi à rédiger un texte clair et soigné."><span>▤</span><b data-i18n="writing">Writing</b><small data-i18n="writingDesc">Draft, rewrite and improve text</small></button>
-      </div>
-      <div class="feature-note"><b data-i18n="inspiredBy">Inspired by modern AI workspaces</b><p data-i18n="inspiredCopy">ATLAS brings together a clean chat experience, saved conversations, writing and coding shortcuts, and a focused workspace. External AI models and live web search can be connected in a later version.</p></div>
-    </section>
-
-    <section class="page content-page" id="settingsPage">
-      <div class="page-heading"><div class="eyebrow" data-i18n="preferences">PREFERENCES</div><h1 data-i18n="settingsTitle">Settings</h1><p data-i18n="settingsCopy">Configure your ATLAS workspace.</p></div>
-      <div class="settings-card">
-        <div class="setting-row"><div><b data-i18n="language">Language</b><small data-i18n="languageDesc">Change the interface language.</small></div><select id="languageSelect"><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option></select></div>
-        <div class="setting-row"><div><b data-i18n="appearance">Appearance</b><small data-i18n="appearanceDesc">A minimal black interface.</small></div><span class="setting-value" data-i18n="blackTheme">Black / White</span></div>
-        <div class="setting-row"><div><b data-i18n="privacy">Conversation storage</b><small data-i18n="privacyDesc">Conversations stay in this browser on this device.</small></div><span class="setting-value" data-i18n="localStorage">Local</span></div>
-        <div class="setting-row"><div><b data-i18n="aiProvider">AI connection</b><small data-i18n="aiProviderDesc">An AI provider has not been connected yet.</small></div><span class="status-pill" data-i18n="notConnected">Not connected</span></div>
-        <button class="danger-button" id="clearChats" data-i18n="clearChats">Delete all conversations</button>
-      </div>
-    </section>
-
-    <div class="composer-wrap" id="composerWrap">
-      <div class="composer-tools">
-        <button class="tool-button" id="attachButton" title="Attach a file" aria-label="Attach file">＋</button>
-        <input type="file" id="fileInput" hidden>
-        <select class="model-select" id="modeSelect" aria-label="Assistant mode">
-          <option value="general" data-i18n="generalMode">General</option>
-          <option value="creative" data-i18n="creativeMode">Creative</option>
-          <option value="reasoning" data-i18n="reasoningMode">Reasoning</option>
-          <option value="coding" data-i18n="codingMode">Coding</option>
-        </select>
-        <span class="tool-spacer"></span>
-        <button class="tool-button" id="voiceButton" title="Voice input" aria-label="Voice input">♩</button>
-        <button class="tool-button stop-button" id="stopButton" title="Stop response" aria-label="Stop response" hidden>■</button>
-      </div>
-      <form class="composer" id="chatForm">
-        <textarea id="messageInput" rows="1" data-i18n-placeholder="messagePlaceholder" placeholder="Message ATLAS..." aria-label="Message ATLAS"></textarea>
-        <button class="send-button" type="submit" aria-label="Send">↑</button>
-      </form>
-      <div class="composer-bottom"><span id="attachmentLabel"></span><span data-i18n="disclaimer">ATLAS may make mistakes. Verify important information.</span></div>
-    </div>
-
-    <nav class="mobile-nav">
-      <button class="mobile-nav-item active" data-page="home"><span>⌂</span><small data-i18n="home">Home</small></button>
-      <button class="mobile-nav-item" data-page="history"><span>◷</span><small data-i18n="history">History</small></button>
-      <button class="mobile-nav-item" data-page="discover"><span>◇</span><small data-i18n="discover">Discover</small></button>
-      <button class="mobile-nav-item" data-page="settings"><span>⚙</span><small data-i18n="settings">Settings</small></button>
-    </nav>
-  </main>
-</div>
-<div class="overlay" id="overlay"></div>
-<div class="toast" id="toast" role="status"></div>
-<script src="app.js"></script>
-</body>
-</html>
+<aside class="sidebar" id="sidebar">
+ <div class="brand-row"><a class="brand" href="#" data-page="home"><img src="mark.svg" class="brand-icon" alt=""><span>Qalam</span></a><button class="icon-btn close-sidebar mobile-only" id="closeSidebar" aria-label="إغلاق">×</button></div>
+ <button class="new-chat" id="newChat"><span>＋</span><span>محادثة جديدة</span></button>
+ <div class="side-section-label">مساحة العمل</div>
+ <nav class="side-nav">
+  <button class="nav-link active" data-page="home"><span class="nav-symbol">⌂</span><span>المساعد</span></button>
+  <button class="nav-link" data-page="discover"><span class="nav-symbol">✎</span><span>أدوات الكتابة</span></button>
+  <button class="nav-link" data-page="history"><span class="nav-symbol">◷</span><span>سجل المحادثات</span></button>
+  <button class="nav-link" data-page="settings"><span class="nav-symbol">⚙</span><span>الإعدادات</span></button>
+ </nav>
+ <div class="side-section-label recent-label">المحادثات الأخيرة</div><div class="recent-list" id="recentList"></div>
+ <div class="sidebar-footer"><div class="account-row"><div class="account-avatar">Q</div><div><b>Qalam</b><small>مساعد الكتابة الذكي</small></div><span class="account-dots">···</span></div><div class="sidebar-tagline">الكلمة الأفضل تبدأ من هنا.</div></div>
+</aside>
+<main class="main">
+ <header class="topbar"><button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button><div class="mobile-brand">Qalam</div><div class="top-left-note">مساحة الكتابة الذكية</div><div class="top-actions"><button class="icon-btn" id="topSearch" aria-label="بحث" title="بحث">⌕</button><button class="profile-button" id="profileButton" title="الإعدادات">Q</button></div></header>
+ <section class="page active" id="homePage">
+  <div class="welcome" id="welcome">
+   <div class="welcome-mark"><img src="mark.svg" alt="Qalam"></div>
+   <div class="welcome-kicker">QALAM · AI WRITING ASSISTANT</div>
+   <h1>خلّ أفكارك <span>تلقى كلماتها.</span></h1>
+   <p class="welcome-copy">اكتب طلبك بطريقتك، وقلم يساعدك تصيغها بوضوح واحتراف.</p>
+   <div class="quick-grid">
+    <button class="quick-card" data-prompt-en="Write a professional email requesting three days of leave." data-prompt-ar="اكتب لي إيميلًا رسميًا أطلب فيه إجازة لمدة ثلاثة أيام." data-prompt-fr="Rédige un e-mail professionnel pour demander trois jours de congé."><span class="quick-icon">✉</span><span><b>إيميل رسمي</b><small>اكتب رسالة مرتبة وواضحة</small></span><i>↗</i></button>
+    <button class="quick-card" data-prompt-en="Write a professional report about the following topic: " data-prompt-ar="اكتب لي تقريرًا احترافيًا حول الموضوع التالي: " data-prompt-fr="Rédige un rapport professionnel sur le sujet suivant : "><span class="quick-icon">▤</span><span><b>تقرير احترافي</b><small>نظّم المعلومات والأفكار</small></span><i>↗</i></button>
+    <button class="quick-card" data-prompt-en="Rewrite this text in a more professional and polished style: " data-prompt-ar="أعد صياغة هذا النص بأسلوب أكثر احترافية وأناقة: " data-prompt-fr="Reformule ce texte dans un style plus professionnel : "><span class="quick-icon">✧</span><span><b>إعادة الصياغة</b><small>حسّن أسلوب النص</small></span><i>↗</i></button>
+    <button class="quick-card" data-prompt-en="Correct the grammar, spelling, and punctuation in this text: " data-prompt-ar="صحّح الأخطاء اللغوية والإملائية وعلامات الترقيم في هذا النص: " data-prompt-fr="Corrige la grammaire, l'orthographe et la ponctuation de ce texte : "><span class="quick-icon">✓</span><span><b>تدقيق لغوي</b><small>صحّح الأخطاء بدقة</small></span><i>↗</i></button>
+    <button class="quick-card" data-prompt-en="Write a polite and convincing complaint about: " data-prompt-ar="اكتب لي شكوى مهذبة ومقنعة بخصوص: " data-prompt-fr="Rédige une réclamation polie et convaincante concernant : "><span class="quick-icon">☷</span><span><b>شكوى وطلب</b><small>عبّر عن طلبك باحتراف</small></span><i>↗</i></button>
+    <button class="quick-card" data-prompt-en="Translate the following text naturally and professionally: " data-prompt-ar="ترجم النص التالي ترجمة طبيعية واحترافية: " data-prompt-fr="Traduis le texte suivant de manière naturelle et professionnelle : "><span class="quick-icon">文</span><span><b>ترجمة</b><small>ترجمة واضحة وطبيعية</small></span><i>↗</i></button>
+   </div>
+  </div>
+  <div class="messages" id="messages"></div>
+ </section>
+ <section class="page content-page" id="historyPage"><div class="page-heading"><div class="eyebrow">مساحة العمل</div><h1>سجل المحادثات</h1><p>ارجع إلى نصوصك ومحادثاتك السابقة.</p></div><div class="history-tools"><input id="historySearch" type="search" placeholder="ابحث في محادثاتك..."><button id="exportAll" class="subtle-button">تصدير الكل</button></div><div class="history-list" id="historyList"></div></section>
+ <section class="page content-page" id="discoverPage"><div class="page-heading"><div class="eyebrow">QALAM TOOLS</div><h1>أدوات الكتابة</h1><p>كل ما تحتاجه لصياغة نص أفضل، في مكان واحد.</p></div>
+  <div class="tool-grid">
+   <button class="tool-card" data-prompt-ar="اكتب إيميلًا رسميًا حول: " data-prompt-en="Write a formal email about: "><span>✉</span><b>كتابة الإيميلات</b><small>رسائل عمل، متابعة، وطلبات رسمية.</small></button>
+   <button class="tool-card" data-prompt-ar="اكتب طلبًا رسميًا بخصوص: " data-prompt-en="Write a formal request about: "><span>▤</span><b>الطلبات الرسمية</b><small>إجازة، إذن، موافقة، أو تقديم طلب.</small></button>
+   <button class="tool-card" data-prompt-ar="أنشئ تقريرًا منظمًا عن: " data-prompt-en="Create a structured report about: "><span>▥</span><b>التقارير</b><small>تقارير واضحة بعناوين ونقاط.</small></button>
+   <button class="tool-card" data-prompt-ar="حسّن صياغة النص التالي مع الحفاظ على معناه: " data-prompt-en="Improve the wording of this text while preserving its meaning: "><span>✧</span><b>تحسين الأسلوب</b><small>صياغة أقوى وأكثر سلاسة.</small></button>
+   <button class="tool-card" data-prompt-ar="دقّق النص التالي لغويًا وإملائيًا: " data-prompt-en="Proofread the following text for grammar and spelling: "><span>✓</span><b>التدقيق اللغوي</b><small>إملاء، نحو، وترقيم.</small></button>
+   <button class="tool-card" data-prompt-ar="لخّص النص التالي مع الاحتفاظ بأهم المعلومات: " data-prompt-en="Summarize the following text while retaining key information: "><span>≡</span><b>تلخيص النصوص</b><small>اختصر دون فقدان الفكرة.</small></button>
+   <button class="tool-card" data-prompt-ar="ترجم النص التالي إلى اللغة التي أحددها، بصياغة طبيعية: " data-prompt-en="Translate the following text naturally into the language I specify: "><span>文</span><b>الترجمة</b><small>ترجمة طبيعية وليست حرفية.</small></button>
+   <button class="tool-card" data-prompt-ar="اكتب إعلانًا جذابًا عن: " data-prompt-en="Write an engaging advertisement about: "><span>✦</span><b>الإعلانات والمحتوى</b><small>وصف منتجات ومنشورات احترافية.</small></button>
+   <button class="tool-card" data-prompt-ar="اكتب سيرة ذاتية احترافية اعتمادًا على هذه المعلومات: " data-prompt-en="Create a professional CV based on these details: "><span>▣</span><b>السيرة الذاتية</b><small>قدّم خبراتك ومهاراتك بوضوح.</small></button>
+   <button class="tool-card" data-prompt-ar="اكتب محضر اجتماع منظمًا اعتمادًا على هذه الملاحظات: " data-prompt-en="Create organized meeting minutes from these notes: "><span>▦</span><b>محاضر الاجتماعات</b><small>قرارات ومهام ونقاط متابعة.</small></button>
+  </div>
+ </section>
+ <section class="page content-page" id="settingsPage"><div class="page-heading"><div class="eyebrow">PREFERENCES</div><h1>الإعدادات</h1><p>خصّص تجربة Qalam كما تحب.</p></div><div class="settings-card">
+  <div class="setting-row"><div><b>لغة الواجهة</b><small>اختر لغة التطبيق.</small></div><select id="languageSelect"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></div>
+  <div class="setting-row"><div><b>المظهر</b><small>هوية Qalam الكحلية والذهبية.</small></div><span class="setting-value">Navy · Gold · White</span></div>
+  <div class="setting-row"><div><b>حفظ المحادثات</b><small>تُحفظ محليًا على هذا الجهاز.</small></div><span class="setting-value">محلي</span></div>
+  <div class="setting-row"><div><b>محرك الذكاء الاصطناعي</b><small>الاتصال عبر Gemini وNetlify.</small></div><span class="status-pill">متصل بالخادم</span></div>
+  <button class="danger-button" id="clearChats">حذف جميع المحادثات</button>
+ </div></section>
+ <div class="composer-wrap" id="composerWrap">
+  <div class="composer-tools"><button class="tool-button" id="attachButton" title="إرفاق ملف" aria-label="إرفاق ملف">＋</button><input type="file" id="fileInput" hidden><select class="model-select" id="modeSelect" aria-label="أسلوب الكتابة"><option value="balanced">متوازن</option><option value="fast">مختصر</option><option value="deep">مفصل</option></select><span class="tool-spacer"></span><button class="tool-button" id="voiceButton" title="إدخال صوتي" aria-label="إدخال صوتي">♩</button><button class="tool-button stop-button" id="stopButton" title="إيقاف" aria-label="إيقاف" hidden>■</button></div>
+  <form class="composer" id="chatForm"><textarea id="messageInput" rows="1" placeholder="اكتب ما تريد صياغته..." aria-label="اكتب طلبك"></textarea><button class="send-button" type="submit" aria-label="إرسال">↑</button></form>
+  <div class="composer-bottom"><span id="attachmentLabel"></span><span>قد تحتاج النصوص المهمة إلى مراجعة قبل إرسالها.</span></div>
+ </div>
+ <nav class="mobile-nav"><button class="mobile-nav-item active" data-page="home"><span>⌂</span><small>المساعد</small></button><button class="mobile-nav-item" data-page="discover"><span>✎</span><small>الأدوات</small></button><button class="mobile-nav-item" data-page="history"><span>◷</span><small>السجل</small></button><button class="mobile-nav-item" data-page="settings"><span>⚙</span><small>الإعدادات</small></button></nav>
+</main></div>
+<div class="overlay" id="overlay"></div><div class="toast" id="toast" role="status"></div><script src="app.js"></script>
+</body></html>
