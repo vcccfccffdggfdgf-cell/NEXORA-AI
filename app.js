@@ -240,7 +240,7 @@ async function sendMessage(text){
  $("stopButton").hidden=false;
  try{
   const history=chat.messages.slice(-16).map(item=>({role:item.role==="assistant"?"model":"user",text:item.text}));
-  const response=await fetch("/.netlify/functions/chat",{
+  const response=await fetch("/api/chat",{
    method:"POST",headers:{"Content-Type":"application/json"},signal:controller.signal,
    body:JSON.stringify({message:full,messages:history,mode:chat.messages[chat.messages.length-1].mode})
   });
