@@ -81,8 +81,9 @@ function applyLanguage(lang){
 }
 
 function setPage(page){
+ const target=$(page+"Page");if(!target)return;
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- $(page+"Page").classList.add("active");
+ target.classList.add("active");
  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
  $("composerWrap").style.display=page==="home"?"flex":"none";
  if(page==="history")renderHistory();
@@ -334,7 +335,9 @@ document.querySelectorAll("[data-prompt-en], [data-prompt-ar]").forEach(b=>{
  });
 });
 
-$("newChat").addEventListener("click",newChat);
+$("newChat")?.addEventListener("click",newChat);
+ $("sidebarSearchToggle")?.addEventListener("click",()=>{$("sidebarSearchField").classList.toggle("show");if($("sidebarSearchField").classList.contains("show"))$("sidebarSearch").focus();});
+ $("imagesShortcut")?.addEventListener("click",()=>{$("attachButton").click();});
 
 $("chatForm").addEventListener("submit",e=>{
  e.preventDefault();
@@ -407,7 +410,7 @@ $("voiceButton").addEventListener("click",()=>{
 });
 $("voiceModeButton").addEventListener("click",toggleVoiceMode);
 
-$("topNewChat")?.addEventListener("click",newChat);
+$("topVoiceButton")?.addEventListener("click",toggleVoiceMode);
  $("sidebarSearch")?.addEventListener("input",renderRecent);
 
 $("stopButton").addEventListener("click",()=>{
