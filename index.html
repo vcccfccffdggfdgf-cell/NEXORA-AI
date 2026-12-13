@@ -11,57 +11,59 @@
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
- <div class="brand-row"><a class="brand" href="#" data-page="home"><img src="mark.svg" class="brand-icon" alt=""><span>Qalam</span></a><button class="icon-btn close-sidebar mobile-only" id="closeSidebar" aria-label="إغلاق">×</button></div>
- <button class="new-chat" id="newChat"><span>＋</span><span>محادثة جديدة</span></button>
- <label class="sidebar-search"><span>⌕</span><input id="sidebarSearch" type="search" placeholder="ابحث في المحادثات..." aria-label="ابحث في المحادثات"></label>
- <div class="side-section-label">مساحة العمل</div>
- <nav class="side-nav">
-  <button class="nav-link active" data-page="home"><span class="nav-symbol">◌</span><span>المحادثة</span></button>
-  <button class="nav-link" data-page="discover"><span class="nav-symbol">✎</span><span>أدوات الكتابة</span></button>
-  <button class="nav-link" data-page="history"><span class="nav-symbol">▤</span><span>المكتبة والسجل</span></button>
-  <button class="nav-link" data-page="settings"><span class="nav-symbol">⚙</span><span>الإعدادات</span></button>
+ <div class="brand-row"><a class="brand" href="#" data-page="home"><span>Qalam</span></a><button class="icon-btn close-sidebar mobile-only" id="closeSidebar" aria-label="إغلاق">×</button></div>
+ <div class="sidebar-tools"><button class="sidebar-search-icon" id="sidebarSearchToggle" aria-label="بحث">⌕</button></div>
+ <nav class="reference-nav">
+  <button class="reference-link" id="imagesShortcut"><span class="reference-icon">▧</span><span>Images</span></button>
+  <button class="reference-link" data-page="history"><span class="reference-icon">▥</span><span>Library</span></button>
+  <button class="reference-link" data-page="settings"><span class="reference-icon">☷</span><span>Customize</span></button>
+  <button class="reference-link" data-page="projects"><span class="reference-icon">▱</span><span>Projects</span></button>
+  <button class="reference-link" data-page="remote"><span class="reference-icon">▣</span><span>Remote</span></button>
+  <button class="reference-link" data-page="discover"><span class="reference-icon">⊞</span><span>Explore</span></button>
+  <button class="reference-link" data-page="scheduled"><span class="reference-icon">◷</span><span>Scheduled prompts</span></button>
+  <button class="reference-link" data-page="students"><span class="reference-icon">♧</span><span>Students</span></button>
+  <button class="reference-link" data-page="notebooks"><span class="reference-icon">▤</span><span>Notebooks</span></button>
+  <button class="reference-link" data-page="connectors"><span class="reference-icon">⊙</span><span>Connectors</span></button>
  </nav>
- <div class="side-section-label recent-label">الأخيرة</div><div class="recent-list" id="recentList"></div>
+ <div class="sidebar-divider"></div>
+ <div class="recent-title">Recents</div>
+ <label class="sidebar-search-field" id="sidebarSearchField"><input id="sidebarSearch" type="search" placeholder="Search conversations..." aria-label="Search conversations"></label>
+ <div class="recent-list" id="recentList"></div>
+ <div class="sidebar-bottom"><button class="sidebar-chat-button" id="newChat"><span>▱</span> Chat</button></div>
  </aside>
 <main class="main">
- <header class="topbar"><div class="topbar-start"><button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button><button class="top-new-chat" id="topNewChat" aria-label="محادثة جديدة" title="محادثة جديدة">＋</button></div><div class="mobile-brand">Qalam</div><div class="top-actions"><button class="icon-btn" id="topSearch" aria-label="بحث" title="بحث">⌕</button></div></header>
+ <header class="topbar"><div class="topbar-start"><button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button><button class="top-plan-button" type="button"><span>✦</span> Get Plus</button></div><div class="mobile-brand">Qalam</div><div class="top-actions"><button class="icon-btn" id="topSearch" aria-label="بحث" title="Search">⌕</button><button class="icon-btn voice-top-button" type="button" aria-label="محادثة صوتية" id="topVoiceButton">◌</button></div></header>
  <section class="page active" id="homePage">
-  <div class="welcome" id="welcome"><img class="welcome-mark-symbol" src="mark.svg" alt="Qalam"></div>
+  <div class="welcome" id="welcome">
+   <img class="welcome-mark-symbol" src="mark.svg" alt="Qalam">
+   <div class="reference-suggestions">
+    <button class="reference-suggestion" data-prompt-ar="ساعدني على تعلّم موضوع جديد خطوة بخطوة." data-prompt-en="Help me learn something new step by step."><span>♧</span><span>Learn something</span></button>
+    <button class="reference-suggestion" data-prompt-ar="ساعدني في إنشاء فكرة لصورة." data-prompt-en="Help me create an image idea."><span>▧</span><span>Create an image</span></button>
+    <button class="reference-suggestion" data-prompt-ar="ساعدني في كتابة نص أو تحريره." data-prompt-en="Help me write or edit something."><span>✎</span><span>Write or edit</span></button>
+   </div>
+  </div>
   <div class="messages" id="messages"></div>
  </section>
- <section class="page content-page" id="historyPage"><div class="page-heading"><div class="eyebrow">مساحة العمل</div><h1>سجل المحادثات</h1><p>ارجع إلى نصوصك ومحادثاتك السابقة.</p></div><div class="history-tools"><input id="historySearch" type="search" placeholder="ابحث في محادثاتك..."><button id="exportAll" class="subtle-button">تصدير الكل</button></div><div class="history-list" id="historyList"></div></section>
- <section class="page content-page" id="discoverPage"><div class="page-heading"><div class="eyebrow">QALAM TOOLS</div><h1>أدوات الكتابة</h1><p>كل ما تحتاجه لصياغة نص أفضل، في مكان واحد.</p></div>
-  <div class="tool-grid">
-   <button class="tool-card" data-prompt-ar="اكتب إيميلًا رسميًا حول: " data-prompt-en="Write a formal email about: "><span>✉</span><b>كتابة الإيميلات</b><small>رسائل عمل، متابعة، وطلبات رسمية.</small></button>
-   <button class="tool-card" data-prompt-ar="اكتب طلبًا رسميًا بخصوص: " data-prompt-en="Write a formal request about: "><span>▤</span><b>الطلبات الرسمية</b><small>إجازة، إذن، موافقة، أو تقديم طلب.</small></button>
-   <button class="tool-card" data-prompt-ar="أنشئ تقريرًا منظمًا عن: " data-prompt-en="Create a structured report about: "><span>▥</span><b>التقارير</b><small>تقارير واضحة بعناوين ونقاط.</small></button>
-   <button class="tool-card" data-prompt-ar="حسّن صياغة النص التالي مع الحفاظ على معناه: " data-prompt-en="Improve the wording of this text while preserving its meaning: "><span>✧</span><b>تحسين الأسلوب</b><small>صياغة أقوى وأكثر سلاسة.</small></button>
-   <button class="tool-card" data-prompt-ar="دقّق النص التالي لغويًا وإملائيًا: " data-prompt-en="Proofread the following text for grammar and spelling: "><span>✓</span><b>التدقيق اللغوي</b><small>إملاء، نحو، وترقيم.</small></button>
-   <button class="tool-card" data-prompt-ar="لخّص النص التالي مع الاحتفاظ بأهم المعلومات: " data-prompt-en="Summarize the following text while retaining key information: "><span>≡</span><b>تلخيص النصوص</b><small>اختصر دون فقدان الفكرة.</small></button>
-   <button class="tool-card" data-prompt-ar="ترجم النص التالي إلى اللغة التي أحددها، بصياغة طبيعية: " data-prompt-en="Translate the following text naturally into the language I specify: "><span>文</span><b>الترجمة</b><small>ترجمة طبيعية وليست حرفية.</small></button>
-   <button class="tool-card" data-prompt-ar="اكتب إعلانًا جذابًا عن: " data-prompt-en="Write an engaging advertisement about: "><span>✦</span><b>الإعلانات والمحتوى</b><small>وصف منتجات ومنشورات احترافية.</small></button>
-   <button class="tool-card" data-prompt-ar="اكتب سيرة ذاتية احترافية اعتمادًا على هذه المعلومات: " data-prompt-en="Create a professional CV based on these details: "><span>▣</span><b>السيرة الذاتية</b><small>قدّم خبراتك ومهاراتك بوضوح.</small></button>
-   <button class="tool-card" data-prompt-ar="اكتب محضر اجتماع منظمًا اعتمادًا على هذه الملاحظات: " data-prompt-en="Create organized meeting minutes from these notes: "><span>▦</span><b>محاضر الاجتماعات</b><small>قرارات ومهام ونقاط متابعة.</small></button>
-  </div>
- </section>
- <section class="page content-page" id="settingsPage"><div class="page-heading"><div class="eyebrow">PREFERENCES</div><h1>الإعدادات</h1><p>خصّص تجربة Qalam كما تحب.</p></div><div class="settings-card">
-  <div class="setting-row"><div><b>لغة الواجهة</b><small>اختر لغة التطبيق.</small></div><select id="languageSelect"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></div>
-  <div class="setting-row"><div><b>المظهر</b><small>هوية Qalam الكحلية والذهبية.</small></div><span class="setting-value">Navy · Gold · White</span></div>
-  <div class="setting-row"><div><b>حفظ المحادثات</b><small>تُحفظ محليًا على هذا الجهاز.</small></div><span class="setting-value">محلي</span></div>
-  <div class="setting-row"><div><b>محرك الذكاء الاصطناعي</b><small>الاتصال عبر Gemini وNetlify.</small></div><span class="status-pill">متصل بالخادم</span></div>
-  <button class="danger-button" id="clearChats">حذف جميع المحادثات</button>
- </div></section>
+ <section class="page content-page" id="historyPage"><div class="page-heading"><div class="eyebrow">Library</div><h1>Library</h1></div><div class="history-tools"><input id="historySearch" type="search" placeholder="Search..."><button id="exportAll" class="subtle-button">Export all</button></div><div class="history-list" id="historyList"></div></section>
+ <section class="page content-page" id="discoverPage"><div class="page-heading"><div class="eyebrow">Explore</div><h1>Explore</h1><p>Learn something, create an image, or write and edit.</p></div><div class="reference-explore"><button class="reference-explore-item" data-prompt-ar="ساعدني على تعلّم موضوع جديد خطوة بخطوة." data-prompt-en="Help me learn something new step by step."><span>♧</span>Learn something</button><button class="reference-explore-item" data-prompt-ar="ساعدني في إنشاء فكرة لصورة." data-prompt-en="Help me create an image idea."><span>▧</span>Create an image</button><button class="reference-explore-item" data-prompt-ar="ساعدني في كتابة نص أو تحريره." data-prompt-en="Help me write or edit something."><span>✎</span>Write or edit</button></div></section>
+ <section class="page content-page" id="settingsPage"><div class="page-heading"><div class="eyebrow">Customize</div><h1>Customize</h1></div><div class="settings-card"><div class="setting-row"><div><b>Language</b></div><select id="languageSelect"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></div><button class="danger-button" id="clearChats">Clear all chats</button></div></section>
+ <section class="page content-page reference-empty-page" id="projectsPage"><div class="page-heading"><div class="eyebrow">Projects</div><h1>Projects</h1></div></section>
+<section class="page content-page reference-empty-page" id="remotePage"><div class="page-heading"><div class="eyebrow">Remote</div><h1>Remote</h1></div></section>
+<section class="page content-page reference-empty-page" id="scheduledPage"><div class="page-heading"><div class="eyebrow">Scheduled prompts</div><h1>Scheduled prompts</h1></div></section>
+<section class="page content-page reference-empty-page" id="studentsPage"><div class="page-heading"><div class="eyebrow">Students</div><h1>Students</h1></div></section>
+<section class="page content-page reference-empty-page" id="notebooksPage"><div class="page-heading"><div class="eyebrow">Notebooks</div><h1>Notebooks</h1></div></section>
+<section class="page content-page reference-empty-page" id="connectorsPage"><div class="page-heading"><div class="eyebrow">Connectors</div><h1>Connectors</h1></div></section>
  <div class="composer-wrap" id="composerWrap">
   <form class="composer" id="chatForm" aria-label="اكتب إلى قلم">
    <button class="composer-icon attach-control" id="attachButton" type="button" aria-label="إرفاق ملف" title="إرفاق ملف">＋</button>
    <input type="file" id="fileInput" hidden>
-   <textarea id="messageInput" rows="1" placeholder="اكتب ما تريد صياغته..." aria-label="اكتب طلبك"></textarea>
+   <textarea id="messageInput" rows="1" placeholder="Ask Qalam" aria-label="اكتب طلبك"></textarea>
    <button class="composer-icon mic-control" id="voiceButton" type="button" aria-label="إدخال صوتي" title="إملاء صوتي"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg></button>
    <button class="voice-mode-button" id="voiceModeButton" type="button" aria-label="محادثة صوتية" aria-pressed="false" title="محادثة صوتية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4m4-8v12m4-15v18m4-14v10m4-7v4"/></svg></button>
    <button class="send-button" type="submit" aria-label="إرسال">↑</button>
    <button class="tool-button stop-button" id="stopButton" type="button" title="إيقاف الرد" aria-label="إيقاف الرد" hidden>■</button>
   </form>
-  <div class="composer-meta"><select class="model-select" id="modeSelect" aria-label="أسلوب الإجابة"><option value="balanced">متوازن</option><option value="fast">مختصر</option><option value="deep">مفصل</option></select><span id="attachmentLabel"></span><span class="composer-hint">قد يخطئ الذكاء الاصطناعي؛ راجع المعلومات المهمة.</span></div>
+  <div class="composer-meta"><select class="model-select" id="modeSelect" aria-label="Mode" hidden><option value="balanced">Balanced</option><option value="fast">Fast</option><option value="deep">Deep</option></select><span id="attachmentLabel"></span></div>
  </div>
  </main></div>
 <div class="overlay" id="overlay"></div><div class="toast" id="toast" role="status"></div><script src="app.js"></script>
