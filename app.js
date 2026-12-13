@@ -60,7 +60,7 @@ function applyLanguage(lang){
  });
  $("languageSelect").value=lang;
  document.querySelectorAll("[data-prompt-en]").forEach(el=>{
-  el.dataset.prompt=el.dataset["prompt"+lang.toUpperCase()]||el.dataset.promptEn;
+  el.dataset.prompt=el.dataset["prompt"+lang[0].toUpperCase()+lang.slice(1)]||el.dataset.promptEn||el.dataset.promptAr;
  });
  renderRecent();
  renderHistory();
@@ -134,6 +134,12 @@ function renderMessages(){
   bubble.innerHTML=m.role==="assistant"?renderRichText(m.text):escapeHTML(m.text).replace(/\n/g,"<br>");
   row.appendChild(bubble);
   host.appendChild(row);
+  if(m.role==="assistant"){
+   const actions=document.createElement("div");actions.className="message-actions";
+   const copy=document.createElement("button");copy.type="button";copy.textContent=currentLang==="ar"?"نسخ النص":currentLang==="fr"?"Copier":"Copy";
+   copy.onclick=()=>{if(navigator.clipboard?.writeText){navigator.clipboard.writeText(m.text).then(()=>toast(currentLang==="ar"?"تم نسخ النص":"Copied")).catch(()=>toast("Copy unavailable"));}else toast("Copy unavailable");};
+   actions.appendChild(copy);row.appendChild(actions);
+  }
  });
 
  $("homePage").scrollTop=$("homePage").scrollHeight;
@@ -246,7 +252,7 @@ document.querySelectorAll("[data-page]").forEach(b=>{
 document.querySelectorAll("[data-prompt-en], [data-prompt-ar]").forEach(b=>{
  b.addEventListener("click",()=>{
   setPage("home");
-  sendMessage(b.dataset["prompt"+currentLang.toUpperCase()]||b.dataset.promptEn||b.dataset.promptAr);
+  sendMessage(b.dataset["prompt"+currentLang[0].toUpperCase()+currentLang.slice(1)]||b.dataset.promptEn||b.dataset.promptAr);
  });
 });
 
@@ -348,7 +354,7 @@ renderMessages();
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./service-worker.js").catch((error) => {
-      console.warn("ATLAS offline support could not be enabled:", error);
+      console.warn("Qalam offline support could not be enabled:", error);
     });
   });
 }
