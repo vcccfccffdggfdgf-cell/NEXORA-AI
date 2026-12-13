@@ -6,9 +6,9 @@ let activeRequestController=null,activeRequestId=0;
 let voiceModeActive=false,voiceRecognition=null,voiceSpeaking=false;
 
 const translations={
-en:{newChat:"New chat",workspace:"WORKSPACE",home:"Home",history:"History",discover:"Discover",settings:"Settings",recent:"RECENT CONVERSATIONS",personalWorkspace:"Personal workspace",tagline:"Intelligence, refined.",workspaceTitle:"AI WORKSPACE",eyebrow:"A CLEARER WAY TO THINK",greeting:"What would you like<br><em>to explore?</em>",welcomeCopy:"A thoughtful space to ask, create, learn and get things done.",learn:"Learn",learnDesc:"Understand something new",create:"Create",createDesc:"Turn ideas into a plan",code:"Code",codeDesc:"Build and solve problems",plan:"Plan",planDesc:"Bring structure to your day",historyTitle:"Conversation history",historyCopy:"Your previous conversations, saved on this device.",searchConversations:"Search conversations...",exportAll:"Export all",discoverTitle:"Explore possibilities",discoverCopy:"Choose a starting point for your next task.",research:"Research & learn",researchDesc:"Break down topics and explore ideas",brainstorm:"Brainstorm",brainstormDesc:"Generate and shape new concepts",programming:"Programming",programmingDesc:"Understand, write and debug code",writing:"Writing",writingDesc:"Draft, rewrite and improve text",inspiredBy:"Inspired by modern AI workspaces",inspiredCopy:"ATLAS brings together a clean chat experience, saved conversations, writing and coding shortcuts, and a focused workspace. External AI models and live web search can be connected in a later version.",preferences:"PREFERENCES",settingsTitle:"Settings",settingsCopy:"Configure your ATLAS workspace.",language:"Language",languageDesc:"Change the interface language.",appearance:"Appearance",appearanceDesc:"A minimal black interface.",blackTheme:"Black / White",privacy:"Conversation storage",privacyDesc:"Conversations stay in this browser on this device.",localStorage:"Local",aiProvider:"AI connection",aiProviderDesc:"Gemini AI is connected through Netlify.",notConnected:"Gemini connection",clearChats:"Delete all conversations",generalMode:"General",creativeMode:"Creative",reasoningMode:"Reasoning",codingMode:"Coding",messagePlaceholder:"Write what you need...",disclaimer:"ATLAS may make mistakes. Verify important information.",noChats:"No conversations yet.",noResults:"No matching conversations.",saved:"Saved on this device.",attachUnsupported:"File selected. File reading is not enabled yet.",voiceUnsupported:"Voice input is not supported by this browser.",voiceListening:"Listening… speak now.",confirmClear:"Delete all saved conversations from this browser?",deleted:"All conversations deleted.",exported:"Conversation export prepared.",searchHint:"Search your conversations.",aiNotice:"Connecting to Gemini...",file:"File",thinking:"Qalam is preparing your text…"},
-ar:{newChat:"محادثة جديدة",workspace:"مساحة العمل",home:"الرئيسية",history:"السجل",discover:"استكشف",settings:"الإعدادات",recent:"المحادثات الأخيرة",personalWorkspace:"مساحة العمل الشخصية",tagline:"ذكاء، بأسلوب متقن.",workspaceTitle:"مساحة الذكاء الاصطناعي",eyebrow:"طريقة أوضح للتفكير",greeting:"ماذا تودّ<br><em>أن تستكشف؟</em>",welcomeCopy:"مساحة هادئة للسؤال والإبداع والتعلّم وإنجاز المهام.",learn:"تعلّم",learnDesc:"افهم شيئًا جديدًا",create:"إبداع",createDesc:"حوّل الأفكار إلى خطة",code:"برمجة",codeDesc:"أنشئ حلولًا واكتب الأكواد",plan:"تنظيم",planDesc:"رتّب مهام يومك",historyTitle:"سجل المحادثات",historyCopy:"محادثاتك السابقة محفوظة على هذا الجهاز.",searchConversations:"ابحث في المحادثات...",exportAll:"تصدير الكل",discoverTitle:"اكتشف الإمكانيات",discoverCopy:"اختر نقطة بداية لمهمتك التالية.",research:"البحث والتعلّم",researchDesc:"افهم المواضيع واستكشف الأفكار",brainstorm:"العصف الذهني",brainstormDesc:"ابتكر أفكارًا وطوّرها",programming:"البرمجة",programmingDesc:"افهم الأكواد واكتبها وأصلحها",writing:"الكتابة",writingDesc:"اكتب النصوص وأعد صياغتها وحسّنها",inspiredBy:"مستوحى من مساحات الذكاء الاصطناعي الحديثة",inspiredCopy:"يجمع ATLAS بين تجربة محادثة واضحة وسجل محفوظ واختصارات للكتابة والبرمجة ومساحة عمل مركّزة. يمكن ربط نماذج ذكاء اصطناعي خارجية والبحث المباشر على الويب في إصدار لاحق.",preferences:"التفضيلات",settingsTitle:"الإعدادات",settingsCopy:"خصّص مساحة عمل ATLAS.",language:"اللغة",languageDesc:"غيّر لغة واجهة التطبيق.",appearance:"المظهر",appearanceDesc:"واجهة سوداء بسيطة.",blackTheme:"أسود / أبيض",privacy:"حفظ المحادثات",privacyDesc:"تُحفظ المحادثات في هذا المتصفح على هذا الجهاز.",localStorage:"محلي",aiProvider:"اتصال الذكاء الاصطناعي",aiProviderDesc:"يتم الاتصال بـ Gemini عبر Netlify.",notConnected:"اتصال Gemini",clearChats:"حذف جميع المحادثات",generalMode:"عام",creativeMode:"إبداعي",reasoningMode:"استدلال",codingMode:"برمجة",messagePlaceholder:"اكتب ما تريد صياغته...",disclaimer:"قد يخطئ ATLAS. تحقّق من المعلومات المهمة.",noChats:"لا توجد محادثات بعد.",noResults:"لا توجد محادثات مطابقة.",saved:"تم الحفظ على هذا الجهاز.",attachUnsupported:"تم اختيار الملف. قراءة محتوى الملفات غير مفعّلة بعد.",voiceUnsupported:"الإدخال الصوتي غير مدعوم في هذا المتصفح.",voiceListening:"جارٍ الاستماع… تكلّم الآن.",confirmClear:"هل تريد حذف جميع المحادثات المحفوظة في هذا المتصفح؟",deleted:"تم حذف جميع المحادثات.",exported:"تم تجهيز تصدير المحادثات.",searchHint:"ابحث في محادثاتك.",aiNotice:"جارٍ الاتصال بـ Gemini...",file:"ملف",thinking:"قلم يجهّز النص…"},
-fr:{newChat:"Nouvelle discussion",workspace:"ESPACE DE TRAVAIL",home:"Accueil",history:"Historique",discover:"Découvrir",settings:"Paramètres",recent:"DISCUSSIONS RÉCENTES",personalWorkspace:"Espace personnel",tagline:"L’intelligence, avec précision.",workspaceTitle:"ESPACE IA",eyebrow:"UNE FAÇON PLUS CLAIRE DE PENSER",greeting:"Que souhaitez-vous<br><em>explorer ?</em>",welcomeCopy:"Un espace pour poser des questions, créer, apprendre et avancer.",learn:"Apprendre",learnDesc:"Comprendre quelque chose",create:"Créer",createDesc:"Transformer une idée en plan",code:"Coder",codeDesc:"Créer et résoudre",plan:"Organiser",planDesc:"Structurer votre journée",historyTitle:"Historique des discussions",historyCopy:"Vos discussions précédentes, enregistrées sur cet appareil.",searchConversations:"Rechercher des discussions...",exportAll:"Tout exporter",discoverTitle:"Explorer les possibilités",discoverCopy:"Choisissez un point de départ.",research:"Recherche et apprentissage",researchDesc:"Comprendre des sujets et explorer des idées",brainstorm:"Brainstorming",brainstormDesc:"Générer et développer des idées",programming:"Programmation",programmingDesc:"Comprendre, écrire et corriger du code",writing:"Rédaction",writingDesc:"Rédiger, reformuler et améliorer",inspiredBy:"Inspiré des espaces IA modernes",inspiredCopy:"ATLAS réunit une interface de discussion claire, un historique enregistré et des raccourcis pour l’écriture et le code. Des modèles IA externes et la recherche web pourront être connectés ultérieurement.",preferences:"PRÉFÉRENCES",settingsTitle:"Paramètres",settingsCopy:"Configurez votre espace ATLAS.",language:"Langue",languageDesc:"Changer la langue de l’interface.",appearance:"Apparence",appearanceDesc:"Une interface noire minimaliste.",blackTheme:"Noir / Blanc",privacy:"Stockage des discussions",privacyDesc:"Les discussions restent dans ce navigateur sur cet appareil.",localStorage:"Local",aiProvider:"Connexion IA",aiProviderDesc:"Gemini est connecté via Netlify.",notConnected:"Connexion Gemini",clearChats:"Supprimer toutes les discussions",generalMode:"Général",creativeMode:"Créatif",reasoningMode:"Raisonnement",codingMode:"Code",messagePlaceholder:"Décrivez ce que vous souhaitez rédiger...",disclaimer:"ATLAS peut se tromper. Vérifiez les informations importantes.",noChats:"Aucune discussion pour le moment.",noResults:"Aucune discussion correspondante.",saved:"Enregistré sur cet appareil.",attachUnsupported:"Fichier sélectionné. La lecture du contenu des fichiers n’est pas encore activée.",voiceUnsupported:"La saisie vocale n’est pas prise en charge par ce navigateur.",voiceListening:"Écoute en cours… parlez maintenant.",confirmClear:"Supprimer toutes les discussions enregistrées dans ce navigateur ?",deleted:"Toutes les discussions ont été supprimées.",exported:"Export des discussions préparé.",aiNotice:"Connexion à Gemini...",file:"Fichier",thinking:"Qalam prépare votre texte…"}
+en:{newChat:"New chat",workspace:"WORKSPACE",home:"Home",history:"History",discover:"Discover",settings:"Settings",recent:"RECENT CONVERSATIONS",personalWorkspace:"Personal workspace",tagline:"Intelligence, refined.",workspaceTitle:"AI WORKSPACE",eyebrow:"A CLEARER WAY TO THINK",greeting:"",welcomeCopy:"",learn:"Learn",learnDesc:"Understand something new",create:"Create",createDesc:"Turn ideas into a plan",code:"Code",codeDesc:"Build and solve problems",plan:"Plan",planDesc:"Bring structure to your day",historyTitle:"Conversation history",historyCopy:"Your previous conversations, saved on this device.",searchConversations:"Search conversations...",exportAll:"Export all",discoverTitle:"Explore possibilities",discoverCopy:"Choose a starting point for your next task.",research:"Research & learn",researchDesc:"Break down topics and explore ideas",brainstorm:"Brainstorm",brainstormDesc:"Generate and shape new concepts",programming:"Programming",programmingDesc:"Understand, write and debug code",writing:"Writing",writingDesc:"Draft, rewrite and improve text",inspiredBy:"Inspired by modern AI workspaces",inspiredCopy:"ATLAS brings together a clean chat experience, saved conversations, writing and coding shortcuts, and a focused workspace. External AI models and live web search can be connected in a later version.",preferences:"PREFERENCES",settingsTitle:"Settings",settingsCopy:"Configure your ATLAS workspace.",language:"Language",languageDesc:"Change the interface language.",appearance:"Appearance",appearanceDesc:"A minimal black interface.",blackTheme:"Black / White",privacy:"Conversation storage",privacyDesc:"Conversations stay in this browser on this device.",localStorage:"Local",aiProvider:"AI connection",aiProviderDesc:"Gemini AI is connected through Netlify.",notConnected:"Gemini connection",clearChats:"Delete all conversations",generalMode:"General",creativeMode:"Creative",reasoningMode:"Reasoning",codingMode:"Coding",messagePlaceholder:"Write what you need...",disclaimer:"ATLAS may make mistakes. Verify important information.",noChats:"No conversations yet.",noResults:"No matching conversations.",saved:"Saved on this device.",attachUnsupported:"File selected. File reading is not enabled yet.",voiceUnsupported:"Voice input is not supported by this browser.",voiceListening:"Listening… speak now.",confirmClear:"Delete all saved conversations from this browser?",deleted:"All conversations deleted.",exported:"Conversation export prepared.",searchHint:"Search your conversations.",aiNotice:"Connecting to Gemini...",file:"File",thinking:"Qalam is preparing your text…"},
+ar:{newChat:"محادثة جديدة",workspace:"مساحة العمل",home:"الرئيسية",history:"السجل",discover:"استكشف",settings:"الإعدادات",recent:"المحادثات الأخيرة",personalWorkspace:"مساحة العمل الشخصية",tagline:"ذكاء، بأسلوب متقن.",workspaceTitle:"مساحة الذكاء الاصطناعي",eyebrow:"طريقة أوضح للتفكير",greeting:"",welcomeCopy:"",learn:"تعلّم",learnDesc:"افهم شيئًا جديدًا",create:"إبداع",createDesc:"حوّل الأفكار إلى خطة",code:"برمجة",codeDesc:"أنشئ حلولًا واكتب الأكواد",plan:"تنظيم",planDesc:"رتّب مهام يومك",historyTitle:"سجل المحادثات",historyCopy:"محادثاتك السابقة محفوظة على هذا الجهاز.",searchConversations:"ابحث في المحادثات...",exportAll:"تصدير الكل",discoverTitle:"اكتشف الإمكانيات",discoverCopy:"اختر نقطة بداية لمهمتك التالية.",research:"البحث والتعلّم",researchDesc:"افهم المواضيع واستكشف الأفكار",brainstorm:"العصف الذهني",brainstormDesc:"ابتكر أفكارًا وطوّرها",programming:"البرمجة",programmingDesc:"افهم الأكواد واكتبها وأصلحها",writing:"الكتابة",writingDesc:"اكتب النصوص وأعد صياغتها وحسّنها",inspiredBy:"مستوحى من مساحات الذكاء الاصطناعي الحديثة",inspiredCopy:"يجمع ATLAS بين تجربة محادثة واضحة وسجل محفوظ واختصارات للكتابة والبرمجة ومساحة عمل مركّزة. يمكن ربط نماذج ذكاء اصطناعي خارجية والبحث المباشر على الويب في إصدار لاحق.",preferences:"التفضيلات",settingsTitle:"الإعدادات",settingsCopy:"خصّص مساحة عمل ATLAS.",language:"اللغة",languageDesc:"غيّر لغة واجهة التطبيق.",appearance:"المظهر",appearanceDesc:"واجهة سوداء بسيطة.",blackTheme:"أسود / أبيض",privacy:"حفظ المحادثات",privacyDesc:"تُحفظ المحادثات في هذا المتصفح على هذا الجهاز.",localStorage:"محلي",aiProvider:"اتصال الذكاء الاصطناعي",aiProviderDesc:"يتم الاتصال بـ Gemini عبر Netlify.",notConnected:"اتصال Gemini",clearChats:"حذف جميع المحادثات",generalMode:"عام",creativeMode:"إبداعي",reasoningMode:"استدلال",codingMode:"برمجة",messagePlaceholder:"اكتب ما تريد صياغته...",disclaimer:"قد يخطئ ATLAS. تحقّق من المعلومات المهمة.",noChats:"لا توجد محادثات بعد.",noResults:"لا توجد محادثات مطابقة.",saved:"تم الحفظ على هذا الجهاز.",attachUnsupported:"تم اختيار الملف. قراءة محتوى الملفات غير مفعّلة بعد.",voiceUnsupported:"الإدخال الصوتي غير مدعوم في هذا المتصفح.",voiceListening:"جارٍ الاستماع… تكلّم الآن.",confirmClear:"هل تريد حذف جميع المحادثات المحفوظة في هذا المتصفح؟",deleted:"تم حذف جميع المحادثات.",exported:"تم تجهيز تصدير المحادثات.",searchHint:"ابحث في محادثاتك.",aiNotice:"جارٍ الاتصال بـ Gemini...",file:"ملف",thinking:"قلم يجهّز النص…"},
+fr:{newChat:"Nouvelle discussion",workspace:"ESPACE DE TRAVAIL",home:"Accueil",history:"Historique",discover:"Découvrir",settings:"Paramètres",recent:"DISCUSSIONS RÉCENTES",personalWorkspace:"Espace personnel",tagline:"L’intelligence, avec précision.",workspaceTitle:"ESPACE IA",eyebrow:"UNE FAÇON PLUS CLAIRE DE PENSER",greeting:"",welcomeCopy:"",learn:"Apprendre",learnDesc:"Comprendre quelque chose",create:"Créer",createDesc:"Transformer une idée en plan",code:"Coder",codeDesc:"Créer et résoudre",plan:"Organiser",planDesc:"Structurer votre journée",historyTitle:"Historique des discussions",historyCopy:"Vos discussions précédentes, enregistrées sur cet appareil.",searchConversations:"Rechercher des discussions...",exportAll:"Tout exporter",discoverTitle:"Explorer les possibilités",discoverCopy:"Choisissez un point de départ.",research:"Recherche et apprentissage",researchDesc:"Comprendre des sujets et explorer des idées",brainstorm:"Brainstorming",brainstormDesc:"Générer et développer des idées",programming:"Programmation",programmingDesc:"Comprendre, écrire et corriger du code",writing:"Rédaction",writingDesc:"Rédiger, reformuler et améliorer",inspiredBy:"Inspiré des espaces IA modernes",inspiredCopy:"ATLAS réunit une interface de discussion claire, un historique enregistré et des raccourcis pour l’écriture et le code. Des modèles IA externes et la recherche web pourront être connectés ultérieurement.",preferences:"PRÉFÉRENCES",settingsTitle:"Paramètres",settingsCopy:"Configurez votre espace ATLAS.",language:"Langue",languageDesc:"Changer la langue de l’interface.",appearance:"Apparence",appearanceDesc:"Une interface noire minimaliste.",blackTheme:"Noir / Blanc",privacy:"Stockage des discussions",privacyDesc:"Les discussions restent dans ce navigateur sur cet appareil.",localStorage:"Local",aiProvider:"Connexion IA",aiProviderDesc:"Gemini est connecté via Netlify.",notConnected:"Connexion Gemini",clearChats:"Supprimer toutes les discussions",generalMode:"Général",creativeMode:"Créatif",reasoningMode:"Raisonnement",codingMode:"Code",messagePlaceholder:"Décrivez ce que vous souhaitez rédiger...",disclaimer:"ATLAS peut se tromper. Vérifiez les informations importantes.",noChats:"Aucune discussion pour le moment.",noResults:"Aucune discussion correspondante.",saved:"Enregistré sur cet appareil.",attachUnsupported:"Fichier sélectionné. La lecture du contenu des fichiers n’est pas encore activée.",voiceUnsupported:"La saisie vocale n’est pas prise en charge par ce navigateur.",voiceListening:"Écoute en cours… parlez maintenant.",confirmClear:"Supprimer toutes les discussions enregistrées dans ce navigateur ?",deleted:"Toutes les discussions ont été supprimées.",exported:"Export des discussions préparé.",aiNotice:"Connexion à Gemini...",file:"Fichier",thinking:"Qalam prépare votre texte…"}
 };
 
 
@@ -40,9 +40,22 @@ function formatAssistantText(value){
 }
 
 function t(k){return translations[currentLang]?.[k]||translations.en[k]||k}
-function readChats(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch{return []}}
+function readChats(){
+ try{
+  const raw=JSON.parse(localStorage.getItem(KEY)||"[]");
+  if(!Array.isArray(raw))return [];
+  return raw.filter(c=>c&&typeof c==="object").map((c,i)=>({
+   id:String(c.id||("restored-"+i)),
+   title:String(c.title||c.name||"محادثة سابقة"),
+   created:Number(c.created)||Number(c.updated)||Date.now(),
+   updated:Number(c.updated)||Number(c.created)||Date.now(),
+   messages:Array.isArray(c.messages)?c.messages.filter(m=>m&&typeof m==="object"&&typeof m.text==="string"&&(m.role==="user"||m.role==="assistant")).map(m=>({role:m.role,text:m.text,mode:m.mode||"balanced"})):[]
+  })).filter(c=>c.messages.length);
+ }catch{return []}
+ }
 function save(){localStorage.setItem(KEY,JSON.stringify(chats))}
 function activeChat(){return chats.find(c=>c.id===activeId)}
+function sortChatsRecent(){chats.sort((a,b)=>(Number(b.updated)||Number(b.created)||0)-(Number(a.updated)||Number(a.created)||0));}
 function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
 
@@ -79,15 +92,21 @@ function setPage(page){
 
 function renderRecent(){
  const host=$("recentList");
+ if(!host)return;
  host.innerHTML="";
- if(!chats.length){
-  host.innerHTML=`<div class="recent-empty">${t("noChats")}</div>`;
-  return;
+ const query=($("sidebarSearch")?.value||"").trim().toLocaleLowerCase();
+ const ordered=chats.slice().sort((a,b)=>(Number(b.updated)||Number(b.created)||0)-(Number(a.updated)||Number(a.created)||0));
+ const filtered=ordered.filter(c=>String(c.title||"").toLocaleLowerCase().includes(query)).slice(0,12);
+ if(!filtered.length){
+  const empty=document.createElement("div");empty.className="recent-empty";
+  empty.textContent=query?(currentLang==="ar"?"لا توجد نتائج مطابقة":"No matching chats"):(currentLang==="ar"?"لا توجد محادثات بعد":"No chats yet");
+  host.appendChild(empty);return;
  }
- chats.slice().reverse().slice(0,9).forEach(c=>{
+ filtered.forEach(c=>{
   const b=document.createElement("button");
-  b.className="recent-chat";
-  b.textContent=c.title;
+  b.className="recent-chat"+(c.id===activeId?" active":"");
+  b.textContent=c.title||"محادثة";
+  b.title=b.textContent;
   b.onclick=()=>openChat(c.id);
   host.appendChild(b);
  });
@@ -144,6 +163,7 @@ function renderMessages(){
  });
 
  $("homePage").scrollTop=$("homePage").scrollHeight;
+ renderRecent();
 }
 
 function renderHistory(){
@@ -151,7 +171,7 @@ function renderHistory(){
  if(!host)return;
  host.innerHTML="";
  const q=($("historySearch")?.value||"").toLowerCase();
- const filtered=chats.slice().reverse().filter(c=>c.title.toLowerCase().includes(q));
+ const filtered=chats.slice().sort((a,b)=>(Number(b.updated)||Number(b.created)||0)-(Number(a.updated)||Number(a.created)||0)).filter(c=>String(c.title||"").toLowerCase().includes(q));
 
  if(!filtered.length){
   host.innerHTML=`<div class="recent-empty">${q?t("noResults"):t("noChats")}</div>`;
@@ -164,7 +184,7 @@ function renderHistory(){
   const title=document.createElement("b");
   title.textContent=c.title;
   const meta=document.createElement("small");
-  meta.textContent=`${c.messages.length} · ${t("saved")}`;
+  meta.textContent=`${Array.isArray(c.messages)?c.messages.length:0} · ${t("saved")}`;
   b.append(title,meta);
   b.onclick=()=>{
    openChat(c.id);
@@ -176,6 +196,8 @@ function renderHistory(){
 
 function openChat(chatId){
  activeId=chatId;
+ const chat=activeChat();if(chat)chat.updated=Date.now();
+ sortChatsRecent();save();renderRecent();
  renderMessages();
  setPage("home");
 }
@@ -204,6 +226,7 @@ async function sendMessage(text){
  let full=value;
  if(attachedFile)full+="\n["+t("file")+": "+attachedFile+"]";
  chat.messages.push({role:"user",text:full,mode:$("modeSelect").value});
+ chat.updated=Date.now();sortChatsRecent();
  save(); attachedFile=null; $("attachmentLabel").textContent="";
  $("messageInput").value=""; $("messageInput").style.height="auto";
  renderMessages(); renderRecent();
@@ -319,6 +342,7 @@ $("chatForm").addEventListener("submit",e=>{
 });
 
 $("messageInput").addEventListener("input",e=>{
+ $("chatForm").classList.toggle("has-text",!!e.target.value.trim());
  e.target.style.height="auto";
  e.target.style.height=Math.min(e.target.scrollHeight,210)+"px";
 });
@@ -383,7 +407,8 @@ $("voiceButton").addEventListener("click",()=>{
 });
 $("voiceModeButton").addEventListener("click",toggleVoiceMode);
 
-$("profileButton").addEventListener("click",()=>setPage("settings"));
+$("topNewChat")?.addEventListener("click",newChat);
+ $("sidebarSearch")?.addEventListener("input",renderRecent);
 
 $("stopButton").addEventListener("click",()=>{
  if(voiceModeActive)stopVoiceMode(false);
@@ -397,8 +422,10 @@ $("stopButton").addEventListener("click",()=>{
 });
 
 applyLanguage(currentLang);
+sortChatsRecent();
 renderRecent();
 renderMessages();
+$("chatForm").classList.toggle("has-text",!!$("messageInput").value.trim());
     
 
 
