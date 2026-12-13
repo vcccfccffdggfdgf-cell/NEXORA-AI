@@ -147,3 +147,6 @@ html,body,.app,.main,.page{background:#080808!important;color:#f4f4f4}
  .messages{width:calc(100% - 26px);padding:14px 0 22px}
  .bubble{font-size:13px}
 }
+
+/* Let the recent-conversations panel fill and scroll within the sidebar. */
+.sidebar .recent-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
