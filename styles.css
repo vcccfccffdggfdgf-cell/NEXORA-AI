@@ -60,3 +60,90 @@ html,body{margin:0;width:100%;height:100%;background:var(--navy);color:var(--ink
 
 /* Keep assistant draft actions below the response text. */
 .message{flex-wrap:wrap}.message-actions{flex-basis:100%;}
+
+/* Qalam — full reference-inspired black workspace */
+:root{--navy:#080808;--navy2:#171717;--navy3:#222;--gold:#fff;--gold2:#e7e7e7;--paper:#080808;--ink:#f4f4f4;--muted:#a3a3a3;--line:#292929}
+html,body,.app,.main,.page{background:#080808!important;color:#f4f4f4}
+.sidebar{background:#202020!important;color:#f5f5f5;border:0;border-inline-end:1px solid #303030;padding:24px 16px 18px}
+.brand{font-size:23px;color:#fff}.brand-icon{filter:brightness(0) invert(1)}
+.new-chat{height:48px;background:#303030;border:1px solid #414141;border-radius:28px;color:#fff;font-size:13px}
+.new-chat>span:first-child{color:#fff}
+.sidebar-search{height:43px;display:flex;align-items:center;gap:10px;border:1px solid #3a3a3a;border-radius:13px;background:#292929;color:#aaa;padding:0 12px;margin-top:12px}
+.sidebar-search span{font-size:23px}.sidebar-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font-size:12px}
+.sidebar-search input::placeholder{color:#929292}
+.side-section-label{color:#9a9a9a;margin:24px 10px 10px;font-size:10px}
+.nav-link{height:44px;color:#d0d0d0;border-radius:10px;font-size:13px}
+.nav-link:hover,.nav-link.active{background:#343434;color:#fff;box-shadow:none}
+.nav-symbol{color:#fff;font-size:18px}
+.recent-list{gap:2px}.recent-chat{color:#d0d0d0;font-size:12px;padding:11px 10px;border-radius:9px}
+.recent-chat:hover,.recent-chat.active{background:#383838;color:#fff}
+.recent-empty{color:#8f8f8f;font-size:11px;padding:10px}
+.topbar{height:64px;flex-basis:64px;background:#080808;border:0;padding:0 24px;color:#fff}
+.topbar-start,.top-actions{display:flex;align-items:center;gap:12px}
+.icon-btn{color:#f5f5f5;width:42px;height:42px;border-radius:50%;background:#242424;font-size:20px}
+.top-new-chat{width:42px;height:42px;border:0;border-radius:50%;background:#242424;color:#fff;font-size:25px}
+.mobile-brand{color:#fff}
+.top-actions .icon-btn{font-size:24px}
+.page{background:#080808}
+.welcome{flex:1;min-height:0;width:100%;margin:0;display:grid;place-items:center;padding:0}
+.welcome-mark-symbol{width:62px;height:62px;object-fit:contain;color:#fff;--mark-cut:#080808;opacity:.94}
+.messages{width:min(100% - 34px,820px);padding:24px 0 32px}
+.bubble{background:#1b1b1b;border:1px solid #303030;color:#f2f2f2;box-shadow:none;font-size:14px}
+.message.user .bubble{background:#303030;border-color:#303030;color:#fff}
+.message.assistant .bubble h1,.message.assistant .bubble h2,.message.assistant .bubble h3{color:#fff}
+.message.assistant .bubble strong{color:#fff}
+.message.assistant .bubble code{background:#303030;color:#fff}
+.message-actions button{background:#171717;border-color:#333;color:#bbb}
+.composer-wrap{background:#080808;padding:8px 20px calc(13px + env(safe-area-inset-bottom))}
+.composer{background:#242424;border:1px solid #3b3b3b;border-radius:28px;box-shadow:none;min-height:68px;padding:8px 12px;gap:9px}
+.composer:focus-within{border-color:#666;box-shadow:0 0 0 2px #ffffff0d}
+.composer textarea{color:#fff;font-size:15px}
+.composer textarea::placeholder{color:#999}
+.composer-icon{color:#eee}.composer-icon:hover{background:#383838;color:#fff}
+.voice-mode-button{background:#fff;color:#080808}
+.voice-mode-button svg{stroke:#080808}
+.voice-mode-button:hover{background:#e8e8e8}
+.voice-mode-button.active{background:#aaa}
+.voice-mode-button.active svg{stroke:#080808}
+.send-button{background:#fff;color:#080808}
+.send-button:hover{background:#ddd}
+.composer-meta{color:#8d8d8d}
+.model-select{background:#303030;border-color:#414141;color:#ddd}
+.composer-meta .composer-hint{margin-inline-start:auto;color:#858585}
+.content-page{background:#080808;color:#fff}
+.page-heading h1,.page-heading>p:last-child{color:#fff}
+.eyebrow{color:#aaa}
+.history-tools input,.subtle-button,.history-entry,.tool-card,.settings-card,.setting-row select{background:#1c1c1c;border-color:#333;color:#f4f4f4}
+.history-entry:hover,.tool-card:hover{border-color:#777}
+.history-entry small,.tool-card small,.setting-row small{color:#aaa}
+.tool-card>span,.quick-icon{background:#303030;color:#fff}
+.setting-row{border-color:#333}.setting-value{color:#bbb}
+.status-pill{background:#242424;border-color:#444;color:#ddd}
+.danger-button{background:#211b1b;border-color:#533b3b;color:#e5baba}
+.overlay.show{background:#0009}
+#profileButton,.profile-button,.account-row,.sidebar-footer{display:none!important}
+.composer .voice-mode-button{display:grid}
+.composer .send-button{display:none}
+.composer.has-text .voice-mode-button{display:none}
+.composer.has-text .send-button{display:grid}
+@media(max-width:740px){
+ .sidebar{width:min(86vw,330px);inset:0 auto 0 0;transform:translateX(-105%);border:0;box-shadow:20px 0 55px #0009}
+ html[dir="rtl"] .sidebar{inset:0 0 0 auto;transform:translateX(105%)}
+ html[dir="rtl"] .sidebar.open{transform:translateX(0)}
+ html[dir="ltr"] .sidebar.open{transform:translateX(0)}
+ .topbar{height:58px;flex-basis:58px;padding:0 13px}
+ .mobile-brand{margin-inline:auto;font-size:16px}
+ .topbar-start,.top-actions{gap:8px}
+ .icon-btn,.top-new-chat{width:40px;height:40px;background:#242424;color:#fff}
+ .welcome-mark-symbol{width:54px;height:54px}
+ .composer-wrap{padding:7px 12px calc(10px + env(safe-area-inset-bottom))}
+ .composer{width:100%;min-height:64px;border-radius:28px;padding:7px 9px;gap:5px}
+ .composer textarea{font-size:14px;min-height:42px}
+ .composer-icon{width:36px;height:39px;flex-basis:36px}
+ .voice-mode-button{width:41px;height:41px;flex-basis:41px}
+ .send-button{width:40px;height:40px;flex-basis:40px}
+ .composer-meta{font-size:8px}
+ .composer-meta .composer-hint{display:none}
+ .messages{width:calc(100% - 26px);padding:14px 0 22px}
+ .bubble{font-size:13px}
+}
