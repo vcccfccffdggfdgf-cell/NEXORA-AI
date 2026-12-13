@@ -257,7 +257,10 @@ function beginVoiceListening(){
    const spoken=e.results?.[0]?.[0]?.transcript?.trim();
    if(spoken&&voiceModeActive){$("messageInput").value=spoken;sendMessage(spoken);}
   };
-  rec.onerror=()=>{if(voiceModeActive&&!activeRequestController)toast(currentLang==="ar"?"لم أتمكن من سماعك. حاول مرة أخرى.":"Could not hear you. Try again.");};
+  rec.onerror=e=>{
+   if(e.error==="not-allowed"||e.error==="service-not-allowed"){stopVoiceMode(false);toast(currentLang==="ar"?"اسمح بالوصول إلى الميكروفون لتفعيل الصوت.":"Allow microphone access to use voice mode.");}
+   else if(voiceModeActive&&!activeRequestController)toast(currentLang==="ar"?"لم أتمكن من سماعك. حاول مرة أخرى.":"Could not hear you. Try again.");
+  };
   rec.onend=()=>{if(voiceModeActive&&!voiceSpeaking&&!activeRequestController)setTimeout(beginVoiceListening,450);};
   rec.start();
  }catch{toast(currentLang==="ar"?"تعذّر تشغيل الميكروفون":"Could not start microphone");}
