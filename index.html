@@ -28,17 +28,9 @@
  <section class="page active" id="homePage">
   <div class="welcome" id="welcome">
    <div class="welcome-mark"><img src="mark.svg" alt="Qalam"></div>
-   <div class="welcome-kicker">QALAM · AI WRITING ASSISTANT</div>
-   <h1>خلّ أفكارك <span>تلقى كلماتها.</span></h1>
-   <p class="welcome-copy">اكتب طلبك بطريقتك، وقلم يساعدك تصيغها بوضوح واحتراف.</p>
-   <div class="quick-grid">
-    <button class="quick-card" data-prompt-en="Write a professional email requesting three days of leave." data-prompt-ar="اكتب لي إيميلًا رسميًا أطلب فيه إجازة لمدة ثلاثة أيام." data-prompt-fr="Rédige un e-mail professionnel pour demander trois jours de congé."><span class="quick-icon">✉</span><span><b>إيميل رسمي</b><small>اكتب رسالة مرتبة وواضحة</small></span><i>↗</i></button>
-    <button class="quick-card" data-prompt-en="Write a professional report about the following topic: " data-prompt-ar="اكتب لي تقريرًا احترافيًا حول الموضوع التالي: " data-prompt-fr="Rédige un rapport professionnel sur le sujet suivant : "><span class="quick-icon">▤</span><span><b>تقرير احترافي</b><small>نظّم المعلومات والأفكار</small></span><i>↗</i></button>
-    <button class="quick-card" data-prompt-en="Rewrite this text in a more professional and polished style: " data-prompt-ar="أعد صياغة هذا النص بأسلوب أكثر احترافية وأناقة: " data-prompt-fr="Reformule ce texte dans un style plus professionnel : "><span class="quick-icon">✧</span><span><b>إعادة الصياغة</b><small>حسّن أسلوب النص</small></span><i>↗</i></button>
-    <button class="quick-card" data-prompt-en="Correct the grammar, spelling, and punctuation in this text: " data-prompt-ar="صحّح الأخطاء اللغوية والإملائية وعلامات الترقيم في هذا النص: " data-prompt-fr="Corrige la grammaire, l'orthographe et la ponctuation de ce texte : "><span class="quick-icon">✓</span><span><b>تدقيق لغوي</b><small>صحّح الأخطاء بدقة</small></span><i>↗</i></button>
-    <button class="quick-card" data-prompt-en="Write a polite and convincing complaint about: " data-prompt-ar="اكتب لي شكوى مهذبة ومقنعة بخصوص: " data-prompt-fr="Rédige une réclamation polie et convaincante concernant : "><span class="quick-icon">☷</span><span><b>شكوى وطلب</b><small>عبّر عن طلبك باحتراف</small></span><i>↗</i></button>
-    <button class="quick-card" data-prompt-en="Translate the following text naturally and professionally: " data-prompt-ar="ترجم النص التالي ترجمة طبيعية واحترافية: " data-prompt-fr="Traduis le texte suivant de manière naturelle et professionnelle : "><span class="quick-icon">文</span><span><b>ترجمة</b><small>ترجمة واضحة وطبيعية</small></span><i>↗</i></button>
-   </div>
+   <div class="welcome-kicker">QALAM</div>
+   <h1>جاهز نكتب؟</h1>
+   <p class="welcome-copy">مساعدك الذكي لصياغة أفكارك بوضوح واحتراف.</p>
   </div>
   <div class="messages" id="messages"></div>
  </section>
@@ -65,11 +57,20 @@
   <button class="danger-button" id="clearChats">حذف جميع المحادثات</button>
  </div></section>
  <div class="composer-wrap" id="composerWrap">
-  <div class="composer-tools"><button class="tool-button" id="attachButton" title="إرفاق ملف" aria-label="إرفاق ملف">＋</button><input type="file" id="fileInput" hidden><select class="model-select" id="modeSelect" aria-label="أسلوب الكتابة"><option value="balanced">متوازن</option><option value="fast">مختصر</option><option value="deep">مفصل</option></select><span class="tool-spacer"></span><button class="tool-button" id="voiceButton" title="إدخال صوتي" aria-label="إدخال صوتي">♩</button><button class="tool-button stop-button" id="stopButton" title="إيقاف" aria-label="إيقاف" hidden>■</button></div>
-  <form class="composer" id="chatForm"><textarea id="messageInput" rows="1" placeholder="اكتب ما تريد صياغته..." aria-label="اكتب طلبك"></textarea><button class="send-button" type="submit" aria-label="إرسال">↑</button></form>
-  <div class="composer-bottom"><span id="attachmentLabel"></span><span>قد تحتاج النصوص المهمة إلى مراجعة قبل إرسالها.</span></div>
+  <form class="composer" id="chatForm" aria-label="اكتب إلى قلم">
+   <button class="composer-icon attach-control" id="attachButton" type="button" aria-label="إرفاق ملف" title="إرفاق ملف">＋</button>
+   <input type="file" id="fileInput" hidden>
+   <textarea id="messageInput" rows="1" placeholder="اكتب ما تريد صياغته..." aria-label="اكتب طلبك"></textarea>
+   <button class="composer-icon mic-control" id="voiceButton" type="button" aria-label="إدخال صوتي" title="إملاء صوتي"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg></button>
+   <button class="voice-mode-button" id="voiceModeButton" type="button" aria-label="محادثة صوتية" aria-pressed="false" title="محادثة صوتية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4m4-8v12m4-15v18m4-14v10m4-7v4"/></svg></button>
+   <button class="send-button" type="submit" aria-label="إرسال">↑</button>
+   <button class="tool-button stop-button" id="stopButton" type="button" title="إيقاف الرد" aria-label="إيقاف الرد" hidden>■</button>
+  </form>
+  <div class="composer-meta">
+   <select class="model-select" id="modeSelect" aria-label="أسلوب الإجابة"><option value="balanced">متوازن</option><option value="fast">مختصر</option><option value="deep">مفصل</option></select>
+   <span id="attachmentLabel"></span><span>Qalam قد يخطئ؛ راجع المعلومات المهمة.</span>
+  </div>
  </div>
- <nav class="mobile-nav"><button class="mobile-nav-item active" data-page="home"><span>⌂</span><small>المساعد</small></button><button class="mobile-nav-item" data-page="discover"><span>✎</span><small>الأدوات</small></button><button class="mobile-nav-item" data-page="history"><span>◷</span><small>السجل</small></button><button class="mobile-nav-item" data-page="settings"><span>⚙</span><small>الإعدادات</small></button></nav>
 </main></div>
 <div class="overlay" id="overlay"></div><div class="toast" id="toast" role="status"></div><script src="app.js"></script>
 </body></html>
