@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id);
 const KEY="nexora_official_chats_v1";
 let chats=readChats(),activeId=null,toastTimer=null,attachedFile=null,currentLang=localStorage.getItem("nexora_language")||"ar";
 let activeRequestController=null,activeRequestId=0;
+let voiceModeActive=false,voiceRecognition=null,voiceSpeaking=false;
 
 const translations={
 en:{newChat:"New chat",workspace:"WORKSPACE",home:"Home",history:"History",discover:"Discover",settings:"Settings",recent:"RECENT CONVERSATIONS",personalWorkspace:"Personal workspace",tagline:"Intelligence, refined.",workspaceTitle:"AI WORKSPACE",eyebrow:"A CLEARER WAY TO THINK",greeting:"What would you like<br><em>to explore?</em>",welcomeCopy:"A thoughtful space to ask, create, learn and get things done.",learn:"Learn",learnDesc:"Understand something new",create:"Create",createDesc:"Turn ideas into a plan",code:"Code",codeDesc:"Build and solve problems",plan:"Plan",planDesc:"Bring structure to your day",historyTitle:"Conversation history",historyCopy:"Your previous conversations, saved on this device.",searchConversations:"Search conversations...",exportAll:"Export all",discoverTitle:"Explore possibilities",discoverCopy:"Choose a starting point for your next task.",research:"Research & learn",researchDesc:"Break down topics and explore ideas",brainstorm:"Brainstorm",brainstormDesc:"Generate and shape new concepts",programming:"Programming",programmingDesc:"Understand, write and debug code",writing:"Writing",writingDesc:"Draft, rewrite and improve text",inspiredBy:"Inspired by modern AI workspaces",inspiredCopy:"ATLAS brings together a clean chat experience, saved conversations, writing and coding shortcuts, and a focused workspace. External AI models and live web search can be connected in a later version.",preferences:"PREFERENCES",settingsTitle:"Settings",settingsCopy:"Configure your ATLAS workspace.",language:"Language",languageDesc:"Change the interface language.",appearance:"Appearance",appearanceDesc:"A minimal black interface.",blackTheme:"Black / White",privacy:"Conversation storage",privacyDesc:"Conversations stay in this browser on this device.",localStorage:"Local",aiProvider:"AI connection",aiProviderDesc:"Gemini AI is connected through Netlify.",notConnected:"Gemini connection",clearChats:"Delete all conversations",generalMode:"General",creativeMode:"Creative",reasoningMode:"Reasoning",codingMode:"Coding",messagePlaceholder:"Write what you need...",disclaimer:"ATLAS may make mistakes. Verify important information.",noChats:"No conversations yet.",noResults:"No matching conversations.",saved:"Saved on this device.",attachUnsupported:"File selected. File reading is not enabled yet.",voiceUnsupported:"Voice input is not supported by this browser.",voiceListening:"Listening… speak now.",confirmClear:"Delete all saved conversations from this browser?",deleted:"All conversations deleted.",exported:"Conversation export prepared.",searchHint:"Search your conversations.",aiNotice:"Connecting to Gemini...",file:"File",thinking:"Qalam is preparing your text…"},
@@ -59,7 +60,7 @@ function applyLanguage(lang){
   el.placeholder=t(key);
  });
  $("languageSelect").value=lang;
- document.querySelectorAll("[data-prompt-en]").forEach(el=>{
+ document.querySelectorAll("[data-prompt-en], [data-prompt-ar]").forEach(el=>{
   el.dataset.prompt=el.dataset["prompt"+lang[0].toUpperCase()+lang.slice(1)]||el.dataset.promptEn||el.dataset.promptAr;
  });
  renderRecent();
@@ -224,6 +225,7 @@ async function sendMessage(text){
   if(!response.ok)throw new Error(data.error||"Server error ("+response.status+").");
   if(!data.answer)throw new Error("The AI returned an empty response. Please try again.");
   chat.messages.push({role:"assistant",text:data.answer}); save(); renderMessages();
+  if(voiceModeActive) speakVoiceAnswer(data.answer);
  }catch(error){
   if(requestId!==activeRequestId)return;
   if(error.name!=="AbortError"){chat.messages.push({role:"assistant",text:"Connection error: "+error.message});save();renderMessages();}
@@ -231,6 +233,56 @@ async function sendMessage(text){
   if(requestId===activeRequestId){activeRequestController=null;$("stopButton").hidden=true;$("thinkingRow")?.remove();}
  }
  renderRecent();
+}
+
+
+function stopVoiceMode(showNotice=true){
+ voiceModeActive=false;voiceSpeaking=false;
+ try{voiceRecognition?.stop();}catch{}
+ voiceRecognition=null;
+ if("speechSynthesis" in window)window.speechSynthesis.cancel();
+ $("voiceModeButton").classList.remove("active");
+ $("voiceModeButton").setAttribute("aria-pressed","false");
+ if(showNotice)toast(currentLang==="ar"?"تم إنهاء المحادثة الصوتية":"Voice conversation ended");
+}
+function beginVoiceListening(){
+ if(!voiceModeActive||voiceSpeaking||activeRequestController)return;
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast(currentLang==="ar"?"الإملاء الصوتي غير مدعوم في هذا المتصفح":"Speech recognition is unavailable");stopVoiceMode(false);return;}
+ try{
+  const rec=new SR();voiceRecognition=rec;
+  rec.lang=currentLang==="ar"?"ar-TN":currentLang==="fr"?"fr-FR":"en-US";
+  rec.continuous=false;rec.interimResults=false;
+  rec.onresult=e=>{
+   const spoken=e.results?.[0]?.[0]?.transcript?.trim();
+   if(spoken&&voiceModeActive){$("messageInput").value=spoken;sendMessage(spoken);}
+  };
+  rec.onerror=()=>{if(voiceModeActive&&!activeRequestController)toast(currentLang==="ar"?"لم أتمكن من سماعك. حاول مرة أخرى.":"Could not hear you. Try again.");};
+  rec.onend=()=>{if(voiceModeActive&&!voiceSpeaking&&!activeRequestController)setTimeout(beginVoiceListening,450);};
+  rec.start();
+ }catch{toast(currentLang==="ar"?"تعذّر تشغيل الميكروفون":"Could not start microphone");}
+}
+function speakVoiceAnswer(text){
+ if(!voiceModeActive)return;
+ if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){beginVoiceListening();return;}
+ try{
+  voiceSpeaking=true;try{voiceRecognition?.stop();}catch{}
+  const clean=String(text).replace(/[*#`_>]/g," ").replace(/\[([^\]]+)\]\([^)]+\)/g,"$1");
+  const utterance=new SpeechSynthesisUtterance(clean);
+  utterance.lang=currentLang==="ar"?"ar-TN":currentLang==="fr"?"fr-FR":"en-US";
+  utterance.rate=1;utterance.pitch=1;
+  utterance.onend=()=>{voiceSpeaking=false;if(voiceModeActive)beginVoiceListening();};
+  utterance.onerror=()=>{voiceSpeaking=false;if(voiceModeActive)beginVoiceListening();};
+  window.speechSynthesis.cancel();window.speechSynthesis.speak(utterance);
+ }catch{voiceSpeaking=false;beginVoiceListening();}
+}
+function toggleVoiceMode(){
+ if(voiceModeActive){stopVoiceMode();return;}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast(currentLang==="ar"?"المحادثة الصوتية غير مدعومة في هذا المتصفح":"Voice mode is unavailable");return;}
+ voiceModeActive=true;$("voiceModeButton").classList.add("active");$("voiceModeButton").setAttribute("aria-pressed","true");
+ toast(currentLang==="ar"?"قلم يستمع إليك الآن. اضغط زر الصوت لإنهاء المحادثة.":"Qalam is listening. Tap voice again to end.");
+ beginVoiceListening();
 }
 
 function exportChats(){
@@ -318,24 +370,21 @@ $("fileInput").addEventListener("change",e=>{
 
 $("voiceButton").addEventListener("click",()=>{
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-
- if(!SR){
-  toast(t("voiceUnsupported"));
-  return;
- }
-
+ if(!SR){toast(t("voiceUnsupported"));return;}
  const recognition=new SR();
  recognition.lang=currentLang==="ar"?"ar-TN":currentLang==="fr"?"fr-FR":"en-US";
+ recognition.continuous=false;recognition.interimResults=false;
  recognition.onstart=()=>toast(t("voiceListening"));
- recognition.onresult=e=>{
-  $("messageInput").value+=($("messageInput").value?" ":"")+e.results[0][0].transcript;
- };
- recognition.start();
+ recognition.onresult=e=>{$("messageInput").value+=($("messageInput").value?" ":"")+e.results[0][0].transcript;};
+ try{recognition.start();}catch{toast(t("voiceUnsupported"));}
 });
+$("voiceModeButton").addEventListener("click",toggleVoiceMode);
 
 $("profileButton").addEventListener("click",()=>setPage("settings"));
 
 $("stopButton").addEventListener("click",()=>{
+ if(voiceModeActive)stopVoiceMode(false);
+ if("speechSynthesis" in window)window.speechSynthesis.cancel();
  activeRequestId++;
  activeRequestController?.abort();
  activeRequestController=null;
