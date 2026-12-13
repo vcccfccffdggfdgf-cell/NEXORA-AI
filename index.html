@@ -13,25 +13,20 @@
 <aside class="sidebar" id="sidebar">
  <div class="brand-row"><a class="brand" href="#" data-page="home"><img src="mark.svg" class="brand-icon" alt=""><span>Qalam</span></a><button class="icon-btn close-sidebar mobile-only" id="closeSidebar" aria-label="إغلاق">×</button></div>
  <button class="new-chat" id="newChat"><span>＋</span><span>محادثة جديدة</span></button>
+ <label class="sidebar-search"><span>⌕</span><input id="sidebarSearch" type="search" placeholder="ابحث في المحادثات..." aria-label="ابحث في المحادثات"></label>
  <div class="side-section-label">مساحة العمل</div>
  <nav class="side-nav">
-  <button class="nav-link active" data-page="home"><span class="nav-symbol">⌂</span><span>المساعد</span></button>
+  <button class="nav-link active" data-page="home"><span class="nav-symbol">◌</span><span>المحادثة</span></button>
   <button class="nav-link" data-page="discover"><span class="nav-symbol">✎</span><span>أدوات الكتابة</span></button>
-  <button class="nav-link" data-page="history"><span class="nav-symbol">◷</span><span>سجل المحادثات</span></button>
+  <button class="nav-link" data-page="history"><span class="nav-symbol">▤</span><span>المكتبة والسجل</span></button>
   <button class="nav-link" data-page="settings"><span class="nav-symbol">⚙</span><span>الإعدادات</span></button>
  </nav>
- <div class="side-section-label recent-label">المحادثات الأخيرة</div><div class="recent-list" id="recentList"></div>
- <div class="sidebar-footer"><div class="account-row"><div class="account-avatar">Q</div><div><b>Qalam</b><small>مساعد الكتابة الذكي</small></div><span class="account-dots">···</span></div><div class="sidebar-tagline">الكلمة الأفضل تبدأ من هنا.</div></div>
-</aside>
+ <div class="side-section-label recent-label">الأخيرة</div><div class="recent-list" id="recentList"></div>
+ </aside>
 <main class="main">
- <header class="topbar"><button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button><div class="mobile-brand">Qalam</div><div class="top-left-note">مساحة الكتابة الذكية</div><div class="top-actions"><button class="icon-btn" id="topSearch" aria-label="بحث" title="بحث">⌕</button><button class="profile-button" id="profileButton" title="الإعدادات">Q</button></div></header>
+ <header class="topbar"><div class="topbar-start"><button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button><button class="top-new-chat" id="topNewChat" aria-label="محادثة جديدة" title="محادثة جديدة">＋</button></div><div class="mobile-brand">Qalam</div><div class="top-actions"><button class="icon-btn" id="topSearch" aria-label="بحث" title="بحث">⌕</button></div></header>
  <section class="page active" id="homePage">
-  <div class="welcome" id="welcome">
-   <div class="welcome-mark"><img src="mark.svg" alt="Qalam"></div>
-   <div class="welcome-kicker">QALAM</div>
-   <h1>جاهز نكتب؟</h1>
-   <p class="welcome-copy">مساعدك الذكي لصياغة أفكارك بوضوح واحتراف.</p>
-  </div>
+  <div class="welcome" id="welcome"><img class="welcome-mark-symbol" src="mark.svg" alt="Qalam"></div>
   <div class="messages" id="messages"></div>
  </section>
  <section class="page content-page" id="historyPage"><div class="page-heading"><div class="eyebrow">مساحة العمل</div><h1>سجل المحادثات</h1><p>ارجع إلى نصوصك ومحادثاتك السابقة.</p></div><div class="history-tools"><input id="historySearch" type="search" placeholder="ابحث في محادثاتك..."><button id="exportAll" class="subtle-button">تصدير الكل</button></div><div class="history-list" id="historyList"></div></section>
@@ -66,11 +61,8 @@
    <button class="send-button" type="submit" aria-label="إرسال">↑</button>
    <button class="tool-button stop-button" id="stopButton" type="button" title="إيقاف الرد" aria-label="إيقاف الرد" hidden>■</button>
   </form>
-  <div class="composer-meta">
-   <select class="model-select" id="modeSelect" aria-label="أسلوب الإجابة"><option value="balanced">متوازن</option><option value="fast">مختصر</option><option value="deep">مفصل</option></select>
-   <span id="attachmentLabel"></span><span>Qalam قد يخطئ؛ راجع المعلومات المهمة.</span>
-  </div>
+  <div class="composer-meta"><select class="model-select" id="modeSelect" aria-label="أسلوب الإجابة"><option value="balanced">متوازن</option><option value="fast">مختصر</option><option value="deep">مفصل</option></select><span id="attachmentLabel"></span><span class="composer-hint">قد يخطئ الذكاء الاصطناعي؛ راجع المعلومات المهمة.</span></div>
  </div>
-</main></div>
+ </main></div>
 <div class="overlay" id="overlay"></div><div class="toast" id="toast" role="status"></div><script src="app.js"></script>
 </body></html>
