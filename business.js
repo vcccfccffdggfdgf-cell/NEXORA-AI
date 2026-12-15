@@ -10,20 +10,15 @@
  const knowledgeFile=$("knowledgeFile");
  knowledgeFile?.addEventListener("change",async event=>{
   const file=event.target.files?.[0];if(!file)return;
-  const uploaded=$("uploadedFileList");
-  const row=document.createElement("button");row.type="button";row.className="reference-file-row";
-  row.innerHTML='<span class="file-preview-pill">معاينة</span><span class="file-row-copy"><b></b><small></small></span><span class="reference-file-icon">▤</span>';
-  row.querySelector("b").textContent=file.name;row.querySelector("small").textContent=(file.size/1024).toFixed(1)+" KB · تم اختياره";
-  let summary="تم اختيار الملف "+file.name+"، لكن لا توجد أداة قراءة مرفقة لهذا النوع في هذه النسخة.";
-  if(/\.(txt|csv|json|md)$/i.test(file.name)){
-   try{const content=(await file.text()).slice(0,12000);localStorage.setItem("qalam_last_uploaded_text",content);localStorage.setItem("qalam_last_uploaded_name",file.name);summary="محتوى الملف:\n"+content;row.querySelector("small").textContent="ملف نصي · جاهز للمراجعة";}
-   catch{summary="تعذرت قراءة الملف النصي على هذا الجهاز.";}
-  }else{
-   localStorage.removeItem("qalam_last_uploaded_text");localStorage.setItem("qalam_last_uploaded_name",file.name);
-   summary="تم اختيار الملف "+file.name+". هذه النسخة تعرض الملف داخل القائمة، لكنها لا تستخرج محتوى PDF أو Word أو Excel حتى تتم إضافة محرك قراءة ملفات.";
-  }
-  row.dataset.fileName=file.name;row.dataset.fileSummary=summary;uploaded?.prepend(row);toast("تم اختيار "+file.name);event.target.value="";
+  let summary="تم اختيار "+file.name+". لا يدعم هذا الإصدار قراءة PDF وWord وExcel بعد.";
+  if(["txt","csv","json","md"].includes(file.name.split(".").pop().toLowerCase())){try{const content=(await file.text()).slice(0,12000);localStorage.setItem("qalam_last_uploaded_text",content);localStorage.setItem("qalam_last_uploaded_name",file.name);summary="محتوى الملف:\n"+content;}catch{summary="تعذرت قراءة الملف النصي.";}}
+  const items=(()=>{try{return JSON.parse(localStorage.getItem("qalam_uploaded_files")||"[]");}catch{return [];}})();
+  items.unshift({name:file.name,type:file.type||"ملف",size:(file.size/1024).toFixed(1)+" KB",summary});
+  localStorage.setItem("qalam_uploaded_files",JSON.stringify(items.slice(0,40)));
+  const host=$("uploadedFileList");if(host){const row=document.createElement("button");row.type="button";row.className="reference-file-row";row.innerHTML="<span class='file-preview-pill'>معاينة</span><span class='file-row-copy'><b></b><small></small></span><span class='reference-file-icon'>▤</span>";row.querySelector("b").textContent=file.name;row.querySelector("small").textContent=(file.size/1024).toFixed(1)+" KB";row.dataset.fileName=file.name;row.dataset.fileSummary=summary;host.prepend(row);}
+  $("filesEmptyState")?.setAttribute("hidden","hidden");toast("أُضيف "+file.name+" إلى القائمة.");event.target.value="";
  });
+ $("emptyUploadButton")?.addEventListener("click",()=>knowledgeFile?.click());
  const modal=$("referenceModal");let currentSummary="";
  function showModal(title,body){currentSummary=body||"";if($("referenceModalTitle"))$("referenceModalTitle").textContent=title||"معاينة";if($("referenceModalBody"))$("referenceModalBody").textContent=body||"";if(modal)modal.hidden=false;}
  document.addEventListener("click",event=>{
