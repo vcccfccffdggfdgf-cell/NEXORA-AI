@@ -204,6 +204,12 @@
   <div class="composer-meta"><select class="model-select" id="modeSelect" aria-label="Mode" hidden><option value="balanced">Balanced</option><option value="fast">Fast</option><option value="deep">Deep</option></select><span id="attachmentLabel"></span></div>
  </div>
  </main></div>
+<div class="draft-modal-backdrop" id="instructionsModal" hidden><form class="draft-modal" id="instructionsForm">
+ <div class="draft-modal-heading"><div><span>إعدادات قلم</span><h2>التعليمات المخصصة</h2></div><button type="button" id="closeInstructionsModal" aria-label="إغلاق">×</button></div>
+ <label>ما الذي تريد من قلم مراعاته دائمًا؟<textarea id="customInstructionsInput" rows="7" maxlength="2000" placeholder="اكتب تفضيلاتك أو سياق عملك..."></textarea></label>
+ <div class="draft-modal-actions"><button type="button" class="ghost-pill" id="cancelInstructions">إلغاء</button><button type="submit" class="gold-pill">حفظ التعليمات</button></div>
+ <p>تُحفظ التعليمات محليًا على هذا الجهاز وتُرسل مع طلبات المحادثة.</p>
+ </form></div>
 <div class="draft-modal-backdrop" id="draftModal" hidden><form class="draft-modal" id="draftForm">
  <div class="draft-modal-heading"><div><span>مسودة محلية</span><h2>رسالة جديدة</h2></div><button type="button" id="closeDraftModal" aria-label="إغلاق">×</button></div>
  <label>الموضوع<input id="draftSubject" maxlength="120" required placeholder="موضوع الرسالة..."></label>
