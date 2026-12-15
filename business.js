@@ -133,7 +133,7 @@
  try{const saved=JSON.parse(localStorage.getItem(customerChatKey)||"[]");if(Array.isArray(saved))customerMessages=saved;}catch{}
  function renderCustomerMessages(){
   if(!customerHost)return;customerHost.innerHTML="";
-  if(!customerMessages.length){const note=document.createElement("p");note.className="prototype-note";note.textContent="لا توجد رسائل بعد. اكتب رسالة اختبار لتجربة رد Qalam.";customerHost.appendChild(note);return;}
+  if(!customerMessages.length){const note=document.createElement("p");note.className="prototype-note";note.textContent="لا توجد رسائل بعد. اكتب رسالة اختبار لتجربة رد Qalam.";customerHost.appendChild(note);window.translateStaticInterface?.(document);return;}
   customerMessages.forEach(m=>{const el=document.createElement("div");el.className=m.role==="user"?"client-bubble":"qalam-bubble";el.textContent=m.text;customerHost.appendChild(el);});
   customerHost.scrollTop=customerHost.scrollHeight;
  }
