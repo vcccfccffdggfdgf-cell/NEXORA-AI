@@ -14,7 +14,7 @@ async function getModels(apiKey) {
   return models;
 }
 
-async function askGemini(apiKey, model, contents, mode) {
+async function askGemini(apiKey, model, contents, mode, preferences = {}) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 35000);
   try {
@@ -36,7 +36,7 @@ Use Markdown only when it improves readability. Be accurate, honest, and direct.
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       signal: controller.signal,
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: personality + "\n\nResponse mode: " + (modes[mode] || modes.balanced) }] },
+        systemInstruction: { parts: [{ text: personality + "\n\nResponse mode: " + (preferences.responseStyle === "professional" ? "Use a polished professional style." : preferences.responseStyle === "detailed" ? "Give a detailed, well-structured answer." : modes[mode] || modes.balanced) + (preferences.customInstructions ? "\n\nUser's custom instructions: " + String(preferences.customInstructions).slice(0, 2000) : "") }] },
         contents,
         generationConfig: { temperature: 0.55, maxOutputTokens: 4096 }
       })
@@ -84,7 +84,7 @@ export async function onRequest({ request, env }) {
     if (!contents.length || contents[contents.length - 1].role !== "user") {
       contents.push({ role: "user", parts: [{ text: message }] });
     }
-    const answer = await askGemini(apiKey, model, contents, body.mode);
+    const answer = await askGemini(apiKey, model, contents, body.mode, {responseStyle:body.responseStyle,customInstructions:body.customInstructions});
     return Response.json({ answer, model });
   } catch (error) {
     const status = error.status || (error.message?.includes("too long") ? 504 : 500);
