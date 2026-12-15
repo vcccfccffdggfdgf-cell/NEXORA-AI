@@ -15,7 +15,8 @@
   const items=(()=>{try{return JSON.parse(localStorage.getItem("qalam_uploaded_files")||"[]");}catch{return [];}})();
   items.unshift({name:file.name,type:file.type||"ملف",size:(file.size/1024).toFixed(1)+" KB",summary});
   localStorage.setItem("qalam_uploaded_files",JSON.stringify(items.slice(0,40)));
-  const host=$("uploadedFileList");if(host){const row=document.createElement("button");row.type="button";row.className="reference-file-row";row.innerHTML="<span class='file-preview-pill'>معاينة</span><span class='file-row-copy'><b></b><small></small></span><span class='reference-file-icon'>▤</span>";row.querySelector("b").textContent=file.name;row.querySelector("small").textContent=(file.size/1024).toFixed(1)+" KB";row.dataset.fileName=file.name;row.dataset.fileSummary=summary;host.prepend(row);}
+  window.renderUploadedFiles?.();
+  }
   $("filesEmptyState")?.setAttribute("hidden","hidden");toast("أُضيف "+file.name+" إلى القائمة.");event.target.value="";
  });
  $("emptyUploadButton")?.addEventListener("click",()=>knowledgeFile?.click());
@@ -63,6 +64,7 @@
   update();
  }
  function renderTaskRow(item,host){
+  host.querySelector(".files-empty-state")?.remove();
   const row=document.createElement("label");row.className="task-reference-row";
   row.innerHTML='<input type="checkbox"><span><b></b><small></small></span><em></em>';
   row.querySelector("b").textContent=item.title||"مهمة";
