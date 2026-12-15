@@ -116,7 +116,8 @@
   const host=$("customerConversationMessages");const user=document.createElement("div");user.className="client-bubble";user.textContent=value;host?.appendChild(user);input.value="";
   const waiting=document.createElement("div");waiting.className="qalam-bubble";waiting.textContent="يكتب Qalam…";host?.appendChild(waiting);host.scrollTop=host.scrollHeight;
   try{
-   const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:value,messages:[{role:"user",text:value}],mode:"balanced"})});
+   const history=[...host.querySelectorAll(".client-bubble,.qalam-bubble")].filter(node=>node!==waiting).map(node=>({role:node.classList.contains("client-bubble")?"user":"model",text:node.textContent||""})).slice(-14);
+   const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:value,messages:history,mode:"balanced"})});
    const data=await response.json();if(!response.ok)throw new Error(data.error||"تعذّر الحصول على الرد.");waiting.textContent=data.answer||"لم يصل رد من Qalam.";
   }catch(error){waiting.textContent="تعذّر الاتصال بالمساعد: "+error.message;}
   host.scrollTop=host.scrollHeight;
