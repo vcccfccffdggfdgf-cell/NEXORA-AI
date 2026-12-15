@@ -130,6 +130,7 @@ const interfaceTranslations={
  "هذه القناة تحتاج ربط مزوّد خارجي ولم يتم تفعيلها بعد.":["This channel requires an external provider and is not enabled yet.","Ce canal nécessite un fournisseur externe et n’est pas encore activé."],
  "لا توجد رسائل بعد. اكتب رسالة اختبار لتجربة رد Qalam.":["No messages yet. Send a test message to try Qalam.","Aucun message pour le moment. Envoyez un message test pour essayer Qalam."],
  "تم إنهاء المحادثة الصوتية":["Voice conversation ended","Conversation vocale terminée"],
+ "لا يوجد رقم مرتبط":["No number connected","Aucun numéro connecté"],
  "المعاينة متوقفة":["Preview paused","Aperçu en pause"],"وضع معاينة لصندوق الرسائل التجريبي":["Demo message inbox preview","Aperçu de la boîte de réception de démonstration"],
  "الإحصاءات":["Statistics","Statistiques"],"سجلات المرضى التجريبية":["Demo patient records","Dossiers patients de démonstration"],
  "تُحسب من السجلات المحلية على هذا الجهاز":["Counted from local records on this device","Calculé à partir des dossiers locaux de cet appareil"],
