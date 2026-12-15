@@ -155,9 +155,9 @@
  <div class="call-summary-card"><small>المكالمات الصوتية</small><h3>ربط الاتصال غير مفعّل</h3><p>يمكن تجهيز سجل المكالمات وملخصاتها هنا، لكن الاتصال برقم هاتف حقيقي يحتاج مزوّد اتصالات وربطًا آمنًا وموافقة المريض.</p></div><div class="call-transcript-card"><small>ما سيظهر بعد الربط</small><p><b>المريض:</b> نص كلام المريض بعد تحويل الصوت إلى نص.</p><p><b>Qalam:</b> رد المساعد الذكي، مع وقت كل رسالة.</p></div><p class="prototype-note">لا توجد مكالمة جارية الآن. عناصر التحكم القديمة كانت تغيّر شكل الأزرار فقط؛ أزلنا عرضها كأنها مكالمة حقيقية.</p>
  <div class="reference-section-caption">سجل المكالمات</div><p class="prototype-note">لا توجد مكالمات مسجلة. ستظهر سجلات الاتصال بعد ربط مزوّد الهاتف.</p></div></section>
  <section class="page content-page reference-page" id="messagesPage"><div class="mail-reference-content">
- <div class="mail-toolbar"><input type="search" id="inboxSearch" placeholder="ابحث في البريد..."><button id="composeMailButton" type="button">＋</button></div>
- <div class="mail-filter-row"><button class="selected" data-mail-filter="all">الكل</button><button data-mail-filter="unread">غير مقروء</button><button data-mail-filter="important">مهم</button></div>
- <div class="reference-file-list" id="mailList"><div class="files-empty-state"><b>لا يوجد بريد متصل</b><p>اربط خدمة بريد مدعومة لعرض رسائلك الحقيقية. يمكنك إنشاء مسودة محلية من زر الإضافة.</p></div></div>
+ <div class="mail-connection-state"><span>ⓘ</span><div><b>البريد غير متصل</b><p>لا توجد خدمة بريد مرتبطة. يمكنك إنشاء مسودات محفوظة محليًا، ولن يتم إرسالها.</p></div></div>
+ <div class="mail-draft-heading"><div><span>مساحة الكتابة</span><h2>المسودات المحلية</h2></div><button id="composeMailButton" type="button">＋ إنشاء مسودة</button></div>
+ <div class="mail-draft-list" id="mailDraftList"><div class="files-empty-state"><b>لا توجد مسودات بعد</b><p>أنشئ مسودة لتجهيز رسالة ومراجعتها قبل إرسالها من بريدك لاحقًا.</p></div></div>
  </div></section>
  <section class="page content-page reference-page" id="schedulePage">
  <div class="schedule-conversation">
@@ -189,7 +189,7 @@
 </section>
  <section class="page content-page reference-page" id="emailSummaryPage"><div class="extra-page-content">
   <div class="mail-summary-card"><small>ملخص البريد</small><h2 id="mailDetailTitle">ملخص بريد اليوم</h2><p id="mailDetailFrom">أهم الرسائل والمتابعات</p><div id="mailDetailBody">هذه معاينة لملخص البريد. افتح رسالة من البريد الوارد لعرض تفاصيلها.</div></div>
-  <button class="gold-pill" data-open-page="messages">فتح البريد الوارد</button>
+  <button class="gold-pill" data-open-page="messages">العودة إلى المسودات</button>
  </div></section>
  <div class="composer-wrap" id="composerWrap">
   <form class="composer" id="chatForm" aria-label="اكتب إلى قلم">
@@ -204,6 +204,13 @@
   <div class="composer-meta"><select class="model-select" id="modeSelect" aria-label="Mode" hidden><option value="balanced">Balanced</option><option value="fast">Fast</option><option value="deep">Deep</option></select><span id="attachmentLabel"></span></div>
  </div>
  </main></div>
+<div class="draft-modal-backdrop" id="draftModal" hidden><form class="draft-modal" id="draftForm">
+ <div class="draft-modal-heading"><div><span>مسودة محلية</span><h2>رسالة جديدة</h2></div><button type="button" id="closeDraftModal" aria-label="إغلاق">×</button></div>
+ <label>الموضوع<input id="draftSubject" maxlength="120" required placeholder="موضوع الرسالة..."></label>
+ <label>نص الرسالة<textarea id="draftBody" rows="7" maxlength="12000" placeholder="اكتب نص الرسالة..."></textarea></label>
+ <div class="draft-modal-actions"><button type="button" class="ghost-pill" id="cancelDraft">إلغاء</button><button type="submit" class="gold-pill">حفظ المسودة</button></div>
+ <p>تُحفظ هذه المسودة على هذا الجهاز فقط. لا يتم إرسال أي بريد.</p>
+ </form></div>
 <div class="reference-modal-backdrop" id="referenceModal" hidden><div class="reference-modal" role="dialog" aria-modal="true"><button type="button" class="reference-modal-close" id="closeReferenceModal">×</button><h2 id="referenceModalTitle">معاينة</h2><p id="referenceModalBody"></p><div class="reference-modal-actions"><button type="button" class="gold-pill" id="sendModalToQalam">اسأل Qalam عن هذا</button></div></div></div>
 <div class="overlay" id="overlay"></div><div class="toast" id="toast" role="status"></div><script src="app.js"></script><script src="business.js"></script>
 </body></html>
