@@ -360,6 +360,8 @@ function addProject(){
  const card=document.createElement("button");card.className="project-reference-card";
  card.innerHTML='<span class="project-icon">◇</span><span><b></b><small>مشروع جديد</small><i><span style="width:0%"></span></i></span><em>0%</em>';
  card.querySelector("b").textContent=name.trim();host.appendChild(card);
+ let saved=[];try{saved=JSON.parse(localStorage.getItem("qalam_extra_projects_v1")||"[]");}catch{}
+ saved.unshift(name.trim());localStorage.setItem("qalam_extra_projects_v1",JSON.stringify(saved.slice(0,20)));
 }
 function exportChats(){
  const data=JSON.stringify(chats,null,2);
