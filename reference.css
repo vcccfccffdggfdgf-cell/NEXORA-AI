@@ -1278,3 +1278,26 @@ html[dir="ltr"] #chatForm #messageInput{direction:ltr!important}
   #settingsPage .settings-reference-content{max-width:none!important}
   #settingsPage .reference-section-caption{margin-top:15px!important}
 }
+
+
+/* Unified Qalam icon language and full-width settings layout. */
+.reference-icon svg,.icon-btn svg,.sidebar-search-icon svg,.sidebar-chat-button svg,
+.work-card-icon svg,.reference-explore-item svg,.setting-chevron svg{
+  width:20px!important;height:20px!important;display:block!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.reference-icon,.work-card-icon,.reference-explore-item span:first-child{display:grid!important;place-items:center!important}
+.work-card-icon{font-size:0!important}
+.work-card-icon svg{width:19px!important;height:19px!important}
+.reference-explore-item span:first-child{width:28px!important;height:28px!important;font-size:0!important}
+.reference-explore-item span:first-child svg{width:20px!important;height:20px!important}
+.icon-btn svg,.sidebar-search-icon svg{width:19px!important;height:19px!important}
+.sidebar-chat-button{gap:10px!important}
+.sidebar-chat-button>svg{width:19px!important;height:19px!important;flex:0 0 19px!important}
+#settingsPage{width:100%!important;max-width:none!important;align-self:stretch!important;box-sizing:border-box!important;padding:14px clamp(14px,2.4vw,30px) 24px!important}
+#settingsPage .settings-reference-content{width:100%!important;max-width:none!important;margin:0!important;padding:0 0 28px!important;align-self:stretch!important;box-sizing:border-box!important}
+#settingsPage .settings-reference-card{width:100%!important;max-width:none!important}
+#settingsPage .settings-reference-row{box-sizing:border-box!important}
+#settingsPage .reference-section-caption{width:100%!important}
+@media(max-width:600px){#settingsPage{padding:10px 13px 22px!important}#settingsPage .settings-reference-content{width:100%!important;max-width:none!important}}
