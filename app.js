@@ -541,7 +541,58 @@ $("profileForm")?.addEventListener("submit",event=>{
  $("profileEditActions").hidden=true;toast("حُفظت بيانات العرض على هذا الجهاز.");
 });
 $("cancelProfileEdit")?.addEventListener("click",()=>{
- loadLocalPreferences();$("profileForm").querySelectorAll("input").forEach(input=>input.disabled=true);$("profileEditActions").hidden=true;
+ 
+// Patient contact demo: local-only records; never sends an external SMS or places a call.
+(()=>{
+ const key="qalam_patient_demo_v1";
+ const read=()=>{try{const x=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(x)?x:[];}catch{return [];}};
+ let patients=read(),active=null;
+ const $=id=>document.getElementById(id);
+ const save=()=>localStorage.setItem(key,JSON.stringify(patients));
+ const render=()=>{
+  const host=$("patientDemoList"),transcript=$("patientDemoTranscript");
+  if(!host||!transcript)return;
+  host.innerHTML="";
+  if(!patients.length){host.innerHTML='<div class="files-empty-state"><b>لا يوجد مرضى تجريبيون</b><p>أضف سجلًا وهميًا لتجربة صندوق التواصل.</p></div>';}
+  patients.forEach(p=>{
+   const b=document.createElement("button");b.type="button";b.className="patient-demo-row"+(p.id===active?" selected":"");
+   const title=document.createElement("b"),phone=document.createElement("small");
+   title.textContent=p.name;phone.textContent=p.phone;b.append(title,phone);
+   b.addEventListener("click",()=>{active=p.id;render();});
+   host.appendChild(b);
+  });
+  const p=patients.find(x=>x.id===active);
+  $("patientDemoActiveName").textContent=p?.name||"اختر سجلًا تجريبيًا";
+  $("patientDemoActivePhone").textContent=p?p.phone+" · سجل محلي فقط":"لا يوجد اتصال خارجي";
+  $("patientDemoMessage").disabled=!p;$("patientDemoSend").disabled=!p;
+  transcript.innerHTML="";
+  if(!p){transcript.innerHTML='<p class="prototype-note">اختر سجلًا لعرض المحادثة.</p>';return;}
+  if(!p.messages.length){transcript.innerHTML='<p class="prototype-note">لا توجد رسائل بعد. أرسل رسالة اختبار لتجربة رد Qalam.</p>';return;}
+  p.messages.forEach(m=>{const el=document.createElement("div");el.className="patient-demo-message "+m.role;const who=document.createElement("b");who.textContent=m.role==="patient"?"المريض":"Qalam";const body=document.createElement("p");body.textContent=m.text;el.append(who,body);transcript.appendChild(el);});
+  transcript.scrollTop=transcript.scrollHeight;
+ };
+ $("patientDemoForm")?.addEventListener("submit",e=>{
+  e.preventDefault();const name=$("patientDemoName").value.trim(),phone=$("patientDemoPhone").value.trim();
+  if(!name||!phone)return;
+  const p={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,phone,messages:[]};
+  patients.unshift(p);active=p.id;save();e.target.reset();render();
+ });
+ $("patientDemoMessageForm")?.addEventListener("submit",async e=>{
+  e.preventDefault();const p=patients.find(x=>x.id===active),input=$("patientDemoMessage"),value=input.value.trim();if(!p||!value)return;
+  p.messages.push({role:"patient",text:value,at:Date.now()});input.value="";save();render();
+  const waiting={role:"assistant",text:"Qalam يكتب الرد…",at:Date.now()};p.messages.push(waiting);render();
+  try{
+   const history=p.messages.slice(0,-1).slice(-12).map(m=>({role:m.role==="patient"?"user":"model",text:m.text}));
+   const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:value,messages:history,mode:"balanced",customInstructions:"أنت موظف استقبال تجريبي لعيادة. لا تشخّص ولا تصف علاجًا ولا تطلب بيانات صحية حساسة. اجمع سبب التواصل بشكل عام، وأحل أي سؤال طبي أو حالة عاجلة إلى موظف العيادة."})});
+   const data=await r.json();if(!r.ok)throw new Error(data.error||"تعذر الحصول على الرد.");
+   waiting.text=data.answer||"لم يصل رد.";
+  }catch(err){waiting.text="تعذر الرد: "+err.message;}
+  save();render();
+ });
+ render();
+})();
+
+loadLocalPreferences();$("profileForm").querySelectorAll("input").forEach(input=>input.disabled=true);$("profileEditActions").hidden=true;
 });
 ["notificationsToggle","memoryToggle","responseStyleSelect"].forEach(id=>$(id)?.addEventListener("change",saveLocalPreferences));
 $("upgradePlanButton")?.addEventListener("click",()=>toast("الاشتراكات غير مفعّلة في هذه النسخة."));
