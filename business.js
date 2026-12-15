@@ -16,7 +16,6 @@
   items.unshift({name:file.name,type:file.type||"ملف",size:(file.size/1024).toFixed(1)+" KB",summary});
   localStorage.setItem("qalam_uploaded_files",JSON.stringify(items.slice(0,40)));
   window.renderUploadedFiles?.();
-  }
   $("filesEmptyState")?.setAttribute("hidden","hidden");toast("أُضيف "+file.name+" إلى القائمة.");event.target.value="";
  });
  $("emptyUploadButton")?.addEventListener("click",()=>knowledgeFile?.click());
