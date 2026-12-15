@@ -17,6 +17,7 @@ const frenchWorkTranslations={
  workNote:"Qalam peut actuellement comprendre les informations que vous fournissez et préparer des brouillons et des plans. La messagerie, le calendrier et les envois automatiques nécessitent des services connectés et des autorisations."
 };
 const interfaceTranslations={
+ "عرض جميع أدوات العمل":["View all work tools","Voir tous les outils de travail"],
  "QALAM · مساحة الإدارة":["QALAM · Management","QALAM · Gestion"],
  "صباحك منظّم.":["A more organized day.","Une journée mieux organisée."],
  "صورة واضحة للعمل، ثم خطوة عملية تنجزها.":["A clear view of your work, followed by a useful next step.","Une vue claire de votre travail, puis une action concrète."],
