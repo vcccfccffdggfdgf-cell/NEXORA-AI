@@ -115,6 +115,12 @@ const interfaceTranslations={
  "تم حفظ الموعد على هذا الجهاز.":["Appointment saved on this device.","Rendez-vous enregistré sur cet appareil."],
  "أُضيفت المهمة إلى قائمتك على هذا الجهاز.":["Task added to your list on this device.","Tâche ajoutée à votre liste sur cet appareil."],
  "تم حفظ المشروع على هذا الجهاز.":["Project saved on this device.","Projet enregistré sur cet appareil."],
+ "حُفظت التعليمات محليًا.":["Instructions saved locally.","Instructions enregistrées localement."],
+ "ما الذي تريد من قلم مراعاته دائمًا؟":["What should Qalam always keep in mind?","Que doit toujours prendre en compte Qalam ?"],
+ "اكتب تفضيلاتك أو سياق عملك...":["Add your preferences or work context...","Ajoutez vos préférences ou le contexte de votre travail..."],
+ "حفظ التعليمات":["Save instructions","Enregistrer les instructions"],
+ "تُحفظ التعليمات محليًا على هذا الجهاز وتُرسل مع طلبات المحادثة.":["Instructions are saved locally on this device and sent with chat requests.","Les instructions sont enregistrées localement sur cet appareil et envoyées avec les demandes de discussion."],
+ "إعدادات قلم":["Qalam settings","Paramètres de Qalam"],
  "أُضيف الملف إلى القائمة.":["File added to the list.","Fichier ajouté à la liste."],
  "تعذرت قراءة الملف النصي.":["Could not read the text file.","Impossible de lire le fichier texte."],
  "لا يوجد محتوى لإرساله.":["There is no content to send.","Aucun contenu à envoyer."],
@@ -747,11 +753,20 @@ $("profileEditActions").hidden=true;
 document.querySelectorAll("[data-settings-action]").forEach(button=>button.addEventListener("click",()=>{
  const action=button.dataset.settingsAction;
  if(action==="instructions"){
-  const value=prompt("اكتب التعليمات التي تريد من Qalam اتباعها:");
-  if(value!==null){localStorage.setItem("qalam_custom_instructions",value);toast("حُفظت التعليمات محليًا.");}
+  $("customInstructionsInput").value=localStorage.getItem("qalam_custom_instructions")||"";
+  $("instructionsModal").hidden=false;$("customInstructionsInput").focus();
  }else if(action==="connections")toast("ربط البريد والتقويم يحتاج حسابات خدمات خارجية وموافقة المستخدم.");
  else if(action==="privacy")toast("المحادثات محفوظة في هذا المتصفح. راجع خيار حذف المحادثات في الإعدادات.");
 }));
+const instructionsModal=$("instructionsModal");
+function closeInstructionsModal(){if(instructionsModal)instructionsModal.hidden=true;}
+$("closeInstructionsModal")?.addEventListener("click",closeInstructionsModal);
+$("cancelInstructions")?.addEventListener("click",closeInstructionsModal);
+instructionsModal?.addEventListener("click",event=>{if(event.target===instructionsModal)closeInstructionsModal();});
+$("instructionsForm")?.addEventListener("submit",event=>{
+ event.preventDefault();localStorage.setItem("qalam_custom_instructions",$("customInstructionsInput").value.trim());
+ closeInstructionsModal();toast("حُفظت التعليمات محليًا.");
+});
 loadLocalPreferences();
 renderUploadedFiles();
 $("stopButton").style.display="none";
