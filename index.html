@@ -112,7 +112,7 @@
 </section>
  <section class="page content-page reference-page" id="receptionPage"><div class="reception-reference-content">
  <div class="reception-state-card"><div><b id="receptionStateTitle">يعمل الآن</b><small>يرد على رسائل ومكالمات العملاء التجريبية</small></div><label class="reference-switch-wrap"><input type="checkbox" id="frontdeskToggle" checked><span></span></label><span class="state-dot"></span></div>
- <div class="reception-stats-card"><small>اليوم</small><div class="reception-stat-title"><b>رسائل وصلت</b><strong>٢٨</strong></div><div class="reception-progress"><span></span></div><div class="reception-stat-foot"><span>٢٤ رد تلقائي</span><b>٤ تحتاج قرارك</b></div></div>
+ <div class="reception-stats-card"><small>الإحصاءات</small><div class="reception-stat-title"><b>سجلات المرضى التجريبية</b><strong id="patientDemoCount">٠</strong></div><div class="reception-stat-foot"><span>تُحسب من السجلات المحلية على هذا الجهاز</span></div></div>
  <button class="reception-alert" data-open-page="messages"><span>⚠</span><b>رسالة تحتاج قرارك</b><i>‹</i></button>
  <div class="reference-section-caption">صندوق تواصل المرضى · وضع تجريبي</div>
  <form id="patientDemoForm" class="patient-demo-form">
@@ -129,19 +129,11 @@
   </div>
  </div>
  <p class="prototype-note">تنبيه: هذا سجل محلي تجريبي. لا يرسل SMS أو واتساب ولا يجري مكالمات حقيقية. لا تدخل بيانات مرضى حقيقيين.</p>
- <div class="reference-section-caption">آخر ما أنجزه Qalam</div>
- <div class="reception-activity-card">
-  <button data-open-page="schedule"><span class="activity-icon">▦</span><span><b>حجز موعد الأربعاء ٤:٠٠ م</b><small>أرسل تأكيدًا للعميل</small></span></button>
-  <button data-open-page="calls"><span class="activity-icon">☎</span><span><b>اتصل بعميل لتأكيد موعده</b><small>ملخص المكالمة جاهز</small></span></button>
-  <button data-open-page="messages"><span class="activity-icon">▤</span><span><b>ردّ على سؤال عن الأسعار</b><small>تلقائيًا</small></span></button><button data-open-page="conversation"><span class="activity-icon">▤</span><span><b>فتح محادثة العميل</b><small>معاينة المحادثة</small></span></button>
- </div><p class="prototype-note">هذه شاشة معاينة. لا توجد مكالمات أو رسائل خارجية فعلية قبل ربط مزوّد الخدمة.</p>
+ <div class="reference-section-caption">سجل النشاط</div><p class="prototype-note">ستظهر هنا أنشطة التواصل الفعلية بعد ربط قاعدة بيانات وخدمات الاتصال. لا توجد أنشطة مسجلة بعد.</p><p class="prototype-note">هذه شاشة معاينة. لا توجد مكالمات أو رسائل خارجية فعلية قبل ربط مزوّد الخدمة.</p>
  </div></section>
  <section class="page content-page reference-page" id="callsPage"><div class="calls-reference-content">
  <div class="call-summary-card"><small>المكالمات الصوتية</small><h3>ربط الاتصال غير مفعّل</h3><p>يمكن تجهيز سجل المكالمات وملخصاتها هنا، لكن الاتصال برقم هاتف حقيقي يحتاج مزوّد اتصالات وربطًا آمنًا وموافقة المريض.</p></div><div class="call-transcript-card"><small>ما سيظهر بعد الربط</small><p><b>المريض:</b> نص كلام المريض بعد تحويل الصوت إلى نص.</p><p><b>Qalam:</b> رد المساعد الذكي، مع وقت كل رسالة.</p></div><p class="prototype-note">لا توجد مكالمة جارية الآن. عناصر التحكم القديمة كانت تغيّر شكل الأزرار فقط؛ أزلنا عرضها كأنها مكالمة حقيقية.</p>
- <div class="reference-section-caption">مكالمات مجدولة</div><div class="reference-file-list">
-  <button class="reference-call-row" data-open-page="liveCall"><span class="call-row-icon">☎</span><span><b>تذكير بموعد الأربعاء</b><small>الثلاثاء · ٤:٠٠ م</small></span><em>›</em></button>
-  <button class="reference-call-row" data-open-page="liveCall"><span class="call-row-icon">☎</span><span><b>تأكيد موعد الخميس</b><small>الأربعاء · ١٠:٠٠ ص</small></span><em>›</em></button>
- </div></div></section>
+ <div class="reference-section-caption">سجل المكالمات</div><p class="prototype-note">لا توجد مكالمات مسجلة. ستظهر سجلات الاتصال بعد ربط مزوّد الهاتف.</p></div></section>
  <section class="page content-page reference-page" id="messagesPage"><div class="mail-reference-content">
  <div class="mail-toolbar"><input type="search" id="inboxSearch" placeholder="ابحث في البريد..."><button id="composeMailButton" type="button">＋</button></div>
  <div class="mail-filter-row"><button class="selected" data-mail-filter="all">الكل</button><button data-mail-filter="unread">غير مقروء</button><button data-mail-filter="important">مهم</button></div>
@@ -180,9 +172,7 @@
  <section class="page live-call-page reference-page" id="liveCallPage">
  <div class="live-call-pill">جوال العميل · بدون تطبيق　☎</div>
  <div class="live-call-center"><div class="live-call-avatar">☎</div><h1>عيادة الأسنان</h1><p>٠٥٠ · · · · · ·</p><span class="live-call-timer" id="liveCallTimer">٠:٢٤</span></div>
- <div class="live-call-controls"><div class="live-call-transcript"><small>ما يسمعه العميل</small><p>مرحبًا بك، معك المساعد الذكي لعيادة الأسنان. كيف أقدر أخدمك؟</p></div>
-  <div class="live-call-buttons"><button type="button" data-call-control="speaker"><span>◖</span><small>مكبر الصوت</small></button><button type="button" data-call-control="keypad"><span>▦</span><small>لوحة الأرقام</small></button><button type="button" data-call-control="mute"><span>♩</span><small>كتم</small></button></div>
-  <button class="end-call-button" data-open-page="calls" type="button">⌕</button></div>
+ <div class="live-call-controls"><div class="live-call-transcript"><small>حالة الاتصال</small><p>لا توجد مكالمة حقيقية. يلزم ربط مزوّد اتصالات قبل تفعيل الاتصال بالصوت.</p></div><button class="end-call-button" data-open-page="calls" type="button">رجوع</button></div>
 </section>
  <section class="page content-page reference-page" id="emailSummaryPage"><div class="extra-page-content">
   <div class="mail-summary-card"><small>ملخص البريد</small><h2 id="mailDetailTitle">ملخص بريد اليوم</h2><p id="mailDetailFrom">أهم الرسائل والمتابعات</p><div id="mailDetailBody">هذه معاينة لملخص البريد. افتح رسالة من البريد الوارد لعرض تفاصيلها.</div></div>
