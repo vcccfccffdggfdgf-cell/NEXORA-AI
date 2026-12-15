@@ -199,10 +199,6 @@ const interfaceTranslations={
  "تعديل أو إضافة":["Edit or add","Modifier ou ajouter"],"كتابة رسالة":["Compose a message","Rédiger un message"],"اتصال":["Call","Appeler"],"إضافة":["Add","Ajouter"],
  " · نص جاهز":[" · Text ready"," · Texte prêt"]," · سجل محلي فقط":[" · Local record only"," · Dossier local uniquement"],
  "المريض":["Patient","Patient"],"Qalam يكتب الرد…":["Qalam is writing a reply…","Qalam rédige une réponse…"],
- "لا توجد رسائل بعد. اكتب رسالة اختبار لتجربة رد Qalam.":["No messages yet. Write a test message to try Qalam.","Aucun message pour le moment. Écrivez un message test pour essayer Qalam."],
- "مشروع محفوظ على هذا الجهاز":["Project saved on this device","Projet enregistré sur cet appareil"],
- "لا توجد مهام مفتوحة":["No open tasks","Aucune tâche en cours"],
- "أضف مهمة جديدة لتظهر هنا.":["Add a task to see it here.","Ajoutez une tâche pour l’afficher ici."],
  "مهمة":["Task","Tâche"],"قيد التنفيذ":["In progress","En cours"],
  "ملف":["File","Fichier"],"إلى القائمة.":["to the list.","à la liste."]
 
