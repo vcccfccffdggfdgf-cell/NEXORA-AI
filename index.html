@@ -111,7 +111,7 @@
  </div>
 </section>
  <section class="page content-page reference-page" id="receptionPage"><div class="reception-reference-content">
- <div class="reception-state-card"><div><b id="receptionStateTitle">يعمل الآن</b><small>وضع معاينة لصندوق الرسائل التجريبي</small></div><label class="reference-switch-wrap"><input type="checkbox" id="frontdeskToggle" checked><span></span></label><span class="state-dot"></span></div>
+ <div class="reception-state-card"><div><b id="receptionStateTitle">المعاينة متوقفة</b><small>وضع معاينة لصندوق الرسائل التجريبي</small></div><label class="reference-switch-wrap"><input type="checkbox" id="frontdeskToggle"><span></span></label><span class="state-dot"></span></div>
  <div class="reception-stats-card"><small>الإحصاءات</small><div class="reception-stat-title"><b>سجلات المرضى التجريبية</b><strong id="patientDemoCount">٠</strong></div><div class="reception-stat-foot"><span>تُحسب من السجلات المحلية على هذا الجهاز</span></div></div>
  
  <div class="reference-section-caption">صندوق تواصل المرضى · وضع تجريبي</div>
@@ -137,19 +137,13 @@
  <section class="page content-page reference-page" id="messagesPage"><div class="mail-reference-content">
  <div class="mail-toolbar"><input type="search" id="inboxSearch" placeholder="ابحث في البريد..."><button id="composeMailButton" type="button">＋</button></div>
  <div class="mail-filter-row"><button class="selected" data-mail-filter="all">الكل</button><button data-mail-filter="unread">غير مقروء</button><button data-mail-filter="important">مهم</button></div>
- <div class="reference-file-list" id="mailList">
-  <button class="mail-reference-row" data-mail-title="اجتماع الفريق" data-mail-from="مدير الفريق" data-mail-body="مرحبًا، نذكّركم باجتماع الفريق يوم الخميس الساعة 10:00 صباحًا. يرجى تجهيز نقاط التحديث قبل الاجتماع."><span class="mail-avatar">م</span><span><b>اجتماع الفريق</b><small>مدير الفريق · يرجى تجهيز نقاط التحديث قبل الاجتماع</small></span><time>10:30</time></button>
-  <button class="mail-reference-row" data-mail-title="تقرير المبيعات" data-mail-from="قسم المبيعات" data-mail-body="تم إرفاق تقرير المبيعات الأسبوعي للمراجعة. يرجى مراجعة النتائج والملاحظات قبل نهاية الأسبوع."><span class="mail-avatar">م</span><span><b>تقرير المبيعات</b><small>قسم المبيعات · التقرير الأسبوعي للمراجعة</small></span><time>أمس</time></button>
-  <button class="mail-reference-row" data-mail-title="تأكيد موعد العميل" data-mail-from="خدمة العملاء" data-mail-body="تم تأكيد الموعد مع العميل. التفاصيل موجودة في جدول المواعيد."><span class="mail-avatar">خ</span><span><b>تأكيد موعد العميل</b><small>خدمة العملاء · تم تأكيد الموعد</small></span><time>أمس</time></button>
- </div></div></section>
+ <div class="reference-file-list" id="mailList"><div class="files-empty-state"><b>لا يوجد بريد متصل</b><p>اربط خدمة بريد مدعومة لعرض رسائلك الحقيقية. يمكنك إنشاء مسودة محلية من زر الإضافة.</p></div></div>
+ </div></section>
  <section class="page content-page reference-page" id="schedulePage">
  <div class="schedule-conversation">
-  <div class="schedule-user-message">رتّب لي مواعيد الأسبوع وذكّرني باجتماع الخميس</div>
-  <div class="assistant-ident"><span>Qalam</span><img src="mark.svg" alt=""></div>
-  <p class="schedule-answer">تم. أضفت اجتماع الخميس الساعة 10:00 صباحًا، وضبطت تذكيرًا قبله بساعة.</p>
-  <div class="reference-record"><span class="record-status-check">✓</span><div class="reference-record-icon">▦</div><div class="reference-record-copy"><b>اجتماع الفريق</b><small>الخميس · 10:00 ص</small></div></div>
-  <div class="reference-record"><span class="record-status-check">✓</span><div class="reference-record-icon">☑</div><div class="reference-record-copy"><b>تجهيز تقرير الاجتماع</b><small>الثلاثاء · 9:00 ص</small></div></div>
-  <div class="schedule-add-row"><button type="button" class="outline-gold-button" id="addScheduleItem">＋ إضافة موعد</button><span class="prototype-note">المواعيد المعروضة نموذجية حتى ربط التقويم.</span></div>
+  <div class="reference-section-caption">مواعيدك المحفوظة على هذا الجهاز</div>
+  <p class="prototype-note">أضف مواعيدك هنا. لا توجد مزامنة مع تقويم خارجي أو تذكيرات تلقائية في هذه النسخة.</p>
+  <div class="schedule-add-row"><button type="button" class="outline-gold-button" id="addScheduleItem">＋ إضافة موعد</button></div>
   <div class="schedule-extra-list" id="scheduleExtraList"></div>
  </div>
 </section>
@@ -164,14 +158,13 @@
 </section>
  
  <section class="page customer-conversation-page" id="conversationPage">
- <div class="customer-page-header"><button class="customer-phone-button" data-open-page="liveCall" aria-label="مكالمة">☎</button><div><b id="customerChatTitle">عيادة الأسنان</b><small>٠٥٠ · · · · · ·</small></div><button class="customer-back-button" data-open-page="messages" aria-label="رجوع">›</button></div>
- <div class="customer-chat-body" id="customerConversationMessages"><div class="customer-date-pill">جوال العميل · بدون تطبيق　◌</div>
-  <div class="client-bubble">السلام عليكم، أبغى أنظف أسناني هذا الأسبوع</div><div class="qalam-bubble">وعليكم السلام، معك المساعد الذكي لعيادة الأسنان. المتاح الأربعاء ٤:٠٠ م أو الخميس ١١:٠٠ ص. أيهما يناسبك؟</div><div class="client-bubble">الأربعاء</div><div class="qalam-bubble">تم حجز موعدك يوم الأربعاء الساعة ٤:٠٠ م. سأرسل لك تذكيرًا قبل الموعد بيوم.</div>
- </div><form class="customer-chat-compose" id="customerMessageForm"><input id="customerMessageInput" placeholder="اكتب رسالة..." autocomplete="off"><button type="submit" aria-label="إرسال">↑</button></form>
+ <div class="customer-page-header"><button class="customer-phone-button" data-open-page="liveCall" aria-label="مكالمة">☎</button><div><b id="customerChatTitle">محادثة تجريبية</b><small>لا يوجد رقم متصل</small></div><button class="customer-back-button" data-open-page="messages" aria-label="رجوع">›</button></div>
+ <div class="customer-chat-body" id="customerConversationMessages"><p class="prototype-note">هذه محادثة اختبار محلية مع Qalam. لا يتم إرسال رسائل إلى أي رقم هاتف.</p></div>
+ <form class="customer-chat-compose" id="customerMessageForm"><input id="customerMessageInput" placeholder="اكتب رسالة اختبار..." autocomplete="off"><button type="submit" aria-label="إرسال">↑</button></form>
 </section>
  <section class="page live-call-page reference-page" id="liveCallPage">
- <div class="live-call-pill">جوال العميل · بدون تطبيق　☎</div>
- <div class="live-call-center"><div class="live-call-avatar">☎</div><h1>عيادة الأسنان</h1><p>٠٥٠ · · · · · ·</p><span class="live-call-timer" id="liveCallTimer">٠:٢٤</span></div>
+ <div class="live-call-pill">وضع معاينة · لا يوجد اتصال خارجي</div>
+ <div class="live-call-center"><div class="live-call-avatar">☎</div><h1>عيادة الأسنان</h1><p>٠٥٠ · · · · · ·</p><span class="live-call-timer" id="liveCallTimer">غير متصل</span></div>
  <div class="live-call-controls"><div class="live-call-transcript"><small>حالة الاتصال</small><p>لا توجد مكالمة حقيقية. يلزم ربط مزوّد اتصالات قبل تفعيل الاتصال بالصوت.</p></div><button class="end-call-button" data-open-page="calls" type="button">رجوع</button></div>
 </section>
  <section class="page content-page reference-page" id="emailSummaryPage"><div class="extra-page-content">
