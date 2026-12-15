@@ -180,7 +180,9 @@ function applyLanguage(lang){
   const key=el.dataset.i18nPlaceholder;
   el.placeholder=t(key);
  });
+ translateStaticInterface(lang);
  $("languageSelect").value=lang;
+ updateTopbar(currentPage);
  document.querySelectorAll("[data-prompt-en], [data-prompt-ar]").forEach(el=>{
   el.dataset.prompt=el.dataset["prompt"+lang[0].toUpperCase()+lang.slice(1)]||el.dataset.promptEn||el.dataset.promptAr;
  });
