@@ -213,7 +213,10 @@ const interfaceTranslations={
 
  "هذا النوع لا يمكن تحليله داخل المحادثة بعد. أرفق صورة أو ملف TXT أو CSV أو JSON أو MD.":["This file type cannot be analyzed in chat yet. Attach an image or a TXT, CSV, JSON, or MD file.","Ce type de fichier ne peut pas encore être analysé dans la conversation. Joignez une image ou un fichier TXT, CSV, JSON ou MD."]
 };
-function translateStaticInterface(lang,root=document){
+function translateStaticInterface(lang=currentLang,root=document){
+ // Accept both translateStaticInterface("en") and the legacy translateStaticInterface(document) call.
+ if(lang&&typeof lang==="object"&&lang.nodeType){root=lang;lang=currentLang;}
+ if(!["ar","en","fr"].includes(lang))lang=currentLang;
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
  let node;
  while((node=walker.nextNode())){
@@ -226,7 +229,7 @@ function translateStaticInterface(lang,root=document){
   node.nodeValue=lead+translated+tail;
  }
  const attrMap=["placeholder","aria-label","title"];
- document.querySelectorAll("[placeholder],[aria-label],[title]").forEach(el=>{
+ (root.querySelectorAll?root:document).querySelectorAll("[placeholder],[aria-label],[title]").forEach(el=>{
   attrMap.forEach(attr=>{
    const value=el.getAttribute(attr);if(!value)return;
    if(el.dataset["qalamOriginal"+attr]===undefined)el.dataset["qalamOriginal"+attr]=value;
