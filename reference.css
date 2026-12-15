@@ -668,3 +668,15 @@ button:disabled{cursor:not-allowed;opacity:.58}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Direction-aware alignment for Arabic, English, and French. */
+html[dir="ltr"] :is(.new-chat,.nav-link,.recent-chat,.quick-card,.history-entry,.tool-card,.work-card,.reference-link,.sidebar-history-shortcuts button,.reference-record-copy,.reference-file-row,.profile-info-row input,.settings-profile-entry,.settings-reference-row,.project-reference-card,.reception-alert,.reception-activity-card button,.reference-call-row,.mail-reference-row,.patient-demo-row,.reference-suggestion,.reference-explore-item){
+  text-align:left!important;
+}
+html[dir="rtl"] :is(.reference-suggestion,.reference-explore-item){
+  text-align:right!important;
+}
+html[dir="ltr"] .topbar-title{direction:ltr!important}
+html[dir="ltr"] .composer textarea,
+html[dir="ltr"] .composer input{direction:ltr!important;text-align:left!important}
