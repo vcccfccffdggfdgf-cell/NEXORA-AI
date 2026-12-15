@@ -375,3 +375,50 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .patient-demo-compose button{border:0;border-radius:12px;background:var(--q-gold);color:#15233d;padding:0 14px;font-weight:700}
 .patient-demo-compose button:disabled{opacity:.4}
 @media(max-width:600px){.patient-demo-form{grid-template-columns:1fr}.patient-demo-layout{grid-template-columns:1fr}.patient-demo-list{max-height:130px}.patient-demo-chat{min-height:280px}}
+
+
+/* Executive dashboard — refined, clear and honest */
+.manager-dashboard{width:min(100%,1080px);margin:0 auto;padding:clamp(18px,3.5vw,38px) clamp(16px,3vw,30px) 22px;overflow:auto;display:block}
+.manager-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:clamp(20px,3.4vw,34px);border:1px solid #31496d;border-radius:23px;background:radial-gradient(ellipse at 8% 5%,#31486a55,transparent 48%),linear-gradient(125deg,#1b3152,#10213d 72%);min-height:150px;position:relative;overflow:hidden}
+.manager-hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #e9cb7b22;border-radius:50%;inset-inline-end:-88px;top:-110px;box-shadow:0 0 0 22px #e9cb7b08,0 0 0 48px #e9cb7b05}
+.manager-hero-copy{position:relative;z-index:1}.manager-eyebrow{font-size:9px;letter-spacing:1.8px;color:var(--q-gold);font-weight:700}
+.manager-hero h1{font-size:clamp(25px,4vw,36px);line-height:1.35;margin:10px 0 5px;color:#fff;font-weight:700}
+.manager-hero p{margin:0;color:#b7c5da;font-size:12px;line-height:1.8}
+.manager-hero-mark{width:64px;height:64px;flex:0 0 64px;border:1px solid #e9cb7b45;border-radius:20px;background:#e9cb7b0c;display:grid;place-items:center;z-index:1}
+.manager-hero-mark img{width:36px;height:36px;object-fit:contain}
+.manager-section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:27px 1px 12px}
+.manager-section-heading>div>span,.manager-panel-head>div>span{font-size:9px;color:var(--q-gold);font-weight:600;letter-spacing:.5px}
+.manager-section-heading h2,.manager-panel-head h2{font-size:16px;color:#f5f7fb;margin:4px 0 0}
+.manager-live-note{font-size:9px;color:var(--q-muted);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.manager-live-note i{width:6px;height:6px;border-radius:50%;background:#8ba4c5;display:inline-block}
+.manager-overview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.manager-overview-card{min-width:0;min-height:104px;display:flex;align-items:center;gap:11px;text-align:start;padding:14px 13px;border:1px solid var(--q-line);border-radius:16px;background:linear-gradient(145deg,#172b49,#12223e);color:var(--q-text);cursor:pointer;transition:transform .18s,border-color .18s}
+.manager-overview-card:hover{transform:translateY(-2px);border-color:#647da2}
+.manager-card-icon{width:39px;height:39px;flex:0 0 39px;border-radius:12px;background:#e9cb7b12;color:var(--q-gold);display:grid;place-items:center;font-size:19px}
+.manager-overview-card>span:nth-child(2){min-width:0;flex:1}
+.manager-overview-card b,.manager-overview-card small{display:block}
+.manager-overview-card b{font-size:12px;color:#f6f7fb}.manager-overview-card small{font-size:9px;line-height:1.65;color:var(--q-muted);margin-top:5px}
+.manager-overview-card em{font-style:normal;color:#8496b2;font-size:20px}
+.manager-lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}
+.manager-panel{min-width:0;border:1px solid var(--q-line);border-radius:17px;background:#12223e;padding:17px}
+.manager-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.manager-panel-head h2{font-size:14px}
+.manager-panel-head>button{border:0;background:transparent;color:var(--q-gold);font-size:9px;cursor:pointer}
+.manager-panel-head>button b{font-size:16px;vertical-align:middle}
+.manager-empty-priority{display:flex;align-items:center;gap:11px;padding:13px 11px;border:1px dashed #344a6c;border-radius:13px}
+.manager-empty-icon{width:33px;height:33px;flex:0 0 33px;border-radius:10px;background:#e9cb7b12;color:var(--q-gold);display:grid;place-items:center}
+.manager-empty-priority b{font-size:10px;color:#eaf0f8}.manager-empty-priority p{font-size:9px;color:var(--q-muted);line-height:1.7;margin:4px 0 0}
+.manager-primary-action{width:100%;margin-top:11px;padding:10px;border:1px solid #8e7b4c;border-radius:11px;background:#e9cb7b;color:#182744;font-size:10px;font-weight:700;cursor:pointer}
+.manager-assistant-panel>p{font-size:10px;line-height:1.8;color:var(--q-muted);margin:-5px 0 10px}
+.manager-ai-mark{width:32px;height:32px;border-radius:10px;background:#e9cb7b16;color:var(--q-gold);display:grid;place-items:center}
+.manager-prompt-list{display:grid;gap:6px}
+.manager-prompt-list button{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border:1px solid #293f61;border-radius:10px;background:#172b49;color:#dce5f2;text-align:start;font-size:9px;cursor:pointer}
+.manager-prompt-list button b{font-size:15px;color:var(--q-gold)}
+.manager-integrations-note{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border:1px solid #3a4962;border-radius:13px;background:#111f38}
+.manager-integrations-note>span{font-size:17px;color:#b8c7dc}
+.manager-integrations-note p{flex:1;margin:0;color:var(--q-muted);font-size:9px;line-height:1.8}
+.manager-integrations-note p b{color:#e4ebf5;margin-inline-end:5px}
+.manager-integrations-note button{border:0;background:transparent;color:var(--q-gold);font-size:9px;white-space:nowrap;cursor:pointer}
+@media(max-width:900px){.manager-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.manager-dashboard{padding:14px 14px 20px}.manager-hero{min-height:132px;padding:20px;border-radius:18px}.manager-hero-mark{width:49px;height:49px;flex-basis:49px;border-radius:15px}.manager-hero-mark img{width:29px;height:29px}.manager-lower-grid{grid-template-columns:1fr}.manager-overview-card{min-height:91px;padding:11px 10px;gap:9px}.manager-card-icon{width:34px;height:34px;flex-basis:34px}.manager-overview-card small{font-size:8px}.manager-integrations-note{align-items:flex-start}.manager-integrations-note button{padding-top:2px}}
+@media(max-width:370px){.manager-hero-mark{display:none}.manager-overview-grid{gap:7px}.manager-overview-card{gap:7px}.manager-overview-card small{font-size:7px}}
