@@ -605,3 +605,6 @@ small{font-size:12px!important}
 .draft-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
 .draft-modal>p{font-size:12px;color:var(--q-muted);line-height:1.6;margin:12px 0 0}
 @media(max-width:480px){.draft-modal{padding:16px}.mail-draft-heading{align-items:flex-start}.mail-draft-heading button{white-space:nowrap}}
+
+.manager-all-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:12px;padding:11px 0;border:0;border-top:1px solid var(--q-line);background:transparent;color:var(--q-gold);text-align:start;font-size:13px;cursor:pointer}
+.manager-all-tools b{font-size:18px;font-weight:400}
