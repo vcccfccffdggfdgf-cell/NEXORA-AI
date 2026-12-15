@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const KEY="nexora_official_chats_v1";
 let chats=readChats(),activeId=null,toastTimer=null,attachedFile=null,currentLang=localStorage.getItem("nexora_language")||"ar";
-let activeRequestController=null,activeRequestId=0;
+let activeRequestController=null,activeRequestId=0,attachedImage=null;
 let voiceModeActive=false,voiceRecognition=null,voiceSpeaking=false;
 
 const translations={
@@ -262,7 +262,7 @@ async function sendMessage(text){
  }
  chat.messages.push({role:"user",text:full,mode:$("modeSelect").value});
  chat.updated=Date.now();sortChatsRecent();
- save(); attachedFile=null; $("attachmentLabel").textContent="";
+ save(); attachedFile=null; attachedImage=null; $("attachmentLabel").textContent="";
  $("messageInput").value=""; $("messageInput").style.height="auto";
  renderMessages(); renderRecent();
  const thinking=document.createElement("div");
@@ -271,14 +271,14 @@ async function sendMessage(text){
  const dots=document.createElement("span"); dots.className="thinking-dots";
  for(let i=0;i<3;i++){const dot=document.createElement("i");dots.appendChild(dot);}
  bubble.appendChild(dots); thinking.appendChild(bubble); $("messages").appendChild(thinking);
- $("stopButton").hidden=false;
+ $("stopButton").hidden=false;$("stopButton").style.display="inline-flex";
  try{
   const prefs=(()=>{try{return JSON.parse(localStorage.getItem("qalam_preferences")||"{}");}catch{return {};}})();
   const sourceHistory=prefs.memory===false?chat.messages.slice(-1):chat.messages.slice(-16);
   const history=sourceHistory.map(item=>({role:item.role==="assistant"?"model":"user",text:item.text}));
   const response=await fetch("/api/chat",{
    method:"POST",headers:{"Content-Type":"application/json"},signal:controller.signal,
-   body:JSON.stringify({message:full,messages:history,mode:chat.messages[chat.messages.length-1].mode,responseStyle:prefs.responseStyle||"balanced",customInstructions:localStorage.getItem("qalam_custom_instructions")||""})
+   body:JSON.stringify({message:full,messages:history,mode:chat.messages[chat.messages.length-1].mode,responseStyle:prefs.responseStyle||"balanced",customInstructions:localStorage.getItem("qalam_custom_instructions")||"",image:attachedImage})
   });
   let data; try{data=await response.json();}catch{throw new Error("The server returned an invalid response.");}
   if(requestId!==activeRequestId)return;
@@ -290,7 +290,7 @@ async function sendMessage(text){
   if(requestId!==activeRequestId)return;
   if(error.name!=="AbortError"){chat.messages.push({role:"assistant",text:"Connection error: "+error.message});save();renderMessages();}
  }finally{
-  if(requestId===activeRequestId){activeRequestController=null;$("stopButton").hidden=true;$("thinkingRow")?.remove();}
+  if(requestId===activeRequestId){activeRequestController=null;$("stopButton").hidden=true;$("stopButton").style.display="none";$("thinkingRow")?.remove();}
  }
  renderRecent();
 }
@@ -407,6 +407,7 @@ $("messageInput").addEventListener("input",e=>{
  e.target.style.height=Math.min(e.target.scrollHeight,210)+"px";
 });
 
+$("topSettingsButton")?.addEventListener("click",()=>setPage("settings"));
 $("menuBtn").addEventListener("click",()=>{
  if(currentPage!=="home"){setPage(pageBack[currentPage]||"home");return;}
  $("sidebar").classList.add("open");
@@ -457,16 +458,15 @@ $("languageSelect").addEventListener("change",e=>applyLanguage(e.target.value));
 $("attachButton").addEventListener("click",()=>$("fileInput").click());
 
 $("fileInput").addEventListener("change",async e=>{
- const f=e.target.files?.[0];if(!f)return;
- attachedFile=f.name;
- if(/\.(txt|csv|json|md)$/i.test(f.name)){
-  try{attachedFile=f.name+"\\n"+(await f.text()).slice(0,12000);localStorage.setItem("qalam_last_uploaded_text",attachedFile.slice(f.name.length+2));localStorage.setItem("qalam_last_uploaded_name",f.name);}
-  catch{toast("تعذرت قراءة الملف النصي.");}
- }else{
-  localStorage.removeItem("qalam_last_uploaded_text");
-  toast("تم اختيار الملف. قراءة PDF وWord وExcel تحتاج محرك ملفات إضافيًا.");
- }
- $("attachmentLabel").textContent="＋ "+f.name;
+ const f=e.target.files?.[0];if(!f)return;attachedFile=f.name;attachedImage=null;
+ if(f.type.startsWith("image/")){
+  if(f.size>5*1024*1024){toast("الصورة أكبر من 5 MB.");e.target.value="";return;}
+  try{const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(f);});attachedImage={mimeType:f.type,data:String(dataUrl).split(",")[1]};$("attachmentLabel").textContent="▧ "+f.name+" · صورة جاهزة";}
+  catch{toast("تعذرت قراءة الصورة.");}
+ }else if(["txt","csv","json","md"].includes(f.name.split(".").pop().toLowerCase())){
+  try{const content=(await f.text()).slice(0,12000);localStorage.setItem("qalam_last_uploaded_text",content);localStorage.setItem("qalam_last_uploaded_name",f.name);$("attachmentLabel").textContent="＋ "+f.name+" · نص جاهز";}
+  catch{toast("تعذرت قراءة الملف.");}
+ }else{$("attachmentLabel").textContent="＋ "+f.name+" · مرفق";toast("تم إرفاق الملف، لكن تحليل PDF وWord وExcel يحتاج قارئ مستندات.");}
  e.target.value="";
 });
 
@@ -492,7 +492,7 @@ $("stopButton").addEventListener("click",()=>{
  activeRequestController?.abort();
  activeRequestController=null;
  $("thinkingRow")?.remove();
- $("stopButton").hidden=true;
+ $("stopButton").hidden=true;$("stopButton").style.display="none";
  toast(currentLang==="ar"?"تم إيقاف الرد":currentLang==="fr"?"Réponse arrêtée":"Response stopped");
 });
 
@@ -543,6 +543,7 @@ document.querySelectorAll("[data-settings-action]").forEach(button=>button.addEv
  else if(action==="privacy")toast("المحادثات محفوظة في هذا المتصفح. راجع خيار حذف المحادثات في الإعدادات.");
 }));
 loadLocalPreferences();
+$("stopButton").style.display="none";
 
 setPage("home");
 applyLanguage(currentLang);
