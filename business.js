@@ -27,6 +27,8 @@
  const modal=$("referenceModal");let currentSummary="";
  function showModal(title,body){currentSummary=body||"";if($("referenceModalTitle"))$("referenceModalTitle").textContent=title||"معاينة";if($("referenceModalBody"))$("referenceModalBody").textContent=body||"";if(modal)modal.hidden=false;}
  document.addEventListener("click",event=>{
+  const projectButton=event.target.closest(".project-reference-card");
+  if(projectButton){showModal(projectButton.querySelector("b")?.textContent||"تفاصيل المشروع","هذه بطاقة مشروع داخل المعاينة. يمكن ربط المهام والمستندات الخاصة به لاحقًا.");}
   const fileButton=event.target.closest(".reference-file-row");
   if(fileButton)showModal(fileButton.dataset.fileName||"معاينة الملف",fileButton.dataset.fileSummary||"لا يوجد ملخص متاح لهذا الملف.");
   if(event.target.closest("#closeReferenceModal")||event.target===modal){if(modal)modal.hidden=true;}
@@ -51,19 +53,42 @@
  });
  renderScheduleExtras();
  const taskKey="qalam_tasks_v1";
+ function saveTasks(){
+  const rows=[...document.querySelectorAll("#taskList .task-reference-row")].map(row=>({
+   title:row.querySelector("b")?.textContent||"",
+   due:row.querySelector("small")?.textContent||"",
+   done:row.querySelector('input[type="checkbox"]')?.checked||false
+  }));
+  localStorage.setItem(taskKey,JSON.stringify(rows));
+ }
  function bindTaskRow(row){
   const cb=row.querySelector('input[type="checkbox"]');if(!cb)return;
   const update=()=>row.classList.toggle("completed",cb.checked);
-  cb.addEventListener("change",()=>{update();const states=[...document.querySelectorAll("#taskList input[type=checkbox]")].map((input,i)=>({i,done:input.checked}));localStorage.setItem(taskKey,JSON.stringify(states));});
+  cb.addEventListener("change",()=>{update();saveTasks();});
   update();
  }
- document.querySelectorAll("#taskList .task-reference-row").forEach(bindTaskRow);
+ function renderTaskRow(item,host){
+  const row=document.createElement("label");row.className="task-reference-row";
+  row.innerHTML='<input type="checkbox"><span><b></b><small></small></span><em></em>';
+  row.querySelector("b").textContent=item.title||"مهمة";
+  row.querySelector("small").textContent=item.due||"";
+  row.querySelector("em").textContent=item.done?"مكتملة":"قيد التنفيذ";
+  row.querySelector("input").checked=!!item.done;
+  host.appendChild(row);bindTaskRow(row);
+ }
+ const taskHost=$("taskList");
+ if(taskHost){
+  let stored=[];try{stored=JSON.parse(localStorage.getItem(taskKey)||"[]");}catch{}
+  if(Array.isArray(stored)&&stored.length){taskHost.innerHTML="";stored.forEach(item=>renderTaskRow(item,taskHost));}
+  else taskHost.querySelectorAll(".task-reference-row").forEach(bindTaskRow);
+ }
  $("newTaskForm")?.addEventListener("submit",event=>{
   event.preventDefault();const input=$("newTaskInput"),value=input.value.trim();if(!value)return;
-  const row=document.createElement("label");row.className="task-reference-row";row.innerHTML='<input type="checkbox"><span><b></b><small>أُضيفت الآن</small></span><em>لم تبدأ</em>';
-  row.querySelector("b").textContent=value;$("taskList")?.prepend(row);bindTaskRow(row);input.value="";toast("أُضيفت المهمة إلى قائمتك.");
+  const row={title:value,due:"أُضيفت الآن",done:false};
+  const host=$("taskList");if(host)renderTaskRow(row,host);
+  saveTasks();input.value="";toast("أُضيفت المهمة إلى قائمتك على هذا الجهاز.");
  });
- const mailSearch=$("inboxSearch"),mailList=$("mailList");
+  const mailSearch=$("inboxSearch"),mailList=$("mailList");
  function filterMail(){const q=(mailSearch?.value||"").trim().toLocaleLowerCase();mailList?.querySelectorAll(".mail-reference-row").forEach(row=>row.hidden=!row.textContent.toLocaleLowerCase().includes(q));}
  mailSearch?.addEventListener("input",filterMail);
  document.querySelectorAll("[data-mail-filter]").forEach(button=>button.addEventListener("click",()=>{
