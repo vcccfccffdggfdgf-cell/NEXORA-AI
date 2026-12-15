@@ -35,7 +35,7 @@
   const host=$("scheduleExtraList");if(!host)return;host.innerHTML="";
   let items=[];try{items=JSON.parse(localStorage.getItem(scheduleKey)||"[]");}catch{}
   if(!items.length){const empty=document.createElement("div");empty.className="files-empty-state";empty.innerHTML="<b>لا توجد مواعيد بعد</b><p>أضف موعدك الأول من الحقول أعلاه.</p>";host.appendChild(empty);return;}
-  items.forEach(item=>{const row=document.createElement("div");row.className="reference-record";row.innerHTML='<span class="reference-record-icon">▦</span><div class="reference-record-copy"><b></b><small></small></div>';row.querySelector("b").textContent=item.title;row.querySelector("small").textContent=item.time||"دون وقت محدد";host.appendChild(row);});
+  items.forEach(item=>{const row=document.createElement("div");row.className="reference-record";row.innerHTML='<span class="reference-record-icon">▦</span><div class="reference-record-copy"><b></b><small></small></div>';row.querySelector("b").textContent=item.title;row.querySelector("small").textContent=item.time||"دون وقت محدد";host.appendChild(row);});window.translateStaticInterface?.(document);
  }
  $("scheduleForm")?.addEventListener("submit",event=>{
   event.preventDefault();const title=$("scheduleTitle")?.value.trim();if(!title)return;
@@ -68,7 +68,7 @@
   row.querySelector("small").textContent=item.due||"";
   row.querySelector("em").textContent=item.done?"مكتملة":"قيد التنفيذ";
   row.querySelector("input").checked=!!item.done;
-  host.appendChild(row);bindTaskRow(row);
+  host.appendChild(row);bindTaskRow(row);window.translateStaticInterface?.(document);
  }
  const taskHost=$("taskList");
  if(taskHost){
@@ -141,7 +141,7 @@
   if(!projectHost)return;
   const card=document.createElement("button");card.type="button";card.className="project-reference-card";
   card.innerHTML='<span class="project-icon">◇</span><span><b></b><small>مشروع محفوظ على هذا الجهاز</small></span><em>›</em>';
-  card.querySelector("b").textContent=name;projectHost.appendChild(card);
+  card.querySelector("b").textContent=name;projectHost.appendChild(card);window.translateStaticInterface?.(document);
  }
  if(projectHost){
   let projects=[];try{projects=JSON.parse(localStorage.getItem("qalam_extra_projects_v1")||"[]");}catch{}
@@ -157,7 +157,7 @@
   const host=$("managerPriorityContent");if(!host)return;host.innerHTML="";
   let tasks=[];try{tasks=JSON.parse(localStorage.getItem("qalam_tasks_v1")||"[]");}catch{}
   const pending=Array.isArray(tasks)?tasks.filter(task=>!task.done):[];
-  if(!pending.length){host.innerHTML='<div class="manager-empty-priority"><span class="manager-empty-icon">✓</span><div><b>لا توجد مهام مفتوحة</b><p>أضف مهمة جديدة لتظهر هنا.</p></div></div>';return;}
+  if(!pending.length){host.innerHTML='<div class="manager-empty-priority"><span class="manager-empty-icon">✓</span><div><b>لا توجد مهام مفتوحة</b><p>أضف مهمة جديدة لتظهر هنا.</p></div></div>';window.translateStaticInterface?.(document);return;}
   pending.slice(0,3).forEach(task=>{
    const row=document.createElement("div");row.className="manager-priority-row";
    const mark=document.createElement("span");mark.className="manager-priority-mark";mark.textContent="•";
@@ -166,6 +166,7 @@
    const status=document.createElement("small");status.textContent="قيد التنفيذ";
    copy.append(title,status);row.append(mark,copy);host.appendChild(row);
   });
+  window.translateStaticInterface?.(document);
  }
  renderManagerOverview();
  try{
