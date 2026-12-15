@@ -916,7 +916,7 @@ html[dir="rtl"] .draft-modal-actions{justify-content:flex-start}
 
 /* Qalam home: intentionally minimal, logo + name only. */
 #welcome.welcome{
- display:flex!important;flex:1;min-height:0;width:100%;margin:0;
+ display:flex;flex:1;min-height:0;width:100%;margin:0;
  align-items:center;justify-content:center;padding:20px;
 }
 .welcome-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
