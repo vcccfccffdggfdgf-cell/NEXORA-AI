@@ -3,10 +3,6 @@
  const $=id=>document.getElementById(id);
  const toast=message=>{const n=$("toast");if(!n)return;n.textContent=message;n.classList.add("show");clearTimeout(n._timer);n._timer=setTimeout(()=>n.classList.remove("show"),2600);};
  const openPage=page=>{if(typeof window.setPage==="function")window.setPage(page);};
- document.addEventListener("click",event=>{
-  const button=event.target.closest("[data-open-page]");
-  if(button){event.preventDefault();openPage(button.dataset.openPage);}
- });
  const knowledgeFile=$("knowledgeFile");
  knowledgeFile?.addEventListener("change",async event=>{
   const file=event.target.files?.[0];if(!file)return;
@@ -38,13 +34,15 @@
  function renderScheduleExtras(){
   const host=$("scheduleExtraList");if(!host)return;host.innerHTML="";
   let items=[];try{items=JSON.parse(localStorage.getItem(scheduleKey)||"[]");}catch{}
-  items.forEach(item=>{const row=document.createElement("div");row.className="reference-record";row.innerHTML='<span class="record-status-check">✓</span><div class="reference-record-icon">▦</div><div class="reference-record-copy"><b></b><small></small></div>';row.querySelector("b").textContent=item.title;row.querySelector("small").textContent=item.time||"موعد أُضيف محليًا";host.appendChild(row);});
+  if(!items.length){const empty=document.createElement("div");empty.className="files-empty-state";empty.innerHTML="<b>لا توجد مواعيد بعد</b><p>أضف موعدك الأول من الحقول أعلاه.</p>";host.appendChild(empty);return;}
+  items.forEach(item=>{const row=document.createElement("div");row.className="reference-record";row.innerHTML='<span class="reference-record-icon">▦</span><div class="reference-record-copy"><b></b><small></small></div>';row.querySelector("b").textContent=item.title;row.querySelector("small").textContent=item.time||"دون وقت محدد";host.appendChild(row);});
  }
- $("addScheduleItem")?.addEventListener("click",()=>{
-  const title=prompt("اكتب عنوان الموعد");if(!title||!title.trim())return;
-  const time=prompt("متى الموعد؟ (مثال: الخميس · 10:00 ص)")||"موعد جديد";
+ $("scheduleForm")?.addEventListener("submit",event=>{
+  event.preventDefault();const title=$("scheduleTitle")?.value.trim();if(!title)return;
+  const time=$("scheduleTime")?.value.trim()||"دون وقت محدد";
   let items=[];try{items=JSON.parse(localStorage.getItem(scheduleKey)||"[]");}catch{}
-  items.unshift({title:title.trim(),time:time.trim()});localStorage.setItem(scheduleKey,JSON.stringify(items.slice(0,30)));renderScheduleExtras();toast("أُضيف الموعد على هذا الجهاز.");
+  items.unshift({title,time});localStorage.setItem(scheduleKey,JSON.stringify(items.slice(0,30)));
+  $("scheduleForm").reset();renderScheduleExtras();toast("تم حفظ الموعد على هذا الجهاز.");
  });
  renderScheduleExtras();
  const taskKey="qalam_tasks_v1";
@@ -59,7 +57,7 @@
  function bindTaskRow(row){
   const cb=row.querySelector('input[type="checkbox"]');if(!cb)return;
   const update=()=>row.classList.toggle("completed",cb.checked);
-  cb.addEventListener("change",()=>{update();saveTasks();});
+  cb.addEventListener("change",()=>{update();saveTasks();renderManagerOverview();});
   update();
  }
  function renderTaskRow(item,host){
@@ -82,7 +80,7 @@
   event.preventDefault();const input=$("newTaskInput"),value=input.value.trim();if(!value)return;
   const row={title:value,due:"أُضيفت الآن",done:false};
   const host=$("taskList");if(host)renderTaskRow(row,host);
-  saveTasks();input.value="";toast("أُضيفت المهمة إلى قائمتك على هذا الجهاز.");
+  saveTasks();input.value="";renderManagerOverview();toast("أُضيفت المهمة إلى قائمتك على هذا الجهاز.");
  });
   const mailSearch=$("inboxSearch"),mailList=$("mailList");
  function filterMail(){const q=(mailSearch?.value||"").trim().toLocaleLowerCase();mailList?.querySelectorAll(".mail-reference-row").forEach(row=>row.hidden=!row.textContent.toLocaleLowerCase().includes(q));}
@@ -136,17 +134,40 @@
   button.classList.toggle("is-active");const state=button.classList.contains("is-active");const label={speaker:"مكبر الصوت",keypad:"لوحة الأرقام",mute:"كتم الصوت"}[button.dataset.callControl]||"التحكم";
   toast(label+(state?" — مفعّل في المعاينة":" — غير مفعّل"));
  }));
- // Restore user-created project cards and a previously opened email.
- const projectHost=document.querySelector("#projectsPage .extra-page-content");
+ // Local projects: create and restore actual user-entered project names.
+ const projectHost=$("projectsList");
+ function renderProject(name){
+  projectHost?.querySelector(".files-empty-state")?.remove();
+  if(!projectHost)return;
+  const card=document.createElement("button");card.type="button";card.className="project-reference-card";
+  card.innerHTML='<span class="project-icon">◇</span><span><b></b><small>مشروع محفوظ على هذا الجهاز</small></span><em>›</em>';
+  card.querySelector("b").textContent=name;projectHost.appendChild(card);
+ }
  if(projectHost){
   let projects=[];try{projects=JSON.parse(localStorage.getItem("qalam_extra_projects_v1")||"[]");}catch{}
-  projects.forEach(name=>{
-   projectHost.querySelector(".files-empty-state")?.remove();
-   const card=document.createElement("button");card.className="project-reference-card";
-   card.innerHTML='<span class="project-icon">◇</span><span><b></b><small>مشروع جديد</small><i><span style="width:0%"></span></i></span><em>0%</em>';
-   card.querySelector("b").textContent=name;projectHost.appendChild(card);
+  projects.forEach(renderProject);
+ }
+ $("projectForm")?.addEventListener("submit",event=>{
+  event.preventDefault();const input=$("newProjectInput"),name=input?.value.trim();if(!name)return;
+  let projects=[];try{projects=JSON.parse(localStorage.getItem("qalam_extra_projects_v1")||"[]");}catch{}
+  projects.unshift(name);localStorage.setItem("qalam_extra_projects_v1",JSON.stringify(projects.slice(0,30)));
+  renderProject(name);event.target.reset();toast("تم حفظ المشروع على هذا الجهاز.");
+ });
+ function renderManagerOverview(){
+  const host=$("managerPriorityContent");if(!host)return;host.innerHTML="";
+  let tasks=[];try{tasks=JSON.parse(localStorage.getItem("qalam_tasks_v1")||"[]");}catch{}
+  const pending=Array.isArray(tasks)?tasks.filter(task=>!task.done):[];
+  if(!pending.length){host.innerHTML='<div class="manager-empty-priority"><span class="manager-empty-icon">✓</span><div><b>لا توجد مهام مفتوحة</b><p>أضف مهمة جديدة لتظهر هنا.</p></div></div>';return;}
+  pending.slice(0,3).forEach(task=>{
+   const row=document.createElement("div");row.className="manager-priority-row";
+   const mark=document.createElement("span");mark.className="manager-priority-mark";mark.textContent="•";
+   const copy=document.createElement("span");copy.className="manager-priority-copy";
+   const title=document.createElement("b");title.textContent=task.title||"مهمة";
+   const status=document.createElement("small");status.textContent="قيد التنفيذ";
+   copy.append(title,status);row.append(mark,copy);host.appendChild(row);
   });
  }
+ renderManagerOverview();
  try{
   const savedMail=JSON.parse(localStorage.getItem("qalam_selected_mail")||"null");
   if(savedMail){
