@@ -562,6 +562,7 @@ $("cancelProfileEdit")?.addEventListener("click",()=>{
    b.addEventListener("click",()=>{active=p.id;render();});
    host.appendChild(b);
   });
+  const count=$("patientDemoCount");if(count)count.textContent=String(patients.length);
   const p=patients.find(x=>x.id===active);
   $("patientDemoActiveName").textContent=p?.name||"اختر سجلًا تجريبيًا";
   $("patientDemoActivePhone").textContent=p?p.phone+" · سجل محلي فقط":"لا يوجد اتصال خارجي";
