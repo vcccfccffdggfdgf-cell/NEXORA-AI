@@ -32,7 +32,7 @@ body{color:var(--q-text)}
 .setting-row{border-color:#233858!important;color:var(--q-text)}
 .setting-row b{color:#edf2fb}.setting-row small{color:var(--q-muted)}
 .setting-row select,.setting-value{background:#1b3154!important;color:#e5edf9!important;border-color:#314a70!important}
-.danger-button{background:#2b1d2b!important;border-color:#63404a!important;color:#ff9a94!important}
+.danger-button{background:#2a2024!important;border-color:#63404a!important;color:#ff9a94!important}
 .history-tools input,.history-entry{background:var(--q-panel)!important;border-color:var(--q-line)!important;color:var(--q-text)!important}
 .history-entry small{color:var(--q-muted)}
 .composer-wrap{background:linear-gradient(180deg,#0d1b3500,#0d1b35 20%)!important}
