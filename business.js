@@ -107,23 +107,37 @@
   if(title)title.textContent=active?"يعمل الآن":"متوقف";card?.classList.toggle("is-paused",!active);localStorage.setItem("qalam_frontdesk_preview",String(active));toast(active?"تم تشغيل وضع المعاينة.":"تم إيقاف وضع المعاينة.");
  });
  document.querySelectorAll(".connected-channel-pills span").forEach(pill=>pill.addEventListener("click",()=>toast("هذه القناة تحتاج ربط مزوّد خارجي ولم يتم تفعيلها بعد.")));
+ // Customer conversation is a local demo; messages persist on this device only.
+ const customerChatKey="qalam_customer_demo_chat_v1";
+ const customerHost=$("customerConversationMessages");
+ let customerMessages=[];
+ try{const saved=JSON.parse(localStorage.getItem(customerChatKey)||"[]");if(Array.isArray(saved))customerMessages=saved;}catch{}
+ function renderCustomerMessages(){
+  if(!customerHost)return;customerHost.innerHTML="";
+  if(!customerMessages.length){const note=document.createElement("p");note.className="prototype-note";note.textContent="لا توجد رسائل بعد. اكتب رسالة اختبار لتجربة رد Qalam.";customerHost.appendChild(note);return;}
+  customerMessages.forEach(m=>{const el=document.createElement("div");el.className=m.role==="user"?"client-bubble":"qalam-bubble";el.textContent=m.text;customerHost.appendChild(el);});
+  customerHost.scrollTop=customerHost.scrollHeight;
+ }
+ renderCustomerMessages();
  $("customerMessageForm")?.addEventListener("submit",async event=>{
   event.preventDefault();const input=$("customerMessageInput"),value=input?.value.trim();if(!value)return;
-  const host=$("customerConversationMessages");const user=document.createElement("div");user.className="client-bubble";user.textContent=value;host?.appendChild(user);input.value="";
-  const waiting=document.createElement("div");waiting.className="qalam-bubble";waiting.textContent="يكتب Qalam…";host?.appendChild(waiting);host.scrollTop=host.scrollHeight;
+  customerMessages.push({role:"user",text:value,at:Date.now()});
+  input.value="";localStorage.setItem(customerChatKey,JSON.stringify(customerMessages));renderCustomerMessages();
+  const waiting={role:"assistant",text:"يكتب Qalam…",at:Date.now()};customerMessages.push(waiting);renderCustomerMessages();
   try{
-   const history=[...host.querySelectorAll(".client-bubble,.qalam-bubble")].filter(node=>node!==waiting).map(node=>({role:node.classList.contains("client-bubble")?"user":"model",text:node.textContent||""})).slice(-14);
-   const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:value,messages:history,mode:"balanced"})});
-   const data=await response.json();if(!response.ok)throw new Error(data.error||"تعذّر الحصول على الرد.");waiting.textContent=data.answer||"لم يصل رد من Qalam.";
-  }catch(error){waiting.textContent="تعذّر الاتصال بالمساعد: "+error.message;}
-  host.scrollTop=host.scrollHeight;
+   const history=customerMessages.slice(0,-1).slice(-14).map(m=>({role:m.role==="user"?"user":"model",text:m.text}));
+   const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:value,messages:history,mode:"balanced",customInstructions:"أنت مساعد استقبال تجريبي. لا تشخّص ولا تصف علاجًا ولا تطلب بيانات صحية حساسة. أحل أي سؤال طبي أو حالة عاجلة إلى موظف العيادة."})});
+   const data=await response.json();if(!response.ok)throw new Error(data.error||"تعذّر الحصول على الرد.");
+   waiting.text=data.answer||"لم يصل رد من Qalam.";
+  }catch(error){waiting.text="تعذّر الاتصال بالمساعد: "+error.message;}
+  localStorage.setItem(customerChatKey,JSON.stringify(customerMessages));renderCustomerMessages();
  });
  document.querySelectorAll("[data-call-control]").forEach(button=>button.addEventListener("click",()=>{
   button.classList.toggle("is-active");const state=button.classList.contains("is-active");const label={speaker:"مكبر الصوت",keypad:"لوحة الأرقام",mute:"كتم الصوت"}[button.dataset.callControl]||"التحكم";
   toast(label+(state?" — مفعّل في المعاينة":" — غير مفعّل"));
  }));
  // Restore user-created project cards and a previously opened email.
- const projectHost=$("projectsPage .extra-page-content");
+ const projectHost=document.querySelector("#projectsPage .extra-page-content");
  if(projectHost){
   let projects=[];try{projects=JSON.parse(localStorage.getItem("qalam_extra_projects_v1")||"[]");}catch{}
   projects.forEach(name=>{
@@ -144,7 +158,7 @@
  if(receptionPref!==null&&$("frontdeskToggle")){
   $("frontdeskToggle").checked=receptionPref==="true";
   const active=$("frontdeskToggle").checked;
-  if($("receptionStateTitle"))$("receptionStateTitle").textContent=active?"يعمل الآن":"متوقف";
+  if($("receptionStateTitle"))$("receptionStateTitle").textContent=active?"المعاينة تعمل":"المعاينة متوقفة";
   document.querySelector(".reception-state-card")?.classList.toggle("is-paused",!active);
  }
 })();
