@@ -24,45 +24,16 @@
  <div class="recent-title" data-i18n="recent">Recents</div>
  <label class="sidebar-search-field" id="sidebarSearchField"><input id="sidebarSearch" type="search" placeholder="ابحث في المحادثات..." aria-label="ابحث في المحادثات..."></label>
  <div class="recent-list" id="recentList"></div>
- <div class="sidebar-bottom"><button class="sidebar-profile-button" data-page="profile">♙ <span>الملف الشخصي</span></button><button class="sidebar-chat-button" id="newChat"><span>✎</span> <span data-i18n="newChat">محادثة جديدة</span></button><button class="sidebar-settings-button" data-page="settings" aria-label="الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
+ <div class="sidebar-bottom"><button class="sidebar-chat-button" id="newChat"><span>✎</span> <span data-i18n="newChat">محادثة جديدة</span></button><button class="sidebar-settings-button" data-page="settings" aria-label="الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
  </aside>
 <main class="main">
  <header class="topbar" id="appTopbar"><div class="topbar-start"><button class="icon-btn" id="topSearch" aria-label="بحث" title="بحث">⌕</button></div><div class="topbar-title" id="topbarTitle"></div><div class="top-actions"><button class="icon-btn" id="topSettingsButton" aria-label="الإعدادات" title="الإعدادات">⚙</button><button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button></div></header>
  <section class="page active" id="homePage">
-  <div class="welcome manager-dashboard" id="welcome">
-   <div class="manager-hero">
-    <div class="manager-hero-copy">
-     <span class="manager-eyebrow">QALAM · مساحة الإدارة</span>
-     <h1>صباحك منظّم.</h1>
-     <p>صورة واضحة للعمل، ثم خطوة عملية تنجزها.</p>
-    </div>
-    <div class="manager-hero-mark"><img src="mark.svg" alt="Qalam"></div>
+  <div class="welcome" id="welcome">
+   <div class="welcome-brand">
+    <img src="mark.svg" alt="" class="welcome-brand-mark">
+    <span>Qalam</span>
    </div>
-   <div class="manager-section-heading"><div><span>مساحة العمل</span><h2>ماذا تريد أن تتابع؟</h2></div><span class="manager-live-note"><i></i> بيانات هذا الجهاز</span></div>
-   <div class="manager-overview-grid">
-    <button class="manager-overview-card" data-page="tasks"><span class="manager-card-icon">✓</span><span><b>المهام</b><small>راجع الأعمال وأضف مهمة جديدة</small></span><em>‹</em></button>
-    <button class="manager-overview-card" data-page="projects"><span class="manager-card-icon">◇</span><span><b>المشاريع</b><small>تابع المشاريع والخطوات القادمة</small></span><em>‹</em></button>
-    <button class="manager-overview-card" data-page="schedule"><span class="manager-card-icon">▦</span><span><b>المواعيد</b><small>نظّم جدولك والتزاماتك</small></span><em>‹</em></button>
-    <button class="manager-overview-card" data-page="files"><span class="manager-card-icon">▤</span><span><b>الملفات</b><small>ارجع إلى مستنداتك المضافة</small></span><em>‹</em></button>
-   </div>
-   <div class="manager-lower-grid">
-    <section class="manager-panel manager-priority-panel">
-     <div class="manager-panel-head"><div><span>ابدأ من هنا</span><h2>أولوياتك</h2></div><button data-page="tasks">عرض المهام <b>‹</b></button></div>
-     <div class="manager-priority-content" id="managerPriorityContent"><div class="manager-empty-priority"><span class="manager-empty-icon">✓</span><div><b>لا توجد مهام مسجّلة بعد</b><p>أضف مهامك لتظهر أولوياتك هنا.</p></div></div></div>
-     <button class="manager-primary-action" data-page="tasks">＋ إضافة مهمة</button>
-    </section>
-    <section class="manager-panel manager-assistant-panel">
-     <div class="manager-panel-head"><div><span>مساعدك التنفيذي</span><h2>اطلب من قلم</h2></div><span class="manager-ai-mark">✳</span></div>
-     <p>حوّل المطلوب إلى خطة أو تقرير أو رسالة واضحة، وراجع النتيجة قبل استخدامها.</p>
-     <div class="manager-prompt-list">
-      <button data-prompt-ar="أنشئ لي ملخصًا إداريًا من المعلومات التي سأعطيك إياها، وافصل بين الحقائق والاقتراحات." data-prompt-en="Create an executive summary from the information I provide, separating facts from recommendations." data-prompt-fr="Créez une synthèse de gestion à partir des informations fournies, en séparant les faits des recommandations.">إعداد ملخص إداري <b>‹</b></button>
-      <button data-prompt-ar="رتّب أولوياتي لهذا الأسبوع بناءً على المهام والمواعيد التي سأذكرها." data-prompt-en="Organize my priorities for this week based on the tasks and appointments I provide." data-prompt-fr="Organisez les priorités de la semaine selon les tâches et rendez-vous que je vous indiquerai.">ترتيب أولويات الأسبوع <b>‹</b></button>
-      <button data-prompt-ar="ساعدني في كتابة تقرير عمل احترافي من النقاط التي سأرسلها." data-prompt-en="Help me write a professional work report from the notes I provide." data-prompt-fr="Aidez-moi à rédiger un rapport professionnel à partir des notes que je vous fournirai.">كتابة تقرير عمل <b>‹</b></button>
-     </div>
-     <button class="manager-all-tools" data-page="work">عرض جميع أدوات العمل <b>‹</b></button>
-    </section>
-   </div>
-   <div class="manager-integrations-note"><span>ⓘ</span><p><b>حالة الاتصالات</b> البريد والتقويم والإرسال الخارجي غير متصلة حاليًا. قلم لا يعرض رسائل أو اجتماعات على أنها حقيقية قبل ربط خدماتها.</p><button data-page="profile">عرض الحالة</button></div>
   </div>
   <div class="messages" id="messages"></div>
  </section>
@@ -83,7 +54,7 @@
  <section class="page content-page" id="discoverPage"><div class="page-heading"><div class="eyebrow">استكشف</div><h1>استكشف</h1><p>تعلّم شيئًا، أنشئ صورة، أو اكتب وحرّر.</p></div><div class="reference-explore"><button class="reference-explore-item" data-prompt-ar="ساعدني على تعلّم موضوع جديد خطوة بخطوة." data-prompt-en="Help me learn something new step by step." data-prompt-fr="Aidez-moi à apprendre un nouveau sujet étape par étape."><span>♧</span>تعلّم شيئًا</button><button class="reference-explore-item" data-prompt-ar="ساعدني في إنشاء فكرة لصورة." data-prompt-en="Help me develop an image idea." data-prompt-fr="Aidez-moi à développer une idée d’image."><span>▧</span>أنشئ صورة</button><button class="reference-explore-item" data-prompt-ar="ساعدني في كتابة نص أو تحريره." data-prompt-en="Help me write or edit something." data-prompt-fr="Aidez-moi à rédiger ou modifier un texte."><span>✎</span>اكتب أو حرّر</button></div></section>
  <section class="page content-page reference-page" id="settingsPage">
  <div class="settings-reference-content">
-  <button class="settings-profile-entry" data-page="profile"><span class="settings-profile-avatar">Q</span><span><b id="settingsProfileName">مساحة العمل</b><small id="settingsProfileEmail">ملف محلي على هذا الجهاز</small></span><span class="setting-chevron">‹</span></button>
+  
   <div class="reference-section-caption">عام</div>
   <div class="settings-reference-card">
    <label class="settings-reference-row"><span class="settings-row-icon">◎</span><b>اللغة</b><select id="languageSelect"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></label>
@@ -197,8 +168,6 @@
    <button class="composer-icon attach-control" id="attachButton" type="button" aria-label="إرفاق ملف" title="إرفاق ملف">＋</button>
    <input type="file" id="fileInput" accept="image/*,.txt,.csv,.json,.md,.pdf,.doc,.docx,.xls,.xlsx" hidden>
    <textarea id="messageInput" rows="1" placeholder="اسأل قلم..." aria-label="اكتب طلبك"></textarea>
-   <button class="composer-icon mic-control" id="voiceButton" type="button" aria-label="إدخال صوتي" title="إملاء صوتي"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg></button>
-   <button class="voice-mode-button" id="voiceModeButton" type="button" aria-label="محادثة صوتية" aria-pressed="false" title="محادثة صوتية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4m4-8v12m4-15v18m4-14v10m4-7v4"/></svg></button>
    <button class="send-button" type="submit" aria-label="إرسال">↑</button>
    <button class="tool-button stop-button" id="stopButton" type="button" title="إيقاف الرد" aria-label="إيقاف الرد" hidden>■</button>
   </form>
