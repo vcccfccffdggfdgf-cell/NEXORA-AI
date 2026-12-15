@@ -142,7 +142,7 @@
   event.preventDefault();const input=$("customerMessageInput"),value=input?.value.trim();if(!value)return;
   customerMessages.push({role:"user",text:value,at:Date.now()});
   input.value="";localStorage.setItem(customerChatKey,JSON.stringify(customerMessages));renderCustomerMessages();
-  const waiting={role:"assistant",text:"يكتب Qalam…",at:Date.now()};customerMessages.push(waiting);renderCustomerMessages();
+  const waiting={role:"assistant",text:document.documentElement.lang==="en"?"Qalam is typing…":document.documentElement.lang==="fr"?"Qalam écrit…":"يكتب Qalam…",at:Date.now()};customerMessages.push(waiting);renderCustomerMessages();
   try{
    const history=customerMessages.slice(0,-1).slice(-14).map(m=>({role:m.role==="user"?"user":"model",text:m.text}));
    const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:value,messages:history,mode:"balanced",customInstructions:"أنت مساعد استقبال تجريبي. لا تشخّص ولا تصف علاجًا ولا تطلب بيانات صحية حساسة. أحل أي سؤال طبي أو حالة عاجلة إلى موظف العيادة."})});
