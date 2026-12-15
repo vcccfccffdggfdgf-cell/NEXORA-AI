@@ -1,17 +1,24 @@
-NEXORA AI — Official Minimal Edition
+# Qalam
 
-Upload ALL files in this folder to the root of your existing Netlify site.
-Keep index.html, styles.css, app.js and icon.svg together.
+Qalam is a lightweight, mobile-first AI workspace.
 
-Included:
-- Responsive desktop and mobile layouts
-- Fully translated English, Arabic (RTL), and French interface
-- Saved conversations, history search, export, and delete
-- New chat, assistant modes, prompt shortcuts
-- File picker and browser speech input (when supported)
-- Minimal black/white design with subtle transitions
+## Deployment
 
-Important limitations:
-This is a front-end prototype. It does not connect to ChatGPT, Grok, Claude, Gemini, or a live web-search provider.
-Messages are saved locally but generated AI answers require a secure backend and an AI provider connection.
-File selection currently records the filename only; it does not upload or analyze the file.
+- Frontend: static web app.
+- AI endpoint: Cloudflare Pages Function at `functions/api/chat.js`.
+- Required secret: `GEMINI_API_KEY` in the Cloudflare Pages project settings.
+
+## Current capabilities
+
+- AI chat through the Cloudflare Pages Function.
+- Local conversation history, search, and export.
+- Local tasks, projects, appointments, and file metadata.
+- Local email drafts; drafts are not sent.
+- Demo-only customer and patient communication screens.
+
+## Limitations
+
+- This version does not include sign-in or cloud synchronization.
+- Email, calendar, SMS, WhatsApp, and phone integrations are not connected.
+- Files with TXT, CSV, JSON, and MD extensions can be read; PDF, Word, Excel, and image files are stored without content analysis.
+- Do not enter real patient information into demo screens.
