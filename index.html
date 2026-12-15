@@ -81,7 +81,7 @@
  </section>
  <section class="page content-page business-page" id="callsPage">
   <div class="page-heading"><div class="eyebrow">VOICE INBOX</div><h1>المكالمات</h1><p>سجل المكالمات وملخصاتها ومتابعاتها.</p></div>
-  <div class="call-hero"><div class="call-hero-top"><span class="soft-tag">مكالمة تجريبية</span><span class="call-wave">▂ ▅ ▃ ▇ ▄ ▆ ▂ ▅</span></div><div class="call-person"><span class="call-avatar">☎</span><div><b>اتصال Qalam بعميل</b><small>مثال توضيحي — الأربعاء، 10:00 ص</small></div><span class="call-duration">00:42</span></div><div class="call-summary"><b>ملخص المكالمة</b><p>تم تأكيد موعد العميل وإبلاغه بوقت الزيارة ومعلومات العنوان.</p></div></div>
+  <div class="call-hero"><div class="call-hero-top"><span class="soft-tag">مكالمة تجريبية</span><span class="call-wave">▂ ▅ ▃ ▇ ▄ ▆ ▂ ▅</span></div><div class="call-person"><span class="call-avatar">☎</span><div><b>اتصال Qalam بعميل</b><small>مثال توضيحي — الأربعاء، 10:00 ص</small></div><span class="call-duration">00:42</span></div><div class="call-summary"><b>ملخص المكالمة</b><p>تم تأكيد موعد العميل وإبلاغه بوقت الزيارة ومعلومات العنوان.</p></div><button class="gold-button call-demo-open" data-open-page="liveCall" type="button">معاينة شاشة المكالمة</button></div>
   <div class="section-caption">أحدث المكالمات</div>
   <div class="record-list"><div class="record-row"><span class="record-icon">☎</span><div><b>تأكيد موعد — عيادة الأسنان</b><small>الأربعاء · 10:00 ص · تم التأكيد</small></div><span class="record-state done">مكتملة</span></div><div class="record-row"><span class="record-icon">☎</span><div><b>استفسار عن الأسعار</b><small>الأربعاء · 09:20 ص · ملخص جاهز</small></div><span class="record-state done">مكتملة</span></div><div class="record-row"><span class="record-icon">☎</span><div><b>طلب يحتاج مراجعة</b><small>الثلاثاء · 04:15 م · ينتظر قرارك</small></div><span class="record-state pending">مراجعة</span></div></div>
   <p class="prototype-note">المكالمات المعروضة بيانات نموذجية للتصميم، وليست سجلات اتصالات فعلية.</p>
@@ -109,6 +109,20 @@
   <div class="page-heading"><div class="eyebrow">BUSINESS KNOWLEDGE</div><h1>ملفات ومعلومات العمل</h1><p>المعلومات التي يعتمد عليها Qalam عند الرد على العملاء.</p></div>
   <div class="upload-zone"><span>↑</span><b>أضف ملفات معلومات الشركة</b><small>PDF · DOCX · XLSX · TXT — واجهة تجهيز، رفع الملفات غير مربوط بعد.</small><button type="button" class="gold-button" id="knowledgeUpload">اختيار ملف</button><input id="knowledgeFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt" hidden></div>
   <div class="section-caption">معلومات النشاط</div><div class="record-list"><div class="record-row"><span class="record-icon">⌂</span><div><b>معلومات الشركة</b><small>الاسم والعنوان وساعات العمل</small></div><span class="coming-tag">إعداد</span></div><div class="record-row"><span class="record-icon">▤</span><div><b>الخدمات والأسعار</b><small>قائمة الخدمات والأسعار المعتمدة</small></div><span class="coming-tag">إعداد</span></div><div class="record-row"><span class="record-icon">✓</span><div><b>سياسات الحجز والإلغاء</b><small>القواعد التي يتبعها موظف الاستقبال</small></div><span class="coming-tag">إعداد</span></div></div>
+ </section>
+ 
+ <section class="page content-page business-page" id="conversationPage">
+  <div class="page-heading"><div class="eyebrow">CUSTOMER CONVERSATION</div><h1 id="customerChatTitle">عيادة الأسنان</h1><p>محادثة تجريبية مع العميل — دون اتصال خارجي.</p></div>
+  <div class="customer-chat-shell"><div class="customer-chat-head"><span class="chat-back" data-open-page="messages">‹</span><div><b id="customerChatName">عيادة الأسنان</b><small>مساعد الاستقبال الذكي · معاينة</small></div><span class="chat-head-phone" data-open-page="liveCall">☎</span></div>
+   <div class="customer-chat-body"><div class="chat-date">اليوم</div><div class="client-bubble">السلام عليكم، أبغى أحجز موعد تنظيف الأسنان هذا الأسبوع.</div><div class="qalam-bubble">وعليكم السلام! أهلًا بك. يسعدني مساعدتك. هل يناسبك يوم الأربعاء أو الخميس؟</div><div class="client-bubble">الأربعاء.</div><div class="qalam-bubble">تم اختيار الأربعاء في هذه المعاينة. سأتحقق من الأوقات المتاحة عند ربط نظام المواعيد.</div></div>
+   <div class="customer-chat-compose"><input value="اكتب رسالة..." readonly aria-label="معاينة صندوق الرسالة"><button type="button" disabled>↑</button></div>
+  </div>
+  <p class="prototype-note">هذه محادثة تصميمية توضح تجربة العميل. إرسال الرسائل الفعلية يحتاج ربط قناة واتساب أو قناة محادثة.</p>
+ </section>
+ <section class="page live-call-page" id="liveCallPage">
+  <div class="live-call-top"><span class="live-call-pill">☎ اتصال تجريبي · دون تطبيق</span><button class="live-call-close" data-open-page="calls" type="button">×</button></div>
+  <div class="live-call-center"><div class="live-call-avatar">☎</div><h1>عيادة الأسنان</h1><p>مساعد Qalam الذكي</p><span class="live-call-timer">00:24</span></div>
+  <div class="live-call-controls"><div class="live-call-transcript"><small>ما يسمعه العميل</small><p>مرحبًا بك، معك مساعد الاستقبال الذكي. كيف أقدر أساعدك؟</p></div><div class="live-call-buttons"><button type="button" disabled><span>◖</span><small>مكبر الصوت</small></button><button type="button" disabled><span>▦</span><small>لوحة الأرقام</small></button><button type="button" disabled><span>♩</span><small>كتم الصوت</small></button></div><button class="end-call-button" data-open-page="calls" type="button">⌕</button><small class="call-end-label">إنهاء المعاينة</small></div>
  </section>
  <nav class="mobile-nav product-mobile-nav" aria-label="التنقل الرئيسي">
   <button class="mobile-nav-item active" data-page="work"><span>⌂</span><small>الرئيسية</small></button>
