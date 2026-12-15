@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080a0e"><meta name="description" content="Qalam — مساعد ذكاء اصطناعي للمحادثة والتعلّم والبرمجة والإبداع.">
 <title>Qalam — مساعدك الذكي</title>
-<link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="business.css">
+<link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="business.css"><link rel="stylesheet" href="reference.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -14,14 +14,11 @@
  <div class="brand-row"><a class="brand" href="#" data-page="home"><span>Qalam</span></a><button class="icon-btn close-sidebar mobile-only" id="closeSidebar" aria-label="إغلاق">×</button></div>
  <div class="sidebar-tools"><button class="sidebar-search-icon" id="sidebarSearchToggle" aria-label="بحث">⌕</button></div>
  <nav class="reference-nav product-nav">
-  <button class="reference-link active" data-page="work"><span class="reference-icon">⌂</span><span>الرئيسية</span></button>
-  <button class="reference-link" data-page="reception"><span class="reference-icon">✳</span><span>موظف الاستقبال</span></button>
-  <button class="reference-link" data-page="calls"><span class="reference-icon">◖</span><span>المكالمات</span></button>
-  <button class="reference-link" data-page="messages"><span class="reference-icon">▤</span><span>المحادثات</span></button>
-  <button class="reference-link" data-page="schedule"><span class="reference-icon">▦</span><span>جدول المواعيد</span></button>
   <button class="reference-link" data-page="files"><span class="reference-icon">▱</span><span>الملفات</span></button>
-  <button class="reference-link" data-page="home"><span class="reference-icon">◌</span><span>مساعد Qalam</span></button>
-  <button class="reference-link" data-page="settings"><span class="reference-icon">⚙</span><span>الإعدادات</span></button>
+  <button class="reference-link" data-page="messages"><span class="reference-icon">✉</span><span>البريد</span></button>
+  <button class="reference-link" data-page="messages"><span class="reference-icon">☑</span><span>المهام</span></button>
+  <button class="reference-link" data-page="schedule"><span class="reference-icon">▦</span><span>المواعيد</span></button>
+  <button class="reference-link" data-page="work"><span class="reference-icon">◇</span><span>المشاريع</span></button>
  </nav>
  <div class="sidebar-divider"></div>
  <div class="recent-title" data-i18n="recent">Recents</div>
@@ -30,19 +27,24 @@
  <div class="sidebar-bottom"><button class="sidebar-chat-button" id="newChat"><span>＋</span> <span data-i18n="newChat">محادثة جديدة</span></button></div>
  </aside>
 <main class="main">
- <header class="topbar"><div class="topbar-start"><button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button></div><div class="mobile-brand">Qalam</div><div class="top-actions"><button class="icon-btn" id="topSearch" aria-label="بحث" title="Search">⌕</button><button class="icon-btn voice-top-button" type="button" aria-label="محادثة صوتية" id="topVoiceButton">◌</button></div></header>
- <section class="page" id="homePage">
+ <header class="topbar"><div class="topbar-start"><button class="icon-btn" id="topSearch" aria-label="بحث" title="بحث">⌕</button></div><div class="topbar-title" id="topbarTitle"></div><div class="top-actions"><button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button></div><button class="icon-btn voice-top-button" type="button" aria-label="محادثة صوتية" id="topVoiceButton" hidden>◌</button></header>
+ <section class="page active" id="homePage">
   <div class="welcome" id="welcome">
-   <img class="welcome-mark-symbol" src="mark.svg" alt="Qalam">
+   <div class="welcome-center">
+    <img class="welcome-mark-symbol" src="mark.svg" alt="Qalam">
+    <h1>صباح الخير</h1>
+    <p>كيف أقدر أساعدك اليوم؟</p>
+   </div>
    <div class="reference-suggestions">
-    <button class="reference-suggestion" data-prompt-ar="ساعدني على تعلّم موضوع جديد خطوة بخطوة." data-prompt-en="Help me learn something new step by step."><span>♧</span><span>Learn something</span></button>
-    <button class="reference-suggestion" data-prompt-ar="ساعدني في إنشاء فكرة لصورة." data-prompt-en="Help me create an image idea."><span>▧</span><span>Create an image</span></button>
-    <button class="reference-suggestion" data-prompt-ar="ساعدني في كتابة نص أو تحريره." data-prompt-en="Help me write or edit something."><span>✎</span><span>Write or edit</span></button>
+    <button class="reference-suggestion" data-prompt-ar="نظّم مواعيدي لهذا الأسبوع." data-prompt-en="Organize my schedule this week.">نظّم مواعيدي</button>
+    <button class="reference-suggestion" data-prompt-ar="أضف مهمة جديدة إلى قائمة مهامي." data-prompt-en="Add a new task to my list.">أضف مهمة</button>
+    <button class="reference-suggestion" data-prompt-ar="لخّص بريدي الإلكتروني." data-prompt-en="Summarize my email.">لخّص بريدي</button>
+    <button class="reference-suggestion" data-prompt-ar="حلّل هذا الملف." data-prompt-en="Analyze this file.">حلّل ملفاً</button>
    </div>
   </div>
   <div class="messages" id="messages"></div>
  </section>
- <section class="page content-page active" id="workPage">
+ <section class="page content-page" id="workPage">
   <div class="page-heading work-heading"><div class="eyebrow" data-i18n="workEyebrow">مركز إنجاز الأعمال</div><h1 data-i18n="workTitle">ماذا تريد إنجاز اليوم؟</h1><p data-i18n="workCopy">اختر مهمة، واكتب المطلوب. قلم يساعدك في تجهيز العمل خطوة بخطوة.</p></div>
   <div class="work-section-title" data-i18n="shortcuts">اختصارات سريعة</div>
   <div class="work-grid">
@@ -124,17 +126,11 @@
   <div class="live-call-center"><div class="live-call-avatar">☎</div><h1>عيادة الأسنان</h1><p>مساعد Qalam الذكي</p><span class="live-call-timer">00:24</span></div>
   <div class="live-call-controls"><div class="live-call-transcript"><small>ما يسمعه العميل</small><p>مرحبًا بك، معك مساعد الاستقبال الذكي. كيف أقدر أساعدك؟</p></div><div class="live-call-buttons"><button type="button" disabled><span>◖</span><small>مكبر الصوت</small></button><button type="button" disabled><span>▦</span><small>لوحة الأرقام</small></button><button type="button" disabled><span>♩</span><small>كتم الصوت</small></button></div><button class="end-call-button" data-open-page="calls" type="button">⌕</button><small class="call-end-label">إنهاء المعاينة</small></div>
  </section>
- <nav class="mobile-nav product-mobile-nav" aria-label="التنقل الرئيسي">
-  <button class="mobile-nav-item active" data-page="work"><span>⌂</span><small>الرئيسية</small></button>
-  <button class="mobile-nav-item" data-page="messages"><span>▤</span><small>المحادثات</small></button>
-  <button class="mobile-nav-item" data-page="schedule"><span>▦</span><small>المواعيد</small></button>
-  <button class="mobile-nav-item" data-page="settings"><span>⚙</span><small>الإعدادات</small></button>
- </nav>
  <div class="composer-wrap" id="composerWrap">
   <form class="composer" id="chatForm" aria-label="اكتب إلى قلم">
    <button class="composer-icon attach-control" id="attachButton" type="button" aria-label="إرفاق ملف" title="إرفاق ملف">＋</button>
    <input type="file" id="fileInput" hidden>
-   <textarea id="messageInput" rows="1" placeholder="Ask Qalam" aria-label="اكتب طلبك"></textarea>
+   <textarea id="messageInput" rows="1" placeholder="اسأل Qalam..." aria-label="اكتب طلبك"></textarea>
    <button class="composer-icon mic-control" id="voiceButton" type="button" aria-label="إدخال صوتي" title="إملاء صوتي"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg></button>
    <button class="voice-mode-button" id="voiceModeButton" type="button" aria-label="محادثة صوتية" aria-pressed="false" title="محادثة صوتية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4m4-8v12m4-15v18m4-14v10m4-7v4"/></svg></button>
    <button class="send-button" type="submit" aria-label="إرسال">↑</button>
