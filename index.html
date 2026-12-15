@@ -114,7 +114,21 @@
  <div class="reception-state-card"><div><b id="receptionStateTitle">يعمل الآن</b><small>يرد على رسائل ومكالمات العملاء التجريبية</small></div><label class="reference-switch-wrap"><input type="checkbox" id="frontdeskToggle" checked><span></span></label><span class="state-dot"></span></div>
  <div class="reception-stats-card"><small>اليوم</small><div class="reception-stat-title"><b>رسائل وصلت</b><strong>٢٨</strong></div><div class="reception-progress"><span></span></div><div class="reception-stat-foot"><span>٢٤ رد تلقائي</span><b>٤ تحتاج قرارك</b></div></div>
  <button class="reception-alert" data-open-page="messages"><span>⚠</span><b>رسالة تحتاج قرارك</b><i>‹</i></button>
- <div class="reference-section-caption">القنوات المتصلة</div><div class="connected-channel-pills"><span>● المكالمات</span><span>● الرسائل</span><span>● واتساب</span><span>● البريد</span></div>
+ <div class="reference-section-caption">صندوق تواصل المرضى · وضع تجريبي</div>
+ <form id="patientDemoForm" class="patient-demo-form">
+  <input id="patientDemoName" maxlength="60" placeholder="اسم تجريبي للمريض" required>
+  <input id="patientDemoPhone" type="tel" inputmode="tel" maxlength="24" placeholder="رقم تجريبي (لا يتم الاتصال به)" required>
+  <button type="submit" class="gold-pill">إضافة إلى سجل المرضى</button>
+ </form>
+ <div class="patient-demo-layout">
+  <div id="patientDemoList" class="patient-demo-list"><div class="files-empty-state"><b>لا يوجد مرضى تجريبيون</b><p>أضف سجلًا وهميًا لتجربة صندوق التواصل.</p></div></div>
+  <div class="patient-demo-chat">
+   <div class="patient-demo-chat-head"><b id="patientDemoActiveName">اختر سجلًا تجريبيًا</b><small id="patientDemoActivePhone">لا يوجد اتصال خارجي</small></div>
+   <div id="patientDemoTranscript" class="patient-demo-transcript"><p class="prototype-note">اكتب رسالة اختبار كأنها واردة من المريض، وسيجيب Qalam داخل هذه المعاينة فقط.</p></div>
+   <form id="patientDemoMessageForm" class="patient-demo-compose"><input id="patientDemoMessage" placeholder="رسالة اختبار واردة..." autocomplete="off" disabled><button type="submit" disabled id="patientDemoSend">إرسال</button></form>
+  </div>
+ </div>
+ <p class="prototype-note">تنبيه: هذا سجل محلي تجريبي. لا يرسل SMS أو واتساب ولا يجري مكالمات حقيقية. لا تدخل بيانات مرضى حقيقيين.</p>
  <div class="reference-section-caption">آخر ما أنجزه Qalam</div>
  <div class="reception-activity-card">
   <button data-open-page="schedule"><span class="activity-icon">▦</span><span><b>حجز موعد الأربعاء ٤:٠٠ م</b><small>أرسل تأكيدًا للعميل</small></span></button>
@@ -123,10 +137,7 @@
  </div><p class="prototype-note">هذه شاشة معاينة. لا توجد مكالمات أو رسائل خارجية فعلية قبل ربط مزوّد الخدمة.</p>
  </div></section>
  <section class="page content-page reference-page" id="callsPage"><div class="calls-reference-content">
- <div class="call-primary-card"><div class="call-primary-heading"><span class="call-primary-avatar">☎</span><span><b>اتصال Qalam بعميل</b><small>تأكيد موعد الأربعاء ٤:٠٠ م</small></span><em>مكتملة</em></div>
-  <div class="call-waveform" aria-label="تمثيل بصري للصوت"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
- <div class="call-summary-card"><small>ملخص Qalam</small><ul><li>أكد حضور الموعد</li><li>طلب منه الحضور قبل الموعد بعشر دقائق</li><li>لا يحتاج أي إجراء منك</li></ul></div>
- <div class="call-transcript-card"><small>جزء من المكالمة</small><p><b>Qalam:</b> السلام عليكم، معك المساعد الذكي لعيادة الأسنان. أتصل لتأكيد موعدك يوم الأربعاء الساعة ٤:٠٠ م.</p><p><b>العميل:</b> أكيد، سأكون موجودًا.</p></div>
+ <div class="call-summary-card"><small>المكالمات الصوتية</small><h3>ربط الاتصال غير مفعّل</h3><p>يمكن تجهيز سجل المكالمات وملخصاتها هنا، لكن الاتصال برقم هاتف حقيقي يحتاج مزوّد اتصالات وربطًا آمنًا وموافقة المريض.</p></div><div class="call-transcript-card"><small>ما سيظهر بعد الربط</small><p><b>المريض:</b> نص كلام المريض بعد تحويل الصوت إلى نص.</p><p><b>Qalam:</b> رد المساعد الذكي، مع وقت كل رسالة.</p></div><p class="prototype-note">لا توجد مكالمة جارية الآن. عناصر التحكم القديمة كانت تغيّر شكل الأزرار فقط؛ أزلنا عرضها كأنها مكالمة حقيقية.</p>
  <div class="reference-section-caption">مكالمات مجدولة</div><div class="reference-file-list">
   <button class="reference-call-row" data-open-page="liveCall"><span class="call-row-icon">☎</span><span><b>تذكير بموعد الأربعاء</b><small>الثلاثاء · ٤:٠٠ م</small></span><em>›</em></button>
   <button class="reference-call-row" data-open-page="liveCall"><span class="call-row-icon">☎</span><span><b>تأكيد موعد الخميس</b><small>الأربعاء · ١٠:٠٠ ص</small></span><em>›</em></button>
