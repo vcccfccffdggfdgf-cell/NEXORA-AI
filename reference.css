@@ -608,3 +608,63 @@ small{font-size:12px!important}
 
 .manager-all-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:12px;padding:11px 0;border:0;border-top:1px solid var(--q-line);background:transparent;color:var(--q-gold);text-align:start;font-size:13px;cursor:pointer}
 .manager-all-tools b{font-size:18px;font-weight:400}
+
+
+/* Qalam audit refinement: consistent controls, accessible focus, and small-screen safety. */
+:root{
+  --qalam-surface:#11151b;
+  --qalam-surface-raised:#171c24;
+  --qalam-border:#29313c;
+  --qalam-muted:#a4adba;
+  --qalam-text:#f3f5f8;
+  --qalam-accent:#83baff;
+}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+button,input,textarea,select{font:inherit}
+button{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--qalam-accent)!important;
+  outline-offset:2px;
+}
+button:disabled{cursor:not-allowed;opacity:.58}
+.page,.content-page,.reference-page,.extra-page-content,.profile-content,.file-page-content{min-width:0}
+.page :where(h1,h2,h3,p,b,small,span,label){overflow-wrap:anywhere}
+.page :where(input,textarea,select){min-width:0;max-width:100%}
+.page :where(button,.subtle-button,.gold-pill,.ghost-pill){min-height:40px}
+.settings-reference-row,.profile-info-row,.add-item-form,.schedule-add-form{min-width:0}
+.settings-reference-row b,.profile-info-row b{min-width:0}
+.settings-reference-row select{max-width:min(48%,180px)}
+.draft-modal{width:min(100% - 28px,560px);max-height:min(88dvh,760px);overflow:auto}
+.draft-modal :where(input,textarea){width:100%;max-width:100%;box-sizing:border-box}
+.draft-modal-actions{display:flex;flex-wrap:wrap;gap:9px}
+.composer,.composer textarea{min-width:0}
+.composer textarea{overflow-wrap:anywhere}
+.reference-nav,.recent-list,.history-list,.task-list,.project-list,.schedule-extra-list{min-width:0}
+@media(max-width:600px){
+  .page.content-page{padding-inline:14px}
+  .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .work-card{min-width:0}
+  .manager-overview-grid{grid-template-columns:minmax(0,1fr)}
+  .manager-lower-grid{grid-template-columns:minmax(0,1fr)}
+  .manager-hero{gap:12px}
+  .manager-hero-copy{min-width:0}
+  .manager-hero h1{font-size:clamp(23px,7vw,29px)}
+  .history-tools{flex-wrap:wrap}
+  .history-tools input{flex:1 1 100%;min-width:0}
+  .add-item-form{flex-wrap:wrap}
+  .add-item-form input{flex:1 1 100%;min-width:0}
+  .schedule-add-form input{flex:1 1 100%}
+  .draft-modal{padding:18px}
+}
+@media(max-width:360px){
+  .work-grid{grid-template-columns:minmax(0,1fr)}
+  .topbar{padding-inline:9px}
+  .composer-wrap{padding-inline:8px}
+  .composer{gap:3px;padding-inline:7px}
+  .composer-icon{width:34px;flex-basis:34px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
