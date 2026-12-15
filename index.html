@@ -29,18 +29,39 @@
 <main class="main">
  <header class="topbar" id="appTopbar"><div class="topbar-start"><button class="icon-btn" id="topSearch" aria-label="بحث" title="بحث">⌕</button></div><div class="topbar-title" id="topbarTitle"></div><div class="top-actions"><button class="icon-btn" id="topSettingsButton" aria-label="الإعدادات" title="الإعدادات">⚙</button><button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button></div></header>
  <section class="page active" id="homePage">
-  <div class="welcome" id="welcome">
-   <div class="welcome-center">
-    <img class="welcome-mark-symbol" src="mark.svg" alt="Qalam">
-    <h1>صباح الخير</h1>
-    <p>كيف أقدر أساعدك اليوم؟</p>
+  <div class="welcome manager-dashboard" id="welcome">
+   <div class="manager-hero">
+    <div class="manager-hero-copy">
+     <span class="manager-eyebrow">QALAM · مساحة الإدارة</span>
+     <h1>صباحك منظّم.</h1>
+     <p>صورة واضحة للعمل، ثم خطوة عملية تنجزها.</p>
+    </div>
+    <div class="manager-hero-mark"><img src="mark.svg" alt="Qalam"></div>
    </div>
-   <div class="reference-suggestions">
-    <button class="reference-suggestion" data-prompt-ar="نظّم مواعيدي لهذا الأسبوع." data-prompt-en="Organize my schedule this week.">نظّم مواعيدي</button>
-    <button class="reference-suggestion" data-prompt-ar="أضف مهمة جديدة إلى قائمة مهامي." data-prompt-en="Add a new task to my list.">أضف مهمة</button>
-    <button class="reference-suggestion" data-prompt-ar="لخّص بريدي الإلكتروني." data-prompt-en="Summarize my email.">لخّص بريدي</button>
-    <button class="reference-suggestion" data-prompt-ar="حلّل هذا الملف." data-prompt-en="Analyze this file.">حلّل ملفاً</button>
+   <div class="manager-section-heading"><div><span>مساحة العمل</span><h2>ماذا تريد أن تتابع؟</h2></div><span class="manager-live-note"><i></i> بيانات هذا الجهاز</span></div>
+   <div class="manager-overview-grid">
+    <button class="manager-overview-card" data-page="tasks"><span class="manager-card-icon">✓</span><span><b>المهام</b><small>راجع الأعمال وأضف مهمة جديدة</small></span><em>‹</em></button>
+    <button class="manager-overview-card" data-page="projects"><span class="manager-card-icon">◇</span><span><b>المشاريع</b><small>تابع المشاريع والخطوات القادمة</small></span><em>‹</em></button>
+    <button class="manager-overview-card" data-page="schedule"><span class="manager-card-icon">▦</span><span><b>المواعيد</b><small>نظّم جدولك والتزاماتك</small></span><em>‹</em></button>
+    <button class="manager-overview-card" data-page="files"><span class="manager-card-icon">▤</span><span><b>الملفات</b><small>ارجع إلى مستنداتك المضافة</small></span><em>‹</em></button>
    </div>
+   <div class="manager-lower-grid">
+    <section class="manager-panel manager-priority-panel">
+     <div class="manager-panel-head"><div><span>ابدأ من هنا</span><h2>أولوياتك</h2></div><button data-page="tasks">عرض المهام <b>‹</b></button></div>
+     <div class="manager-empty-priority"><span class="manager-empty-icon">✓</span><div><b>لا توجد أولويات مسجّلة هنا بعد</b><p>أضف مهامك، وستجدها في مكان واحد لمتابعتها.</p></div></div>
+     <button class="manager-primary-action" data-page="tasks">＋ إضافة مهمة</button>
+    </section>
+    <section class="manager-panel manager-assistant-panel">
+     <div class="manager-panel-head"><div><span>مساعدك التنفيذي</span><h2>اطلب من قلم</h2></div><span class="manager-ai-mark">✳</span></div>
+     <p>حوّل المطلوب إلى خطة أو تقرير أو رسالة واضحة، وراجع النتيجة قبل استخدامها.</p>
+     <div class="manager-prompt-list">
+      <button data-prompt-ar="أنشئ لي ملخصًا إداريًا من المعلومات التي سأعطيك إياها، وافصل بين الحقائق والاقتراحات." data-prompt-en="Create an executive summary from the information I provide, separating facts from recommendations.">إعداد ملخص إداري <b>‹</b></button>
+      <button data-prompt-ar="رتّب أولوياتي لهذا الأسبوع بناءً على المهام والمواعيد التي سأذكرها." data-prompt-en="Organize my priorities for this week based on the tasks and appointments I provide.">ترتيب أولويات الأسبوع <b>‹</b></button>
+      <button data-prompt-ar="ساعدني في كتابة تقرير عمل احترافي من النقاط التي سأرسلها." data-prompt-en="Help me write a professional work report from the notes I provide.">كتابة تقرير عمل <b>‹</b></button>
+     </div>
+    </section>
+   </div>
+   <div class="manager-integrations-note"><span>ⓘ</span><p><b>حالة الاتصالات</b> البريد والتقويم والإرسال الخارجي غير متصلة حاليًا. قلم لا يعرض رسائل أو اجتماعات على أنها حقيقية قبل ربط خدماتها.</p><button data-page="profile">عرض الحالة</button></div>
   </div>
   <div class="messages" id="messages"></div>
  </section>
