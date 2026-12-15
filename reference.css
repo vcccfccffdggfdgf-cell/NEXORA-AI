@@ -989,3 +989,9 @@ html[dir="rtl"] .draft-modal-actions{justify-content:flex-start}
  #attachButton{width:35px;height:35px;flex-basis:35px}
  #chatForm .send-button{width:37px;height:37px;flex-basis:37px}
 }
+
+/* Composer control order: attachment on the left, input in the middle, send on the right. */
+#attachButton{order:0!important}
+.composer textarea{order:1!important}
+#chatForm .send-button{order:2!important}
+#stopButton{order:2!important}
