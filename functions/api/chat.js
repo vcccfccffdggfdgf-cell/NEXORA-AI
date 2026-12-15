@@ -84,6 +84,10 @@ export async function onRequest({ request, env }) {
     if (!contents.length || contents[contents.length - 1].role !== "user") {
       contents.push({ role: "user", parts: [{ text: message }] });
     }
+    if (body.image && typeof body.image.data === "string" && typeof body.image.mimeType === "string" && body.image.mimeType.startsWith("image/") && contents.length) {
+      const last = contents[contents.length - 1];
+      if (last.role === "user") last.parts.push({ inlineData: { mimeType: body.image.mimeType, data: body.image.data.slice(0, 7 * 1024 * 1024) } });
+    }
     const answer = await askGemini(apiKey, model, contents, body.mode, {responseStyle:body.responseStyle,customInstructions:body.customInstructions});
     return Response.json({ answer, model });
   } catch (error) {
