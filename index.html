@@ -107,7 +107,7 @@
  
  <section class="page content-page reference-page" id="tasksPage">
  <div class="extra-page-content"><div class="reference-section-caption">المهام الحالية</div>
-  <form class="add-item-form" id="newTaskForm"><input id="newTaskInput" type="text" maxlength="90" placeholder="اكتب مهمة جديدة..." required><button type="submit">＋</button></form>
+  <form class="add-item-form" id="newTaskForm"><input id="newTaskInput" type="text" maxlength="90" placeholder="اكتب مهمة جديدة..." required><button type="submit" aria-label="إضافة مهمة">＋</button></form>
   <div class="reference-file-list task-list" id="taskList"><div class="files-empty-state"><b>لا توجد مهام بعد</b><p>أضف أول مهمة من الحقل أعلاه.</p></div>  </div></div>
 </section>
  <section class="page content-page reference-page" id="projectsPage"><div class="extra-page-content">
@@ -218,6 +218,6 @@
  <div class="draft-modal-actions"><button type="button" class="ghost-pill" id="cancelDraft">إلغاء</button><button type="submit" class="gold-pill">حفظ المسودة</button></div>
  <p>تُحفظ هذه المسودة على هذا الجهاز فقط. لا يتم إرسال أي بريد.</p>
  </form></div>
-<div class="reference-modal-backdrop" id="referenceModal" hidden><div class="reference-modal" role="dialog" aria-modal="true"><button type="button" class="reference-modal-close" id="closeReferenceModal">×</button><h2 id="referenceModalTitle">معاينة</h2><p id="referenceModalBody"></p><div class="reference-modal-actions"><button type="button" class="gold-pill" id="sendModalToQalam">اسأل Qalam عن هذا</button></div></div></div>
+<div class="reference-modal-backdrop" id="referenceModal" hidden><div class="reference-modal" role="dialog" aria-modal="true"><button type="button" class="reference-modal-close" id="closeReferenceModal" aria-label="إغلاق">×</button><h2 id="referenceModalTitle">معاينة</h2><p id="referenceModalBody"></p><div class="reference-modal-actions"><button type="button" class="gold-pill" id="sendModalToQalam">اسأل Qalam عن هذا</button></div></div></div>
 <div class="overlay" id="overlay"></div><div class="toast" id="toast" role="status"></div><script src="app.js"></script><script src="business.js"></script>
 </body></html>
