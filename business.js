@@ -16,10 +16,10 @@
  });
  $("emptyUploadButton")?.addEventListener("click",()=>knowledgeFile?.click());
  const modal=$("referenceModal");let currentSummary="";
- function showModal(title,body){currentSummary=body||"";if($("referenceModalTitle"))$("referenceModalTitle").textContent=title||"معاينة";if($("referenceModalBody"))$("referenceModalBody").textContent=body||"";if(modal)modal.hidden=false;window.translateStaticInterface?.(document);}
+ function showModal(title,body,localizeBody=false){currentSummary=body||"";if($("referenceModalTitle"))$("referenceModalTitle").textContent=window.translateQalamText?.(title||"معاينة")||title||"معاينة";if($("referenceModalBody"))$("referenceModalBody").textContent=localizeBody?(window.translateQalamText?.(body)||body):(body||"");if(modal)modal.hidden=false;window.translateStaticInterface?.(document);}
  document.addEventListener("click",event=>{
   const projectButton=event.target.closest(".project-reference-card");
-  if(projectButton){showModal(projectButton.querySelector("b")?.textContent||"تفاصيل المشروع","هذا مشروع محفوظ محليًا على هذا الجهاز. إدارة المهام والملفات داخل المشروع غير متاحة بعد.");}
+  if(projectButton){showModal(projectButton.querySelector("b")?.textContent||"تفاصيل المشروع","هذا مشروع محفوظ محليًا على هذا الجهاز. إدارة المهام والملفات داخل المشروع غير متاحة بعد.",true);}
   const fileButton=event.target.closest(".reference-file-row");
   if(fileButton)showModal(fileButton.dataset.fileName||"معاينة الملف",fileButton.dataset.fileSummary||"لا يوجد ملخص متاح لهذا الملف.");
   if(event.target.closest("#closeReferenceModal")||event.target===modal){if(modal)modal.hidden=true;}
@@ -92,7 +92,7 @@
     const row=document.createElement("button");row.type="button";row.className="mail-reference-row";
     row.innerHTML='<span class="mail-avatar">✉</span><span><b></b><small></small></span><time>مسودة</time>';
     row.querySelector("b").textContent=draft.subject;
-    row.querySelector("small").textContent=(draft.body||"").slice(0,100)||"لا يوجد نص للرسالة بعد";
+    row.querySelector("small").textContent=(draft.body||"").slice(0,100)||(document.documentElement.lang==="en"?"No message text yet":document.documentElement.lang==="fr"?"Aucun texte dans le message":"لا يوجد نص للرسالة بعد");
     row.querySelector("time").textContent=document.documentElement.lang==="fr"?"Brouillon":document.documentElement.lang==="en"?"Draft":"مسودة";
     row.addEventListener("click",()=>{
      localStorage.setItem("qalam_selected_mail",JSON.stringify({title:draft.subject,from:"مسودة محفوظة محليًا",body:draft.body||""}));
