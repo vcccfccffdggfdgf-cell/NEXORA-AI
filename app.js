@@ -5,6 +5,114 @@ let chats=readChats(),activeId=null,toastTimer=null,attachedFile=null,currentLan
 let activeRequestController=null,activeRequestId=0,attachedImage=null;
 let voiceModeActive=false,voiceRecognition=null,voiceSpeaking=false;
 
+const frenchWorkTranslations={
+ workEyebrow:"ESPACE DE TRAVAIL",workTitle:"Que souhaitez-vous accomplir aujourd’hui ?",workCopy:"Choisissez une tâche ou décrivez votre besoin. Qalam vous accompagne étape par étape.",
+ shortcuts:"ACTIONS RAPIDES",emailTask:"Gestion des e-mails",emailTaskDesc:"Comprendre les messages et préparer des réponses",
+ supportTask:"Service client",supportTaskDesc:"Comprendre les demandes et préparer des réponses",
+ scheduleTask:"Agenda et réunions",scheduleTaskDesc:"Organiser le temps et préparer les invitations",
+ docsTask:"Documents et rapports",docsTaskDesc:"Rapports, résumés et documents",
+ projectTask:"Gestion de projets",projectTaskDesc:"Plans, tâches et priorités",
+ analysisTask:"Recherche et analyse",analysisTaskDesc:"Analyser les informations et éclairer les décisions",
+ workNoteTitle:"Un assistant de travail, pas seulement un chat",
+ workNote:"Qalam peut actuellement comprendre les informations que vous fournissez et préparer des brouillons et des plans. La messagerie, le calendrier et les envois automatiques nécessitent des services connectés et des autorisations."
+};
+const interfaceTranslations={
+ "QALAM · مساحة الإدارة":["QALAM · Management","QALAM · Gestion"],
+ "صباحك منظّم.":["A more organized day.","Une journée mieux organisée."],
+ "صورة واضحة للعمل، ثم خطوة عملية تنجزها.":["A clear view of your work, followed by a useful next step.","Une vue claire de votre travail, puis une action concrète."],
+ "مساحة العمل":["Workspace","Espace de travail"],
+ "ماذا تريد أن تتابع؟":["What would you like to review?","Que souhaitez-vous suivre ?"],
+ "بيانات هذا الجهاز":["Data on this device","Données de cet appareil"],
+ "المهام":["Tasks","Tâches"],"المشاريع":["Projects","Projets"],"المواعيد":["Schedule","Agenda"],"الملفات":["Files","Fichiers"],"البريد":["Email","E-mails"],
+ "راجع الأعمال وأضف مهمة جديدة":["Review work and add a task","Consultez le travail et ajoutez une tâche"],
+ "تابع المشاريع والخطوات القادمة":["Track projects and next steps","Suivez les projets et les prochaines étapes"],
+ "نظّم جدولك والتزاماتك":["Organize your schedule and commitments","Organisez votre agenda et vos engagements"],
+ "ارجع إلى مستنداتك المضافة":["Access your saved documents","Accédez à vos documents enregistrés"],
+ "ابدأ من هنا":["Start here","Commencez ici"],"أولوياتك":["Your priorities","Vos priorités"],
+ "عرض المهام":["View tasks","Voir les tâches"],"لا توجد مهام مسجّلة بعد":["No tasks have been added yet","Aucune tâche n’a encore été ajoutée."],
+ "أضف مهامك لتظهر أولوياتك هنا.":["Add tasks to see your priorities here.","Ajoutez des tâches pour afficher vos priorités ici."],
+ "لا توجد مهام مفتوحة":["No open tasks","Aucune tâche en cours"],
+ "أضف مهمة جديدة لتظهر هنا.":["Add a task to see it here.","Ajoutez une tâche pour l’afficher ici."],
+ "＋ إضافة مهمة":["＋ Add task","＋ Ajouter une tâche"],"مساعدك التنفيذي":["Your work assistant","Votre assistant de travail"],
+ "اطلب من قلم":["Ask Qalam","Demander à Qalam"],
+ "حوّل المطلوب إلى خطة أو تقرير أو رسالة واضحة، وراجع النتيجة قبل استخدامها.":["Turn your request into a clear plan, report or message. Review it before use.","Transformez votre demande en plan, rapport ou message clair. Vérifiez le résultat avant utilisation."],
+ "إعداد ملخص إداري":["Prepare an executive summary","Préparer une synthèse de gestion"],
+ "ترتيب أولويات الأسبوع":["Organize this week’s priorities","Organiser les priorités de la semaine"],
+ "كتابة تقرير عمل":["Write a work report","Rédiger un rapport professionnel"],
+ "حالة الاتصالات":["Connection status","État des connexions"],
+ "البريد والتقويم والإرسال الخارجي غير متصلة حاليًا. قلم لا يعرض رسائل أو اجتماعات على أنها حقيقية قبل ربط خدماتها.":["Email, calendar and external sending are not connected. Qalam will not show sample messages or meetings as real data.","Les e-mails, le calendrier et les envois externes ne sont pas connectés. Qalam n’affiche pas de fausses données comme si elles étaient réelles."],
+ "عرض الحالة":["View status","Voir l’état"],
+ "مركز إنجاز الأعمال":["Work center","Espace de travail"],
+ "ماذا تريد إنجاز اليوم؟":["What would you like to get done today?","Que souhaitez-vous accomplir aujourd’hui ?"],
+ "اختر مهمة، واكتب المطلوب. قلم يساعدك في تجهيز العمل خطوة بخطوة.":["Choose a task and describe what you need. Qalam helps prepare the work step by step.","Choisissez une tâche et décrivez votre besoin. Qalam vous aide étape par étape."],
+ "اختصارات سريعة":["Quick actions","Actions rapides"],
+ "إدارة البريد":["Email management","Gestion des e-mails"],"فهم الرسائل وتجهيز الردود":["Understand messages and draft replies","Comprendre les messages et préparer des réponses"],
+ "خدمة العملاء":["Customer service","Service client"],"فهم الطلبات وصياغة الردود":["Understand requests and draft replies","Comprendre les demandes et préparer des réponses"],
+ "المواعيد والاجتماعات":["Meetings and schedule","Agenda et réunions"],"تنظيم الوقت وتجهيز الدعوات":["Organize time and prepare invitations","Organiser le temps et préparer les invitations"],
+ "المستندات والتقارير":["Documents and reports","Documents et rapports"],"تقارير وملخصات ومستندات":["Reports, summaries and documents","Rapports, synthèses et documents"],
+ "إدارة المشاريع":["Project management","Gestion de projets"],"خطط ومهام وأولويات":["Plans, tasks and priorities","Plans, tâches et priorités"],
+ "البحث والتحليل":["Research and analysis","Recherche et analyse"],"تحليل المعلومات ودعم القرار":["Analyze information and support decisions","Analyser les informations et éclairer les décisions"],
+ "مساعد عمل، وليس مجرد دردشة":["A work assistant, not just a chat","Un assistant de travail, pas seulement un chat"],
+ "قلم يستطيع حاليًا فهم ما تكتبه وتجهيز المسودات والخطط. ربط البريد والتقويم وإرسال الرسائل تلقائيًا يحتاج توصيل الخدمات ومنح الصلاحيات، وسيطلب موافقتك قبل أي إرسال.":["Qalam can understand what you provide and prepare drafts and plans. Email, calendar and automatic sending require connected services and your permission.","Qalam peut comprendre vos informations et préparer des brouillons et des plans. Les e-mails, le calendrier et les envois automatiques nécessitent des services connectés et votre autorisation."],
+ "حذف الكل":["Delete all","Tout supprimer"],"ملف محلي على هذا الجهاز":["Local workspace on this device","Espace local sur cet appareil"],
+ "عام":["General","Général"],"اللغة":["Language","Langue"],"المظهر":["Appearance","Apparence"],"داكن":["Dark","Sombre"],
+ "حالة التطبيق":["App status","État de l’application"],"نسخة محلية":["Local version","Version locale"],
+ "الذكاء الاصطناعي":["AI","Intelligence artificielle"],"أسلوب الردود":["Response style","Style des réponses"],
+ "متوازن":["Balanced","Équilibré"],"احترافي":["Professional","Professionnel"],"مفصل":["Detailed","Détaillé"],
+ "التعليمات المخصصة":["Custom instructions","Instructions personnalisées"],"استخدام سياق المحادثة":["Use conversation context","Utiliser le contexte de la conversation"],
+ "الأمان":["Security","Sécurité"],"الحسابات المرتبطة":["Connected accounts","Comptes connectés"],
+ "الخصوصية والبيانات":["Privacy and data","Confidentialité et données"],
+ "هذه إعدادات نسخة المعاينة وتحفظ على هذا الجهاز.":["These preview settings are saved on this device.","Ces paramètres de prévisualisation sont enregistrés sur cet appareil."],
+ "المهام الحالية":["Current tasks","Tâches actuelles"],"لا توجد مهام بعد":["No tasks yet","Aucune tâche pour le moment."],
+ "أضف أول مهمة من الحقل أعلاه.":["Add your first task above.","Ajoutez votre première tâche ci-dessus."],
+ "لا توجد مشاريع بعد":["No projects yet","Aucun projet pour le moment."],
+ "أضف مشروعك الأول لمتابعة العمل عليه.":["Add your first project to track its progress.","Ajoutez votre premier projet pour suivre son avancement."],
+ "ملف محلي محفوظ على هذا الجهاز":["Local workspace saved on this device","Espace local enregistré sur cet appareil"],
+ "اسم مساحة العمل":["Workspace name","Nom de l’espace de travail"],"الاسم":["Name","Nom"],"حفظ":["Save","Enregistrer"],"إلغاء":["Cancel","Annuler"],
+ "حالة الخدمات":["Service status","État des services"],"البريد الإلكتروني":["Email","E-mail"],"غير متصل":["Not connected","Non connecté"],
+ "التقويم":["Calendar","Calendrier"],
+ "لا يوجد تسجيل دخول أو حساب سحابي في هذه النسخة. بيانات مساحة العمل محفوظة محليًا على هذا الجهاز.":["This version has no sign-in or cloud account. Workspace data is stored locally on this device.","Cette version ne propose ni connexion ni compte cloud. Les données sont enregistrées localement sur cet appareil."],
+ "لا يوجد بريد متصل":["No email account connected","Aucun compte e-mail connecté"],
+ "اربط خدمة بريد مدعومة لعرض رسائلك الحقيقية. يمكنك إنشاء مسودة محلية من زر الإضافة.":["Connect a supported email service to view real messages. You can create a local draft using the add button.","Connectez un service e-mail compatible pour afficher vos vrais messages. Vous pouvez créer un brouillon local avec le bouton d’ajout."],
+ "الكل":["All","Tout"],"غير مقروء":["Unread","Non lus"],"مهم":["Important","Important"],
+ "المواعيد المحفوظة على هذا الجهاز":["Schedule saved on this device","Agenda enregistré sur cet appareil"],
+ "تُحفظ المواعيد على هذا الجهاز فقط، دون مزامنة خارجية أو تنبيهات تلقائية.":["Appointments are saved only on this device. External sync and automatic reminders are not available.","Les rendez-vous sont enregistrés uniquement sur cet appareil, sans synchronisation ni rappels automatiques."],
+ "أضف ملفًا إلى مكتبتك":["Add a file to your library","Ajouter un fichier à votre bibliothèque"],
+ "قراءة النصوص TXT وCSV وJSON وMD متاحة؛ PDF وWord وExcel والصور تُحفظ دون تحليل في هذه النسخة.":["TXT, CSV, JSON and MD files can be read. PDF, Word, Excel and image files are stored without analysis in this version.","Les fichiers TXT, CSV, JSON et MD peuvent être lus. Les PDF, Word, Excel et images sont enregistrés sans analyse dans cette version."],
+ "رفع ملف":["Upload file","Importer un fichier"],"الأحدث":["Recent files","Fichiers récents"],
+ "لا توجد ملفات بعد":["No files yet","Aucun fichier pour le moment."],
+ "ارفع مستندًا أو صورة لتظهر هنا. لن نعرض ملفات افتراضية.":["Upload a document or image to see it here. No sample files are shown.","Importez un document ou une image pour l’afficher ici. Aucun fichier fictif ne sera présenté."],
+ "رفع أول ملف":["Upload your first file","Importer votre premier fichier"],
+ "اسأل Qalam عن هذا":["Ask Qalam about this","Demander à Qalam à ce sujet"],
+ "معاينة":["Preview","Aperçu"],"إرسال":["Send","Envoyer"],"رجوع":["Back","Retour"],
+ "إضافة مشروع":["Add project","Ajouter un projet"],"اسم المشروع الجديد...":["New project name...","Nom du nouveau projet..."],
+ "عنوان الموعد...":["Appointment title...","Titre du rendez-vous..."],"التاريخ أو الوقت (اختياري)":["Date or time (optional)","Date ou heure (facultatif)"],
+ "لا توجد مواعيد بعد":["No appointments yet","Aucun rendez-vous pour le moment."],
+ "أضف موعدك الأول من الحقول أعلاه.":["Add your first appointment above.","Ajoutez votre premier rendez-vous ci-dessus."]
+};
+function translateStaticInterface(lang,root=document){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ let node;
+ while((node=walker.nextNode())){
+  if(node.parentElement?.closest("script,style,textarea,code"))continue;
+  if(node.__qalamOriginalText===undefined)node.__qalamOriginalText=node.nodeValue;
+  const original=node.__qalamOriginalText,key=original.trim(),entry=interfaceTranslations[key];
+  if(!entry)continue;
+  const translated=lang==="ar"?key:entry[lang==="fr"?1:0]||key;
+  const lead=original.match(/^\s*/)?.[0]||"",tail=original.match(/\s*$/)?.[0]||"";
+  node.nodeValue=lead+translated+tail;
+ }
+ const attrMap=["placeholder","aria-label","title"];
+ document.querySelectorAll("[placeholder],[aria-label],[title]").forEach(el=>{
+  attrMap.forEach(attr=>{
+   const value=el.getAttribute(attr);if(!value)return;
+   if(el.dataset["qalamOriginal"+attr]===undefined)el.dataset["qalamOriginal"+attr]=value;
+   const original=el.dataset["qalamOriginal"+attr],entry=interfaceTranslations[original.trim()];
+   if(entry)el.setAttribute(attr,lang==="ar"?original:entry[lang==="fr"?1:0]||original);
+  });
+ });
+}
+
 const translations={
 en:{newChat:"New chat",workspace:"WORKSPACE",home:"Home",history:"History",discover:"Discover",settings:"Settings",recent:"RECENT CONVERSATIONS",personalWorkspace:"Personal workspace",tagline:"Intelligence, refined.",workspaceTitle:"AI WORKSPACE",eyebrow:"A CLEARER WAY TO THINK",greeting:"",welcomeCopy:"",learn:"Learn",learnDesc:"Understand something new",create:"Create",createDesc:"Turn ideas into a plan",code:"Code",codeDesc:"Build and solve problems",plan:"Plan",planDesc:"Bring structure to your day",historyTitle:"Conversation history",historyCopy:"Your previous conversations, saved on this device.",searchConversations:"Search conversations...",exportAll:"Export all",discoverTitle:"Explore possibilities",discoverCopy:"Choose a starting point for your next task.",research:"Research & learn",researchDesc:"Break down topics and explore ideas",brainstorm:"Brainstorm",brainstormDesc:"Generate and shape new concepts",programming:"Programming",programmingDesc:"Understand, write and debug code",writing:"Writing",writingDesc:"Draft, rewrite and improve text",inspiredBy:"Inspired by modern AI workspaces",inspiredCopy:"Qalam brings together a clean chat experience, saved conversations, writing and coding shortcuts, and a focused workspace. Work integrations such as email and calendar require a separate connection and explicit permissions.",preferences:"PREFERENCES",settingsTitle:"Settings",settingsCopy:"Configure your Qalam workspace.",language:"Language",languageDesc:"Change the interface language.",appearance:"Appearance",appearanceDesc:"A minimal black interface.",blackTheme:"Black / White",privacy:"Conversation storage",privacyDesc:"Conversations stay in this browser on this device.",localStorage:"Local",aiProvider:"AI connection",aiProviderDesc:"Gemini AI is connected through Cloudflare Pages.",notConnected:"Gemini connection",clearChats:"Delete all conversations",generalMode:"General",creativeMode:"Creative",reasoningMode:"Reasoning",codingMode:"Coding",messagePlaceholder:"Write what you need...",disclaimer:"Qalam may make mistakes. Verify important information.",noChats:"No conversations yet.",noResults:"No matching conversations.",saved:"Saved on this device.",attachUnsupported:"File selected. File reading is not enabled yet.",voiceUnsupported:"Voice input is not supported by this browser.",voiceListening:"Listening… speak now.",confirmClear:"Delete all saved conversations from this browser?",deleted:"All conversations deleted.",exported:"Conversation export prepared.",searchHint:"Search your conversations.",aiNotice:"Connecting to Gemini...",file:"File",thinking:"Qalam is preparing your text…",work:"Work",chat:"Chat",workEyebrow:"WORK HUB",workTitle:"What would you like to get done?",workCopy:"Choose a task or describe what you need. Qalam helps prepare the work step by step.",shortcuts:"QUICK ACTIONS",emailTask:"Email management",emailTaskDesc:"Understand messages and draft replies",supportTask:"Customer support",supportTaskDesc:"Understand requests and prepare responses",scheduleTask:"Meetings & scheduling",scheduleTaskDesc:"Organize time and prepare invitations",docsTask:"Documents & reports",docsTaskDesc:"Reports, summaries and documents",projectTask:"Project management",projectTaskDesc:"Plans, tasks and priorities",analysisTask:"Research & analysis",analysisTaskDesc:"Analyze information and support decisions",workNoteTitle:"A work assistant, not just a chat",workNote:"Qalam can currently understand what you provide and prepare drafts and plans. Email, calendar and automatic sending require connected services and permissions; your approval should be requested before anything is sent.",generalGroup:"GENERAL",workGroup:"WORKSPACE",privacyGroup:"PRIVACY & DATA",darkTheme:"Dark",open:"Open",aiConnection:"AI connection",aiConnectionDesc:"Gemini through Cloudflare Pages",connected:"Configured",storageTitle:"Conversation storage",storageDesc:"Saved locally in this browser",localOnly:"This device",shortcutsDesc:"Ready-made work and planning tasks"},
 ar:{newChat:"محادثة جديدة",workspace:"مساحة العمل",home:"الرئيسية",history:"السجل",discover:"استكشف",settings:"الإعدادات",recent:"المحادثات الأخيرة",personalWorkspace:"مساحة العمل الشخصية",tagline:"ذكاء، بأسلوب متقن.",workspaceTitle:"مساحة الذكاء الاصطناعي",eyebrow:"طريقة أوضح للتفكير",greeting:"",welcomeCopy:"",learn:"تعلّم",learnDesc:"افهم شيئًا جديدًا",create:"إبداع",createDesc:"حوّل الأفكار إلى خطة",code:"برمجة",codeDesc:"أنشئ حلولًا واكتب الأكواد",plan:"تنظيم",planDesc:"رتّب مهام يومك",historyTitle:"سجل المحادثات",historyCopy:"محادثاتك السابقة محفوظة على هذا الجهاز.",searchConversations:"ابحث في المحادثات...",exportAll:"تصدير الكل",discoverTitle:"اكتشف الإمكانيات",discoverCopy:"اختر نقطة بداية لمهمتك التالية.",research:"البحث والتعلّم",researchDesc:"افهم المواضيع واستكشف الأفكار",brainstorm:"العصف الذهني",brainstormDesc:"ابتكر أفكارًا وطوّرها",programming:"البرمجة",programmingDesc:"افهم الأكواد واكتبها وأصلحها",writing:"الكتابة",writingDesc:"اكتب النصوص وأعد صياغتها وحسّنها",inspiredBy:"مستوحى من مساحات الذكاء الاصطناعي الحديثة",inspiredCopy:"يجمع Qalam بين تجربة محادثة واضحة وسجل محفوظ واختصارات للكتابة والبرمجة ومساحة عمل مركّزة. تكاملات العمل مثل البريد والتقويم تحتاج إلى ربط منفصل وصلاحيات واضحة.",preferences:"التفضيلات",settingsTitle:"الإعدادات",settingsCopy:"خصّص مساحة عمل Qalam.",language:"اللغة",languageDesc:"غيّر لغة واجهة التطبيق.",appearance:"المظهر",appearanceDesc:"واجهة سوداء بسيطة.",blackTheme:"أسود / أبيض",privacy:"حفظ المحادثات",privacyDesc:"تُحفظ المحادثات في هذا المتصفح على هذا الجهاز.",localStorage:"محلي",aiProvider:"اتصال الذكاء الاصطناعي",aiProviderDesc:"يتم الاتصال بـ Gemini عبر Cloudflare Pages.",notConnected:"اتصال Gemini",clearChats:"حذف جميع المحادثات",generalMode:"عام",creativeMode:"إبداعي",reasoningMode:"استدلال",codingMode:"برمجة",messagePlaceholder:"اكتب ما تريد صياغته...",disclaimer:"قد يخطئ Qalam. تحقّق من المعلومات المهمة.",noChats:"لا توجد محادثات بعد.",noResults:"لا توجد محادثات مطابقة.",saved:"تم الحفظ على هذا الجهاز.",attachUnsupported:"تم اختيار الملف. قراءة محتوى الملفات غير مفعّلة بعد.",voiceUnsupported:"الإدخال الصوتي غير مدعوم في هذا المتصفح.",voiceListening:"جارٍ الاستماع… تكلّم الآن.",confirmClear:"هل تريد حذف جميع المحادثات المحفوظة في هذا المتصفح؟",deleted:"تم حذف جميع المحادثات.",exported:"تم تجهيز تصدير المحادثات.",searchHint:"ابحث في محادثاتك.",aiNotice:"جارٍ الاتصال بـ Gemini...",file:"ملف",thinking:"قلم يجهّز النص…",work:"العمل",chat:"المحادثة",workEyebrow:"مركز العمل",workTitle:"ماذا تريد إنجاز اليوم؟",workCopy:"اختر مهمة أو اشرح ما تحتاجه. قلم يساعدك في تجهيز العمل خطوة بخطوة.",shortcuts:"اختصارات سريعة",emailTask:"إدارة البريد",emailTaskDesc:"فهم الرسائل وتجهيز الردود",supportTask:"خدمة العملاء",supportTaskDesc:"فهم الطلبات وصياغة الردود",scheduleTask:"المواعيد والاجتماعات",scheduleTaskDesc:"تنظيم الوقت وتجهيز الدعوات",docsTask:"المستندات والتقارير",docsTaskDesc:"تقارير وملخصات ومستندات",projectTask:"إدارة المشاريع",projectTaskDesc:"خطط ومهام وأولويات",analysisTask:"البحث والتحليل",analysisTaskDesc:"تحليل المعلومات ودعم القرار",workNoteTitle:"مساعد عمل، وليس مجرد دردشة",workNote:"قلم يستطيع حاليًا فهم ما تكتبه وتجهيز المسودات والخطط. ربط البريد والتقويم وإرسال الرسائل تلقائيًا يحتاج توصيل الخدمات ومنح الصلاحيات، وسيطلب موافقتك قبل أي إرسال.",generalGroup:"عام",workGroup:"مساحة العمل",privacyGroup:"الخصوصية والبيانات",darkTheme:"داكن",open:"فتح",aiConnection:"اتصال الذكاء الاصطناعي",aiConnectionDesc:"Gemini عبر Cloudflare Pages",connected:"مهيأ بالكود",storageTitle:"حفظ المحادثات",storageDesc:"محفوظة محليًا في هذا المتصفح",localOnly:"على هذا الجهاز",shortcutsDesc:"مهام جاهزة للبريد والعمل والتخطيط"},
@@ -39,7 +147,7 @@ function formatAssistantText(value){
  closeList();return out;
 }
 
-function t(k){return translations[currentLang]?.[k]||translations.en[k]||k}
+function t(k){return translations[currentLang]?.[k]|| (currentLang==="fr"?frenchWorkTranslations[k]:null) || translations.en[k]||k}
 function readChats(){
  try{
   const raw=JSON.parse(localStorage.getItem(KEY)||"[]");
