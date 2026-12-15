@@ -245,6 +245,11 @@ async function sendMessage(text){
  }
  let full=value;
  if(attachedFile)full+="\n["+t("file")+": "+attachedFile+"]";
+ const fileText=localStorage.getItem("qalam_last_uploaded_text");
+ const fileName=localStorage.getItem("qalam_last_uploaded_name");
+ if(fileText&&/(ملف|الملف|مستند|المستند|حلل|حلّل|تقرير|document|file|spreadsheet)/i.test(value)){
+  full+="\n\nمحتوى الملف المرفوع ("+(fileName||"")+"):\n"+fileText.slice(0,12000);
+ }
  chat.messages.push({role:"user",text:full,mode:$("modeSelect").value});
  chat.updated=Date.now();sortChatsRecent();
  save(); attachedFile=null; $("attachmentLabel").textContent="";
@@ -262,7 +267,7 @@ async function sendMessage(text){
   const sourceHistory=prefs.memory===false?chat.messages.slice(-1):chat.messages.slice(-16);
   const history=sourceHistory.map(item=>({role:item.role==="assistant"?"model":"user",text:item.text}));
   const response=await fetch("/api/chat",{
-   method:"POST",headers:{"Content-Type":"application/json",work:"Travail",chat:"Discussion",workEyebrow:"ESPACE DE TRAVAIL",workTitle:"Que souhaitez-vous accomplir ?",workCopy:"Choisissez une tâche ou décrivez votre besoin. Qalam vous aide étape par étape.",shortcuts:"ACTIONS RAPIDES",emailTask:"Gestion des e-mails",emailTaskDesc:"Comprendre et préparer des réponses",supportTask:"Service client",supportTaskDesc:"Comprendre les demandes et répondre",scheduleTask:"Réunions et planning",scheduleTaskDesc:"Organiser le temps et les invitations",docsTask:"Documents et rapports",docsTaskDesc:"Rapports, résumés et documents",projectTask:"Gestion de projet",projectTaskDesc:"Plans, tâches et priorités",analysisTask:"Recherche et analyse",analysisTaskDesc:"Analyser les informations",workNoteTitle:"Un assistant de travail",workNote:"Qalam peut préparer des brouillons et des plans. La connexion aux e-mails et au calendrier nécessite des services et autorisations; votre accord doit être demandé avant tout envoi.",generalGroup:"GÉNÉRAL",workGroup:"ESPACE DE TRAVAIL",privacyGroup:"CONFIDENTIALITÉ ET DONNÉES",darkTheme:"Sombre",open:"Ouvrir",aiConnection:"Connexion IA",aiConnectionDesc:"Gemini via Cloudflare Pages",connected:"Configuré",storageTitle:"Stockage des discussions",storageDesc:"Enregistré dans ce navigateur",localOnly:"Cet appareil",shortcutsDesc:"Tâches prêtes pour le travail et la planification"},signal:controller.signal,
+   method:"POST",headers:{"Content-Type":"application/json"},signal:controller.signal,
    body:JSON.stringify({message:full,messages:history,mode:chat.messages[chat.messages.length-1].mode,responseStyle:prefs.responseStyle||"balanced",customInstructions:localStorage.getItem("qalam_custom_instructions")||""})
   });
   let data; try{data=await response.json();}catch{throw new Error("The server returned an invalid response.");}
@@ -439,13 +444,18 @@ $("languageSelect").addEventListener("change",e=>applyLanguage(e.target.value));
 
 $("attachButton").addEventListener("click",()=>$("fileInput").click());
 
-$("fileInput").addEventListener("change",e=>{
- const f=e.target.files[0];
- if(f){
-  attachedFile=f.name;
-  $("attachmentLabel").textContent="＋ "+f.name;
-  toast(t("attachUnsupported"));
+$("fileInput").addEventListener("change",async e=>{
+ const f=e.target.files?.[0];if(!f)return;
+ attachedFile=f.name;
+ if(/\.(txt|csv|json|md)$/i.test(f.name)){
+  try{attachedFile=f.name+"\\n"+(await f.text()).slice(0,12000);localStorage.setItem("qalam_last_uploaded_text",attachedFile.slice(f.name.length+2));localStorage.setItem("qalam_last_uploaded_name",f.name);}
+  catch{toast("تعذرت قراءة الملف النصي.");}
+ }else{
+  localStorage.removeItem("qalam_last_uploaded_text");
+  toast("تم اختيار الملف. قراءة PDF وWord وExcel تحتاج محرك ملفات إضافيًا.");
  }
+ $("attachmentLabel").textContent="＋ "+f.name;
+ e.target.value="";
 });
 
 $("voiceButton").addEventListener("click",()=>{
