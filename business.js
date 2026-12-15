@@ -93,6 +93,7 @@
     row.innerHTML='<span class="mail-avatar">✉</span><span><b></b><small></small></span><time>مسودة</time>';
     row.querySelector("b").textContent=draft.subject;
     row.querySelector("small").textContent=(draft.body||"").slice(0,100)||"لا يوجد نص للرسالة بعد";
+    row.querySelector("time").textContent=document.documentElement.lang==="fr"?"Brouillon":document.documentElement.lang==="en"?"Draft":"مسودة";
     row.addEventListener("click",()=>{
      localStorage.setItem("qalam_selected_mail",JSON.stringify({title:draft.subject,from:"مسودة محفوظة محليًا",body:draft.body||""}));
      openPage("emailSummary");
