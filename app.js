@@ -128,7 +128,7 @@ function translateStaticInterface(lang,root=document){
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
  let node;
  while((node=walker.nextNode())){
-  if(node.parentElement?.closest("script,style,textarea,code"))continue;
+  if(node.parentElement?.closest("script,style,textarea,code,.message,.bubble,.manager-priority-copy b,.task-reference-row b,.project-reference-card b,.mail-reference-row,.reference-file-row b,.reference-file-row small,.reference-modal p,.customer-chat-body,.patient-demo-message,.history-entry b,.recent-chat,#profileDisplayName,#settingsProfileName,#mailDetailTitle,#mailDetailBody,#mailDetailFrom"))continue;
   if(node.__qalamOriginalText===undefined)node.__qalamOriginalText=node.nodeValue;
   const original=node.__qalamOriginalText,key=original.trim(),entry=interfaceTranslations[key];
   if(!entry)continue;
