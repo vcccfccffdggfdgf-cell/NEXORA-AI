@@ -16,7 +16,7 @@
  });
  $("emptyUploadButton")?.addEventListener("click",()=>knowledgeFile?.click());
  const modal=$("referenceModal");let currentSummary="";
- function showModal(title,body){currentSummary=body||"";if($("referenceModalTitle"))$("referenceModalTitle").textContent=title||"معاينة";if($("referenceModalBody"))$("referenceModalBody").textContent=body||"";if(modal)modal.hidden=false;}
+ function showModal(title,body){currentSummary=body||"";if($("referenceModalTitle"))$("referenceModalTitle").textContent=title||"معاينة";if($("referenceModalBody"))$("referenceModalBody").textContent=body||"";if(modal)modal.hidden=false;window.translateStaticInterface?.(document);}
  document.addEventListener("click",event=>{
   const projectButton=event.target.closest(".project-reference-card");
   if(projectButton){showModal(projectButton.querySelector("b")?.textContent||"تفاصيل المشروع","هذا مشروع محفوظ محليًا على هذا الجهاز. إدارة المهام والملفات داخل المشروع غير متاحة بعد.");}
@@ -34,7 +34,7 @@
  function renderScheduleExtras(){
   const host=$("scheduleExtraList");if(!host)return;host.innerHTML="";
   let items=[];try{items=JSON.parse(localStorage.getItem(scheduleKey)||"[]");}catch{}
-  if(!items.length){const empty=document.createElement("div");empty.className="files-empty-state";empty.innerHTML="<b>لا توجد مواعيد بعد</b><p>أضف موعدك الأول من الحقول أعلاه.</p>";host.appendChild(empty);return;}
+  if(!items.length){const empty=document.createElement("div");empty.className="files-empty-state";empty.innerHTML="<b>لا توجد مواعيد بعد</b><p>أضف موعدك الأول من الحقول أعلاه.</p>";host.appendChild(empty);window.translateStaticInterface?.(document);return;}
   items.forEach(item=>{const row=document.createElement("div");row.className="reference-record";row.innerHTML='<span class="reference-record-icon">▦</span><div class="reference-record-copy"><b></b><small></small></div>';row.querySelector("b").textContent=item.title;row.querySelector("small").textContent=item.time||"دون وقت محدد";host.appendChild(row);});window.translateStaticInterface?.(document);
  }
  $("scheduleForm")?.addEventListener("submit",event=>{
@@ -82,45 +82,124 @@
   const host=$("taskList");if(host)renderTaskRow(row,host);
   saveTasks();input.value="";renderManagerOverview();toast("أُضيفت المهمة إلى قائمتك على هذا الجهاز.");
  });
- const draftsKey="qalam_local_mail_drafts_v1";
- const mailDraftList=$("mailDraftList"),draftModal=$("draftModal");
- function renderMailDrafts(){
-  if(!mailDraftList)return;mailDraftList.innerHTML="";
-  let drafts=[];try{drafts=JSON.parse(localStorage.getItem(draftsKey)||"[]");}catch{}
-  if(!drafts.length){mailDraftList.innerHTML='<div class="files-empty-state"><b>لا توجد مسودات بعد</b><p>أنشئ مسودة لتجهيز رسالة ومراجعتها قبل إرسالها من بريدك لاحقًا.</p></div>';window.translateStaticInterface?.(document);return;}
-  drafts.forEach(draft=>{
-   const row=document.createElement("button");row.type="button";row.className="mail-reference-row";
-   row.innerHTML='<span class="mail-avatar">✉</span><span><b></b><small></small></span><time>مسودة</time>';
-   row.querySelector("b").textContent=draft.subject;
-   row.querySelector("small").textContent=(draft.body||"").slice(0,100)||"لا يوجد نص للرسالة بعد";
-   row.addEventListener("click",()=>{
-    localStorage.setItem("qalam_selected_mail",JSON.stringify({title:draft.subject,from:"مسودة محفوظة محليًا",body:draft.body||""}));
-    openPage("emailSummary");
-    if($("mailDetailTitle"))$("mailDetailTitle").textContent=draft.subject;
-    if($("mailDetailFrom"))$("mailDetailFrom").textContent=document.documentElement.lang==="fr"?"Brouillon enregistré localement":document.documentElement.lang==="en"?"Draft saved locally":"مسودة محفوظة محليًا";
-    if($("mailDetailBody"))$("mailDetailBody").textContent=draft.body||"";
+  const draftsKey="qalam_local_mail_drafts_v1";
+  const mailDraftList=$("mailDraftList"),draftModal=$("draftModal");
+  function renderMailDrafts(){
+   if(!mailDraftList)return;mailDraftList.innerHTML="";
+   let drafts=[];try{drafts=JSON.parse(localStorage.getItem(draftsKey)||"[]");}catch{}
+   if(!drafts.length){mailDraftList.innerHTML='<div class="files-empty-state"><b>لا توجد مسودات بعد</b><p>أنشئ مسودة لتجهيز رسالة ومراجعتها قبل إرسالها من بريدك لاحقًا.</p></div>';window.translateStaticInterface?.(document);return;}
+   drafts.forEach(draft=>{
+    const row=document.createElement("button");row.type="button";row.className="mail-reference-row";
+    row.innerHTML='<span class="mail-avatar">✉</span><span><b></b><small></small></span><time>مسودة</time>';
+    row.querySelector("b").textContent=draft.subject;
+    row.querySelector("small").textContent=(draft.body||"").slice(0,100)||"لا يوجد نص للرسالة بعد";
+    row.addEventListener("click",()=>{
+     localStorage.setItem("qalam_selected_mail",JSON.stringify({title:draft.subject,from:"مسودة محفوظة محليًا",body:draft.body||""}));
+     openPage("emailSummary");
+     if($("mailDetailTitle"))$("mailDetailTitle").textContent=draft.subject;
+     if($("mailDetailFrom"))$("mailDetailFrom").textContent=document.documentElement.lang==="fr"?"Brouillon enregistré localement":document.documentElement.lang==="en"?"Draft saved locally":"مسودة محفوظة محليًا";
+     if($("mailDetailBody"))$("mailDetailBody").textContent=draft.body||"";
+    });
+    mailDraftList.appendChild(row);
    });
-   mailDraftList.appendChild(row);
+   window.translateStaticInterface?.(document);
+  }
+  function closeDraftModal(){if(draftModal)draftModal.hidden=true;}
+  $("composeMailButton")?.addEventListener("click",()=>{
+   $("draftForm")?.reset();if(draftModal)draftModal.hidden=false;$("draftSubject")?.focus();
+  });
+  $("closeDraftModal")?.addEventListener("click",closeDraftModal);
+  $("cancelDraft")?.addEventListener("click",closeDraftModal);
+  draftModal?.addEventListener("click",event=>{if(event.target===draftModal)closeDraftModal();});
+  $("draftForm")?.addEventListener("submit",event=>{
+   event.preventDefault();const subject=$("draftSubject")?.value.trim(),body=$("draftBody")?.value.trim()||"";
+   if(!subject)return;
+   let drafts=[];try{drafts=JSON.parse(localStorage.getItem(draftsKey)||"[]");}catch{}
+   drafts.unshift({id:Date.now().toString(36),subject,body,updated:Date.now()});
+   localStorage.setItem(draftsKey,JSON.stringify(drafts.slice(0,50)));
+   closeDraftModal();renderMailDrafts();toast("تم حفظ المسودة على هذا الجهاز.");
+  });
+  renderMailDrafts();
+  $("frontdeskToggle")?.addEventListener("change",event=>{
+  const active=event.target.checked;const title=$("receptionStateTitle");const card=document.querySelector(".reception-state-card");
+  if(title)title.textContent=active?"المعاينة تعمل":"المعاينة متوقفة";card?.classList.toggle("is-paused",!active);localStorage.setItem("qalam_frontdesk_preview",String(active));toast(active?"تم تشغيل وضع المعاينة.":"تم إيقاف وضع المعاينة.");
+ });
+ document.querySelectorAll(".connected-channel-pills span").forEach(pill=>pill.addEventListener("click",()=>toast("هذه القناة تحتاج ربط مزوّد خارجي ولم يتم تفعيلها بعد.")));
+ // Customer conversation is a local demo; messages persist on this device only.
+ const customerChatKey="qalam_customer_demo_chat_v1";
+ const customerHost=$("customerConversationMessages");
+ let customerMessages=[];
+ try{const saved=JSON.parse(localStorage.getItem(customerChatKey)||"[]");if(Array.isArray(saved))customerMessages=saved;}catch{}
+ function renderCustomerMessages(){
+  if(!customerHost)return;customerHost.innerHTML="";
+  if(!customerMessages.length){const note=document.createElement("p");note.className="prototype-note";note.textContent="لا توجد رسائل بعد. اكتب رسالة اختبار لتجربة رد Qalam.";customerHost.appendChild(note);return;}
+  customerMessages.forEach(m=>{const el=document.createElement("div");el.className=m.role==="user"?"client-bubble":"qalam-bubble";el.textContent=m.text;customerHost.appendChild(el);});
+  customerHost.scrollTop=customerHost.scrollHeight;
+ }
+ renderCustomerMessages();
+ $("customerMessageForm")?.addEventListener("submit",async event=>{
+  event.preventDefault();const input=$("customerMessageInput"),value=input?.value.trim();if(!value)return;
+  customerMessages.push({role:"user",text:value,at:Date.now()});
+  input.value="";localStorage.setItem(customerChatKey,JSON.stringify(customerMessages));renderCustomerMessages();
+  const waiting={role:"assistant",text:"يكتب Qalam…",at:Date.now()};customerMessages.push(waiting);renderCustomerMessages();
+  try{
+   const history=customerMessages.slice(0,-1).slice(-14).map(m=>({role:m.role==="user"?"user":"model",text:m.text}));
+   const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:value,messages:history,mode:"balanced",customInstructions:"أنت مساعد استقبال تجريبي. لا تشخّص ولا تصف علاجًا ولا تطلب بيانات صحية حساسة. أحل أي سؤال طبي أو حالة عاجلة إلى موظف العيادة."})});
+   const data=await response.json();if(!response.ok)throw new Error(data.error||"تعذّر الحصول على الرد.");
+   waiting.text=data.answer||"لم يصل رد من Qalam.";
+  }catch(error){waiting.text="تعذّر الاتصال بالمساعد: "+error.message;}
+  localStorage.setItem(customerChatKey,JSON.stringify(customerMessages));renderCustomerMessages();
+ });
+ document.querySelectorAll("[data-call-control]").forEach(button=>button.addEventListener("click",()=>{
+  button.classList.toggle("is-active");const state=button.classList.contains("is-active");const label={speaker:"مكبر الصوت",keypad:"لوحة الأرقام",mute:"كتم الصوت"}[button.dataset.callControl]||"التحكم";
+  toast(label+(state?" — مفعّل في المعاينة":" — غير مفعّل"));
+ }));
+ // Local projects: create and restore actual user-entered project names.
+ const projectHost=$("projectsList");
+ function renderProject(name){
+  projectHost?.querySelector(".files-empty-state")?.remove();
+  if(!projectHost)return;
+  const card=document.createElement("button");card.type="button";card.className="project-reference-card";
+  card.innerHTML='<span class="project-icon">◇</span><span><b></b><small>مشروع محفوظ على هذا الجهاز</small></span><em>›</em>';
+  card.querySelector("b").textContent=name;projectHost.appendChild(card);window.translateStaticInterface?.(document);
+ }
+ if(projectHost){
+  let projects=[];try{projects=JSON.parse(localStorage.getItem("qalam_extra_projects_v1")||"[]");}catch{}
+  projects.forEach(renderProject);
+ }
+ $("projectForm")?.addEventListener("submit",event=>{
+  event.preventDefault();const input=$("newProjectInput"),name=input?.value.trim();if(!name)return;
+  let projects=[];try{projects=JSON.parse(localStorage.getItem("qalam_extra_projects_v1")||"[]");}catch{}
+  projects.unshift(name);localStorage.setItem("qalam_extra_projects_v1",JSON.stringify(projects.slice(0,30)));
+  renderProject(name);event.target.reset();toast("تم حفظ المشروع على هذا الجهاز.");
+ });
+ function renderManagerOverview(){
+  const host=$("managerPriorityContent");if(!host)return;host.innerHTML="";
+  let tasks=[];try{tasks=JSON.parse(localStorage.getItem("qalam_tasks_v1")||"[]");}catch{}
+  const pending=Array.isArray(tasks)?tasks.filter(task=>!task.done):[];
+  if(!pending.length){host.innerHTML='<div class="manager-empty-priority"><span class="manager-empty-icon">✓</span><div><b>لا توجد مهام مفتوحة</b><p>أضف مهمة جديدة لتظهر هنا.</p></div></div>';window.translateStaticInterface?.(document);return;}
+  pending.slice(0,3).forEach(task=>{
+   const row=document.createElement("div");row.className="manager-priority-row";
+   const mark=document.createElement("span");mark.className="manager-priority-mark";mark.textContent="•";
+   const copy=document.createElement("span");copy.className="manager-priority-copy";
+   const title=document.createElement("b");title.textContent=task.title||"مهمة";
+   const status=document.createElement("small");status.textContent="قيد التنفيذ";
+   copy.append(title,status);row.append(mark,copy);host.appendChild(row);
   });
   window.translateStaticInterface?.(document);
  }
- function closeDraftModal(){if(draftModal)draftModal.hidden=true;}
- $("composeMailButton")?.addEventListener("click",()=>{
-  $("draftForm")?.reset();if(draftModal)draftModal.hidden=false;$("draftSubject")?.focus();
- });
- $("closeDraftModal")?.addEventListener("click",closeDraftModal);
- $("cancelDraft")?.addEventListener("click",closeDraftModal);
- draftModal?.addEventListener("click",event=>{if(event.target===draftModal)closeDraftModal();});
- $("draftForm")?.addEventListener("submit",event=>{
-  event.preventDefault();const subject=$("draftSubject")?.value.trim(),body=$("draftBody")?.value.trim()||"";
-  if(!subject)return;
-  let drafts=[];try{drafts=JSON.parse(localStorage.getItem(draftsKey)||"[]");}catch{}
-  drafts.unshift({id:Date.now().toString(36),subject,body,updated:Date.now()});
-  localStorage.setItem(draftsKey,JSON.stringify(drafts.slice(0,50)));
-  closeDraftModal();renderMailDrafts();toast("تم حفظ المسودة على هذا الجهاز.");
- });
- renderMailDrafts();
- $("frontdeskToggle").checked=receptionPref==="true";
+ renderManagerOverview();
+ try{
+  const savedMail=JSON.parse(localStorage.getItem("qalam_selected_mail")||"null");
+  if(savedMail){
+   if($("mailDetailTitle"))$("mailDetailTitle").textContent=savedMail.title||"";
+   if($("mailDetailFrom"))$("mailDetailFrom").textContent=savedMail.from||"";
+   if($("mailDetailBody"))$("mailDetailBody").textContent=savedMail.body||"";
+  }
+ }catch{}
+ const receptionPref=localStorage.getItem("qalam_frontdesk_preview");
+ if(receptionPref!==null&&$("frontdeskToggle")){
+  $("frontdeskToggle").checked=receptionPref==="true";
   const active=$("frontdeskToggle").checked;
   if($("receptionStateTitle"))$("receptionStateTitle").textContent=active?"المعاينة تعمل":"المعاينة متوقفة";
   document.querySelector(".reception-state-card")?.classList.toggle("is-paused",!active);
