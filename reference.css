@@ -912,3 +912,35 @@ html[dir="rtl"] .draft-modal-actions{justify-content:flex-start}
   html[dir="ltr"] .mail-draft-heading button{margin-left:auto}
   html[dir="rtl"] .mail-draft-heading button{margin-right:auto}
 }
+
+
+/* Qalam home: intentionally minimal, logo + name only. */
+#welcome.welcome{
+ display:flex!important;flex:1;min-height:0;width:100%;margin:0;
+ align-items:center;justify-content:center;padding:20px;
+}
+.welcome-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.welcome-brand-mark{display:block;width:58px;height:58px;object-fit:contain;filter:brightness(0) invert(1)}
+.welcome-brand>span{font-size:22px;font-weight:600;letter-spacing:.2px;color:#f5f7fa}
+.manager-dashboard,.manager-hero,.manager-overview-grid,.manager-lower-grid{display:none!important}
+#homePage{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#homePage.active{display:flex}
+#homePage .messages{flex:1;min-height:0;overflow-y:auto}
+#composerWrap{flex:0 0 auto}
+.sidebar-profile-button,.settings-profile-entry{display:none!important}
+.composer{min-height:62px!important;border-radius:24px!important;padding:7px 9px!important;gap:7px!important}
+.composer textarea{min-height:40px!important;max-height:132px!important;font-size:14px!important}
+.composer-icon.attach-control{width:38px;height:38px;flex:0 0 38px;border-radius:50%;font-size:23px}
+.send-button{width:40px;height:40px;flex:0 0 40px;border-radius:50%;font-size:22px}
+.composer .mic-control,.composer .voice-mode-button{display:none!important}
+.composer .stop-button:not([hidden]){display:inline-flex!important}
+.composer-meta{min-height:0;margin-top:4px}
+@media(max-width:740px){
+ #welcome.welcome{padding:16px}
+ .welcome-brand-mark{width:52px;height:52px}
+ .welcome-brand>span{font-size:20px}
+ .composer-wrap{padding:7px 12px calc(9px + env(safe-area-inset-bottom))}
+ .composer{min-height:58px!important;border-radius:22px!important}
+ .composer-icon.attach-control{width:35px;height:35px;flex-basis:35px}
+ .send-button{width:37px;height:37px;flex-basis:37px}
+}
