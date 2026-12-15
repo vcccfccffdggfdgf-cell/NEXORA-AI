@@ -23,13 +23,11 @@
  <div class="sidebar-divider"></div>
  <div class="recent-title" data-i18n="recent">Recents</div>
  <label class="sidebar-search-field" id="sidebarSearchField"><input id="sidebarSearch" type="search" placeholder="Search conversations..." aria-label="Search conversations"></label>
- <div class="recent-list" id="recentList"></div><div class="sidebar-history-shortcuts"><div class="recent-title">الأخيرة</div>
- <button data-page="emailSummary">تلخيص بريد اليوم</button><button data-page="projects">خطة مشروع التطبيق</button><button data-page="schedule">جدول مواعيد الأسبوع</button><button data-page="files">تحليل ملف المبيعات</button></div>
- <div class="sidebar-history-shortcuts"><div class="recent-title">أدوات التشغيل</div><button data-page="reception">موظف الاستقبال</button><button data-page="calls">المكالمات</button></div>
- <div class="sidebar-bottom"><button class="sidebar-chat-button" id="newChat"><span>✎</span> <span data-i18n="newChat">محادثة جديدة</span></button><button class="sidebar-settings-button" data-page="settings" aria-label="الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
+ <div class="recent-list" id="recentList"></div><div class="sidebar-history-shortcuts"><div class="recent-title">أدوات التشغيل</div><button data-page="reception">موظف الاستقبال</button><button data-page="calls">المكالمات</button></div>
+ <div class="sidebar-bottom"><button class="sidebar-profile-button" data-page="profile">♙ <span>الملف الشخصي</span></button><button class="sidebar-chat-button" id="newChat"><span>✎</span> <span data-i18n="newChat">محادثة جديدة</span></button><button class="sidebar-settings-button" data-page="settings" aria-label="الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
  </aside>
 <main class="main">
- <header class="topbar" id="appTopbar"><div class="topbar-start"><button class="icon-btn" id="topSearch" aria-label="بحث" title="بحث">⌕</button></div><div class="topbar-title" id="topbarTitle"></div><div class="top-actions"><button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button></div></header>
+ <header class="topbar" id="appTopbar"><div class="topbar-start"><button class="icon-btn" id="topSearch" aria-label="بحث" title="بحث">⌕</button></div><div class="topbar-title" id="topbarTitle"></div><div class="top-actions"><button class="icon-btn" id="topSettingsButton" aria-label="الإعدادات" title="الإعدادات">⚙</button><button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button></div></header>
  <section class="page active" id="homePage">
   <div class="welcome" id="welcome">
    <div class="welcome-center">
@@ -89,17 +87,13 @@
  <section class="page content-page reference-page" id="tasksPage">
  <div class="extra-page-content"><div class="reference-section-caption">المهام الحالية</div>
   <form class="add-item-form" id="newTaskForm"><input id="newTaskInput" type="text" maxlength="90" placeholder="اكتب مهمة جديدة..." required><button type="submit">＋</button></form>
-  <div class="reference-file-list task-list" id="taskList">
-   <label class="task-reference-row"><input type="checkbox"><span><b>مراجعة طلبات العملاء</b><small>اليوم · أولوية مرتفعة</small></span><em>قيد التنفيذ</em></label>
-   <label class="task-reference-row"><input type="checkbox"><span><b>إعداد تقرير الأسبوع</b><small>غدًا · أولوية متوسطة</small></span><em>لم تبدأ</em></label>
-   <label class="task-reference-row"><input type="checkbox" checked><span><b>تحديث معلومات الخدمات</b><small>هذا الأسبوع</small></span><em>مكتملة</em></label>
-  </div></div>
+  <div class="reference-file-list task-list" id="taskList"><div class="files-empty-state"><b>لا توجد مهام بعد</b><p>أضف أول مهمة من الحقل أعلاه.</p></div>  </div></div>
 </section>
  <section class="page content-page reference-page" id="projectsPage"><div class="extra-page-content">
- <div class="reference-section-caption">المشاريع النشطة</div>
- <button class="project-reference-card"><span class="project-icon">◇</span><span><b>تشغيل موظف الاستقبال الذكي</b><small>إعداد القنوات وقواعد الرد</small><i><span style="width:68%"></span></i></span><em>68%</em></button>
- <button class="project-reference-card"><span class="project-icon">◇</span><span><b>تطوير تجربة العملاء</b><small>تحسين المحادثات والمتابعة</small><i><span style="width:42%"></span></i></span><em>42%</em></button>
- <button class="project-reference-card"><span class="project-icon">◇</span><span><b>تنظيم الملفات والتقارير</b><small>أرشفة المستندات المهمة</small><i><span style="width:25%"></span></i></span><em>25%</em></button>
+ <div class="reference-section-caption">مشاريعك</div><div class="files-empty-state"><b>لا توجد مشاريع بعد</b><p>أنشئ مشروعًا عندما تبدأ عملًا جديدًا.</p></div>
+ 
+ 
+ 
  </div></section>
  <section class="page content-page reference-page" id="profilePage">
  <div class="profile-content">
@@ -161,12 +155,7 @@
   <label class="reference-upload-zone" for="knowledgeFile"><span class="upload-arrow">↑</span><b>ارفع ملفًا ليحلله Qalam</b><small>صور · PDF · Word · Excel</small><span class="gold-pill">رفع ملف</span></label>
   <input id="knowledgeFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.csv,.png,.jpg,.jpeg,.json,.md" hidden>
   <div class="reference-section-caption">الأحدث</div>
-  <div class="reference-file-list" id="referenceFileList">
-   <button class="reference-file-row" data-file-name="تقرير المبيعات.pdf" data-file-summary="لا توجد نسخة فعلية من هذا الملف في المعاينة. ارفع المستند الحقيقي لتحليله."><span class="file-preview-pill">لخّص</span><span class="file-row-copy"><b>تقرير المبيعات.pdf</b><small>PDF · اليوم</small></span><span class="reference-file-icon">▤</span></button>
-   <button class="reference-file-row" data-file-name="عقد الخدمة.docx" data-file-summary="لا توجد نسخة فعلية من هذا الملف في المعاينة. ارفع المستند الحقيقي لتحليله."><span class="file-preview-pill">لخّص</span><span class="file-row-copy"><b>عقد الخدمة.docx</b><small>Word · أمس</small></span><span class="reference-file-icon">▤</span></button>
-   <button class="reference-file-row" data-file-name="الميزانية.xlsx" data-file-summary="لا توجد نسخة فعلية من هذا الملف في المعاينة. ارفع المستند الحقيقي لتحليله."><span class="file-preview-pill">لخّص</span><span class="file-row-copy"><b>الميزانية.xlsx</b><small>Excel · هذا الأسبوع</small></span><span class="reference-file-icon">▤</span></button>
-   <button class="reference-file-row" data-file-name="ملاحظات الاجتماع.txt" data-file-summary="لا توجد نسخة فعلية من هذا الملف في المعاينة. ارفع المستند الحقيقي لتحليله."><span class="file-preview-pill">لخّص</span><span class="file-row-copy"><b>ملاحظات الاجتماع.txt</b><small>نص · هذا الأسبوع</small></span><span class="reference-file-icon">▤</span></button>
-  </div>
+  <div class="reference-file-list" id="referenceFileList"><div class="files-empty-state" id="filesEmptyState"><b>لا توجد ملفات بعد</b><p>ارفع مستندًا أو صورة لتظهر هنا. لن نعرض ملفات افتراضية.</p><button type="button" class="gold-pill" id="emptyUploadButton">رفع أول ملف</button></div></div>
   <div class="reference-file-list" id="uploadedFileList"></div>
  </div>
 </section>
@@ -191,7 +180,7 @@
  <div class="composer-wrap" id="composerWrap">
   <form class="composer" id="chatForm" aria-label="اكتب إلى قلم">
    <button class="composer-icon attach-control" id="attachButton" type="button" aria-label="إرفاق ملف" title="إرفاق ملف">＋</button>
-   <input type="file" id="fileInput" hidden>
+   <input type="file" id="fileInput" accept="image/*,.txt,.csv,.json,.md,.pdf,.doc,.docx,.xls,.xlsx" hidden>
    <textarea id="messageInput" rows="1" placeholder="اسأل Qalam..." aria-label="اكتب طلبك"></textarea>
    <button class="composer-icon mic-control" id="voiceButton" type="button" aria-label="إدخال صوتي" title="إملاء صوتي"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg></button>
    <button class="voice-mode-button" id="voiceModeButton" type="button" aria-label="محادثة صوتية" aria-pressed="false" title="محادثة صوتية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4m4-8v12m4-15v18m4-14v10m4-7v4"/></svg></button>
