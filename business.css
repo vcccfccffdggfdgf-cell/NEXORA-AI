@@ -154,3 +154,42 @@ body{color:var(--q-text)}
  .work-card-icon{width:29px;height:29px}
  .coming-tag{white-space:normal;text-align:center}
 }
+
+/* Customer chat and live-call reference screens */
+.call-demo-open{margin-top:12px}
+.customer-chat-shell{width:100%;max-width:680px;min-height:500px;margin:0 auto;border-radius:20px;overflow:hidden;background:#f3f5f9;color:#1c2a43;border:1px solid #dfe5ef;display:flex;flex-direction:column}
+.customer-chat-head{height:66px;display:flex;align-items:center;gap:12px;padding:0 15px;background:#fff;border-bottom:1px solid #e6eaf0}
+.customer-chat-head>div{flex:1}.customer-chat-head b,.customer-chat-head small{display:block}.customer-chat-head b{font-size:12px}.customer-chat-head small{font-size:9px;color:#8994a6;margin-top:3px}
+.chat-back,.chat-head-phone{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#edf1f7;color:#233a5e;font-size:19px;cursor:pointer}
+.customer-chat-body{flex:1;min-height:330px;padding:20px 15px;display:flex;flex-direction:column;align-items:flex-start;gap:13px;background:#f4f6fa}
+.chat-date{align-self:center;border-radius:20px;background:#e5eaf2;color:#7a879a;padding:5px 12px;font-size:9px}
+.client-bubble,.qalam-bubble{max-width:88%;padding:12px 14px;font-size:11px;line-height:1.9;box-shadow:0 2px 6px #1c2b4209}
+.client-bubble{align-self:flex-end;background:#3475ed;color:#fff;border-radius:15px 15px 4px 15px}
+.qalam-bubble{background:#fff;color:#344259;border:1px solid #e4e9f0;border-radius:15px 15px 15px 4px}
+.customer-chat-compose{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid #e5e9f0}
+.customer-chat-compose input{flex:1;min-width:0;border:1px solid #dfe5ed;border-radius:25px;padding:10px 14px;color:#8b96a8;background:#fff;font-size:11px}
+.customer-chat-compose button{width:39px;height:39px;border:0;border-radius:50%;background:#3475ed;color:#fff;font-size:19px}
+.live-call-page{background:#10151d!important;color:#fff;display:none;flex-direction:column;padding:18px 20px 26px;min-height:0}
+.live-call-page.active{display:flex!important}
+.live-call-top{display:flex;justify-content:space-between;align-items:center}
+.live-call-pill{background:#242d3b;color:#c5cfdf;border-radius:30px;padding:9px 13px;font-size:9px}
+.live-call-close{width:34px;height:34px;border:0;border-radius:50%;background:#242d3b;color:#fff;font-size:20px}
+.live-call-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:250px}
+.live-call-avatar{width:88px;height:88px;border-radius:50%;background:#293341;display:grid;place-items:center;color:#d4deed;font-size:34px;margin-bottom:17px}
+.live-call-center h1{font-size:21px;margin:0 0 6px}.live-call-center p{font-size:11px;color:#9aa8bc;margin:0 0 17px}
+.live-call-timer{font-size:13px;color:#b9c6d8;font-variant-numeric:tabular-nums}
+.live-call-controls{margin-top:auto}
+.live-call-transcript{border-radius:15px;background:#1d2633;padding:13px 15px;margin-bottom:19px}
+.live-call-transcript small{font-size:9px;color:#9aa8bc}.live-call-transcript p{font-size:11px;line-height:1.8;margin:6px 0 0;color:#e3eaf4}
+.live-call-buttons{display:flex;justify-content:center;gap:clamp(16px,7vw,42px)}
+.live-call-buttons button{border:0;background:transparent;color:#d2dbe8;display:flex;flex-direction:column;align-items:center;gap:7px}
+.live-call-buttons button span{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#293341;font-size:21px}
+.live-call-buttons button small,.call-end-label{font-size:9px;color:#a8b3c4}
+.end-call-button{display:block;margin:22px auto 7px;width:62px;height:62px;border:0;border-radius:50%;background:#e74b55;color:#fff;font-size:23px;transform:rotate(135deg)}
+.call-end-label{display:block;text-align:center}
+@media(max-width:740px){
+ .customer-chat-shell{min-height:calc(100dvh - 255px);border-radius:16px}
+ .customer-chat-body{min-height:270px;padding:16px 12px}
+ .live-call-page{padding:16px 18px calc(22px + env(safe-area-inset-bottom))}
+ .live-call-center{min-height:300px}
+}
