@@ -88,10 +88,20 @@ const composerPages=["home","schedule","files"];
 function updateTopbar(page){
  const header=$("appTopbar"),left=$("topSearch"),right=$("menuBtn"),title=$("topbarTitle");
  const action=leftActions[page]||"";
- const icons={search:"⌕",edit:"✎",upload:"↑",settings:"☷",compose:"＋",phone:"☎",add:"＋"};
+ const icons={
+  search:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.2 4.2"/></svg>',
+  edit:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.8-.9 4.1 4.1-.9L19 8.2 15.8 5 4 16.8Z"/><path d="m14.8 6 3.2 3.2"/></svg>',
+  upload:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V4"/><path d="m6.5 9.5 5.5-5.5 5.5 5.5"/><path d="M5 20h14"/></svg>',
+  settings:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>',
+  compose:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l11.5-11.5a2.1 2.1 0 0 0-4-2L4 18v2Z"/><path d="m14.5 7.5 3 3"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.8 9 3l2 4.8-2 1.7a15 15 0 0 0 5.5 5.5l1.7-2 4.8 2-.8 2.5a2 2 0 0 1-2 1.5A16 16 0 0 1 5 5.8a2 2 0 0 1 1.5-2Z"/></svg>',
+  add:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+  back:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>'
+ };
  if(header)header.hidden=page==="liveCall"||page==="conversation";
- if(left){left.hidden=!action;left.textContent=icons[action]||"⌕";left.setAttribute("aria-label",({search:"بحث",edit:"تعديل أو إضافة",upload:"رفع ملف",settings:"الإعدادات",compose:"كتابة رسالة",phone:"اتصال",add:"إضافة"})[action]||"");}
- if(right){right.hidden=false;right.textContent=page==="home"?"☰":"›";right.setAttribute("aria-label",page==="home"?"القائمة":"رجوع");}
+ if(left){left.hidden=!action;left.innerHTML=icons[action]||icons.search;left.setAttribute("aria-label",({search:"بحث",edit:"تعديل أو إضافة",upload:"رفع ملف",settings:"الإعدادات",compose:"كتابة رسالة",phone:"اتصال",add:"إضافة"})[action]||"");}
+ if(right){right.hidden=false;right.innerHTML=page==="home"?icons.menu:icons.back;right.setAttribute("aria-label",page==="home"?"القائمة":"رجوع");}
  if(title)title.textContent=pageTitles[page]||"";
  document.body.dataset.qalamPage=page;
 }
