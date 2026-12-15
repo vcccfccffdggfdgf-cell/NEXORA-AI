@@ -26,8 +26,11 @@
   const item=e.target.closest(".inbox-item");
   if(!item)return;
   list.querySelectorAll(".inbox-item").forEach(b=>b.classList.toggle("selected",b===item));
-  const title=$("selectedConversationTitle");
+  const title=$("customerChatTitle");
+  const name=$("customerChatName");
   if(title)title.textContent=item.dataset.title||"تفاصيل المحادثة";
+  if(name)name.textContent=item.dataset.title||"عميل";
+  if(typeof window.setPage==="function") window.setPage("conversation");
  });
  $("takeConversation")?.addEventListener("click",()=>{
   const status=$("takeStatus");
@@ -54,6 +57,7 @@
    if(note)note.textContent="تم اختيار "+f.name+" — لم يتم رفعه أو تحليله بعد.";
   }
  });
+ document.querySelectorAll("[data-open-page]").forEach(button=>button.addEventListener("click",()=>{ if(typeof window.setPage==="function") window.setPage(button.dataset.openPage); }));
  document.querySelectorAll("[data-page]").forEach(button=>{
   button.addEventListener("click",()=>{
    document.querySelectorAll(".mobile-nav-item").forEach(item=>item.classList.toggle("active",item.dataset.page===button.dataset.page));
