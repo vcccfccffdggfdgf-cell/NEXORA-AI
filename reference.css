@@ -852,3 +852,63 @@ button{
 @media(hover:none){
   .work-card:hover,.manager-overview-card:hover{transform:none}
 }
+
+
+/* Language direction correction: drawers, switches, and mixed-direction controls. */
+html[dir="ltr"] .sidebar{
+  inset:0 auto 0 0!important;
+  transform:translateX(-110%);
+}
+html[dir="ltr"] .sidebar.open{transform:translateX(0)}
+html[dir="ltr"] .sidebar-tools{left:auto;right:20px}
+html[dir="ltr"] .reference-link,
+html[dir="ltr"] .sidebar-history-shortcuts button,
+html[dir="ltr"] .recent-chat,
+html[dir="ltr"] .settings-reference-row,
+html[dir="ltr"] .settings-profile-entry,
+html[dir="ltr"] .profile-info-row,
+html[dir="ltr"] .reference-file-row,
+html[dir="ltr"] .project-reference-card,
+html[dir="ltr"] .task-reference-row,
+html[dir="ltr"] .reference-record,
+html[dir="ltr"] .mail-connection-state,
+html[dir="ltr"] .mail-draft-heading,
+html[dir="ltr"] .draft-modal-heading,
+html[dir="ltr"] .draft-modal-actions{
+  direction:ltr;
+}
+html[dir="ltr"] :is(.reference-link,.sidebar-history-shortcuts button,.recent-chat,.reference-file-row,.project-reference-card,.task-reference-row,.reference-record,.settings-reference-row,.profile-info-row,.mail-reference-row){
+  text-align:left!important;
+}
+html[dir="ltr"] .settings-reference-row select,
+html[dir="ltr"] .settings-value,
+html[dir="ltr"] .settings-action-row .setting-chevron{
+  margin-inline-start:auto;
+}
+html[dir="rtl"] .reference-switch:before{
+  left:auto;right:3px;
+}
+html[dir="rtl"] .reference-switch:checked:before{
+  transform:translateX(-19px);
+}
+html[dir="rtl"] .reference-switch-wrap span:before{
+  left:auto;right:3px;
+}
+html[dir="rtl"] .reference-switch-wrap input:checked+span:before{
+  transform:translateX(-20px);
+}
+html[dir="ltr"] .composer textarea{
+  direction:ltr!important;text-align:left!important;
+}
+html[dir="rtl"] .composer textarea{
+  direction:rtl!important;text-align:right!important;
+}
+html[dir="ltr"] .topbar-title{direction:ltr!important}
+html[dir="ltr"] .draft-modal-actions{justify-content:flex-end}
+html[dir="rtl"] .draft-modal-actions{justify-content:flex-start}
+@media(max-width:600px){
+  html[dir="ltr"] .sidebar{padding-left:20px!important;padding-right:20px!important}
+  html[dir="ltr"] .mail-draft-heading{flex-wrap:wrap}
+  html[dir="ltr"] .mail-draft-heading button{margin-left:auto}
+  html[dir="rtl"] .mail-draft-heading button{margin-right:auto}
+}
