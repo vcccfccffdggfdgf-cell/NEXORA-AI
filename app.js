@@ -80,12 +80,19 @@ function applyLanguage(lang){
  renderHistory();
 }
 
+let currentPage="home";
+const pageTitles={home:"",schedule:"جدول الأسبوع",files:"الملفات",settings:"الإعدادات",reception:"موظف الاستقبال",calls:"المكالمات",messages:"البريد",conversation:"عيادة الأسنان",liveCall:""};
 function setPage(page){
  const target=$(page+"Page");if(!target)return;
+ currentPage=page;
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  target.classList.add("active");
  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- $("composerWrap").style.display=(page==="home")?"flex":"none";
+ const title=$("topbarTitle");if(title)title.textContent=pageTitles[page]||"";
+ const menu=$("menuBtn");if(menu){menu.textContent=page==="home"?"☰":"›";menu.setAttribute("aria-label",page==="home"?"القائمة":"رجوع");}
+ const search=$("topSearch");if(search)search.textContent=page==="home"?"⌕":"✎";
+ const composerPages=["home","schedule","files","reception"];
+ $("composerWrap").style.display=composerPages.includes(page)?"flex":"none";
  if(page==="history")renderHistory();
  $("sidebar").classList.remove("open");
  $("overlay").classList.remove("show");
@@ -356,6 +363,7 @@ $("messageInput").addEventListener("input",e=>{
 });
 
 $("menuBtn").addEventListener("click",()=>{
+ if(currentPage!=="home"){setPage("home");return;}
  $("sidebar").classList.add("open");
  $("overlay").classList.add("show");
 });
@@ -371,6 +379,7 @@ $("overlay").addEventListener("click",()=>{
 });
 
 $("topSearch").addEventListener("click",()=>{
+ if(currentPage!=="home"){newChat();return;}
  setPage("history");
  $("historySearch").focus();
 });
@@ -429,7 +438,7 @@ $("stopButton").addEventListener("click",()=>{
  toast(currentLang==="ar"?"تم إيقاف الرد":currentLang==="fr"?"Réponse arrêtée":"Response stopped");
 });
 
-setPage("work");
+setPage("home");
 applyLanguage(currentLang);
 sortChatsRecent();
 renderRecent();
