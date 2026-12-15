@@ -22,7 +22,7 @@
  </nav>
  <div class="sidebar-divider"></div>
  <div class="recent-title" data-i18n="recent">Recents</div>
- <label class="sidebar-search-field" id="sidebarSearchField"><input id="sidebarSearch" type="search" placeholder="Search conversations..." aria-label="Search conversations"></label>
+ <label class="sidebar-search-field" id="sidebarSearchField"><input id="sidebarSearch" type="search" placeholder="ابحث في المحادثات..." aria-label="Search conversations"></label>
  <div class="recent-list" id="recentList"></div>
  <div class="sidebar-bottom"><button class="sidebar-profile-button" data-page="profile">♙ <span>الملف الشخصي</span></button><button class="sidebar-chat-button" id="newChat"><span>✎</span> <span data-i18n="newChat">محادثة جديدة</span></button><button class="sidebar-settings-button" data-page="settings" aria-label="الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
  </aside>
@@ -78,8 +78,8 @@
   </div>
   <div class="work-note"><b data-i18n="workNoteTitle">مساعد عمل، وليس مجرد دردشة</b><p data-i18n="workNote">قلم يستطيع حاليًا فهم ما تكتبه وتجهيز المسودات والخطط. ربط البريد والتقويم وإرسال الرسائل تلقائيًا يحتاج توصيل الخدمات ومنح الصلاحيات، وسيطلب موافقتك قبل أي إرسال.</p></div>
  </section>
- <section class="page content-page" id="historyPage"><div class="page-heading"><div class="eyebrow">Library</div><h1>Library</h1></div><div class="history-tools"><input id="historySearch" type="search" placeholder="Search..."><button id="exportAll" class="subtle-button">Export all</button><button id="clearChats" class="subtle-button" type="button">حذف الكل</button></div><div class="history-list" id="historyList"></div></section>
- <section class="page content-page" id="discoverPage"><div class="page-heading"><div class="eyebrow">Explore</div><h1>Explore</h1><p>Learn something, create an image, or write and edit.</p></div><div class="reference-explore"><button class="reference-explore-item" data-prompt-ar="ساعدني على تعلّم موضوع جديد خطوة بخطوة." data-prompt-en="Help me learn something new step by step."><span>♧</span>Learn something</button><button class="reference-explore-item" data-prompt-ar="ساعدني في إنشاء فكرة لصورة." data-prompt-en="Help me create an image idea."><span>▧</span>Create an image</button><button class="reference-explore-item" data-prompt-ar="ساعدني في كتابة نص أو تحريره." data-prompt-en="Help me write or edit something."><span>✎</span>Write or edit</button></div></section>
+ <section class="page content-page" id="historyPage"><div class="page-heading"><div class="eyebrow">المكتبة</div><h1>المكتبة</h1></div><div class="history-tools"><input id="historySearch" type="search" placeholder="ابحث..."><button id="exportAll" class="subtle-button">Export all</button><button id="clearChats" class="subtle-button" type="button">حذف الكل</button></div><div class="history-list" id="historyList"></div></section>
+ <section class="page content-page" id="discoverPage"><div class="page-heading"><div class="eyebrow">استكشف</div><h1>استكشف</h1><p>تعلّم شيئًا، أنشئ صورة، أو اكتب وحرّر.</p></div><div class="reference-explore"><button class="reference-explore-item" data-prompt-ar="ساعدني على تعلّم موضوع جديد خطوة بخطوة." data-prompt-en="Help me learn something new step by step."><span>♧</span>تعلّم شيئًا</button><button class="reference-explore-item" data-prompt-ar="ساعدني في إنشاء فكرة لصورة." data-prompt-en="Help me create an image idea."><span>▧</span>أنشئ صورة</button><button class="reference-explore-item" data-prompt-ar="ساعدني في كتابة نص أو تحريره." data-prompt-en="Help me write or edit something."><span>✎</span>اكتب أو حرّر</button></div></section>
  <section class="page content-page reference-page" id="settingsPage">
  <div class="settings-reference-content">
   <button class="settings-profile-entry" data-page="profile"><span class="settings-profile-avatar">Q</span><span><b id="settingsProfileName">مساحة العمل</b><small id="settingsProfileEmail">ملف محلي على هذا الجهاز</small></span><span class="setting-chevron">‹</span></button>
@@ -195,7 +195,7 @@
   <form class="composer" id="chatForm" aria-label="اكتب إلى قلم">
    <button class="composer-icon attach-control" id="attachButton" type="button" aria-label="إرفاق ملف" title="إرفاق ملف">＋</button>
    <input type="file" id="fileInput" accept="image/*,.txt,.csv,.json,.md,.pdf,.doc,.docx,.xls,.xlsx" hidden>
-   <textarea id="messageInput" rows="1" placeholder="اسأل Qalam..." aria-label="اكتب طلبك"></textarea>
+   <textarea id="messageInput" rows="1" placeholder="اسأل قلم..." aria-label="اكتب طلبك"></textarea>
    <button class="composer-icon mic-control" id="voiceButton" type="button" aria-label="إدخال صوتي" title="إملاء صوتي"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg></button>
    <button class="voice-mode-button" id="voiceModeButton" type="button" aria-label="محادثة صوتية" aria-pressed="false" title="محادثة صوتية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4m4-8v12m4-15v18m4-14v10m4-7v4"/></svg></button>
    <button class="send-button" type="submit" aria-label="إرسال">↑</button>
