@@ -229,3 +229,39 @@ html,body,.app,.main,.page{background:#080808!important;color:#f5f5f5!important}
  .send-button{width:40px;height:40px;flex-basis:40px}
  .messages{width:calc(100% - 26px);padding:14px 0 22px}
 }
+
+/* Qalam visual refinement: near-black surfaces, crisp white text, restrained ice-blue accent. */
+:root{--qalam-blue:#79b8ff;--qalam-blue-strong:#3985f6}
+.sidebar{background:#101216!important;border-right:1px solid #252a32}
+.main,.topbar,.page,.composer-wrap{background:#080a0e!important}
+.topbar{border-bottom:1px solid #202630!important}
+.reference-link{height:46px;color:#c7cbd2;font-weight:500}
+.reference-link:hover,.reference-link.active{background:#1b222c!important;color:#fff}
+.reference-link.active{box-shadow:inset -2px 0 var(--qalam-blue)!important}
+.reference-icon{color:#aab7c8}
+.sidebar-divider{background:#252b35}
+.sidebar-chat-button{background:var(--qalam-blue-strong)!important;color:#fff}
+.icon-btn{background:#171b22!important;border-color:#2a303a!important;color:#f5f7fa!important}
+.icon-btn:hover{border-color:#5a9eea!important;color:#9bcaff!important}
+.welcome-mark-symbol{filter:brightness(0) invert(1);opacity:1}
+.reference-suggestion{color:#d9dde4;border-radius:12px;transition:background .18s,color .18s}
+.reference-suggestion:hover{background:#151b24;color:#fff}
+.reference-suggestion span:first-child{color:#a9cfff}
+.bubble{background:#171b22!important;border-color:#2a303a!important;color:#f1f3f6!important}
+.message.user .bubble{background:#202a38!important;border-color:#2b3d53!important}
+.message.assistant .bubble h1,.message.assistant .bubble h2,.message.assistant .bubble h3{color:#f5f7fa!important}
+.message.assistant .bubble strong{color:#a9cfff!important}
+.message.assistant .bubble code{background:#242d39!important;color:#c5e0ff!important}
+.composer{background:#171b22!important;border-color:#303844!important}
+.composer:focus-within{border-color:#6aaef5!important;box-shadow:0 0 0 3px #3985f622!important}
+.send-button{background:#f4f7fb!important;color:#080a0e!important}
+.send-button:hover{background:#b9d9ff!important}
+.voice-mode-button{background:#3985f6!important}
+.voice-mode-button:hover{background:#5b9fff!important}
+.history-tools input:focus,.setting-row select:focus{outline:2px solid #3985f655;border-color:#79b8ff!important}
+.reference-explore-item:hover,.history-entry:hover{border-color:#5b9fff!important}
+.toast{background:#171b22!important;border-color:#3985f6!important}
+@media(max-width:740px){
+ .sidebar{background:#101216!important}
+ .topbar{background:#080a0e!important}
+}
