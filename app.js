@@ -97,7 +97,18 @@ const interfaceTranslations={
  "تعلّم شيئًا":["Learn something","Apprendre"],"أنشئ صورة":["Create an image","Créer une image"],"اكتب أو حرّر":["Write or edit","Rédiger ou modifier"],
  "المكتبة":["Library","Bibliothèque"],"استكشف":["Explore","Explorer"],
  "قيد التنفيذ":["In progress","En cours"],"مكتملة":["Completed","Terminée"],"أُضيفت الآن":["Added just now","Ajoutée à l’instant"],
- "مشروع محفوظ على هذا الجهاز":["Project saved on this device","Projet enregistré sur cet appareil"],"دون وقت محدد":["No time set","Aucune heure définie"]
+ "مشروع محفوظ على هذا الجهاز":["Project saved on this device","Projet enregistré sur cet appareil"],"دون وقت محدد":["No time set","Aucune heure définie"],
+ "البريد غير متصل":["Email is not connected","E-mail non connecté"],
+ "لا توجد خدمة بريد مرتبطة. يمكنك إنشاء مسودات محفوظة محليًا، ولن يتم إرسالها.":["No email service is connected. You can create drafts saved locally; nothing will be sent.","Aucun service e-mail n’est connecté. Vous pouvez créer des brouillons enregistrés localement ; aucun message ne sera envoyé."],
+ "مساحة الكتابة":["Compose","Rédaction"],"المسودات المحلية":["Local drafts","Brouillons locaux"],"＋ إنشاء مسودة":["＋ New draft","＋ Nouveau brouillon"],
+ "لا توجد مسودات بعد":["No drafts yet","Aucun brouillon pour le moment."],
+ "أنشئ مسودة لتجهيز رسالة ومراجعتها قبل إرسالها من بريدك لاحقًا.":["Create a draft to prepare and review a message before sending it from your email later.","Créez un brouillon pour préparer et relire un message avant de l’envoyer depuis votre messagerie."],
+ "مسودة محلية":["Local draft","Brouillon local"],"رسالة جديدة":["New message","Nouveau message"],"الموضوع":["Subject","Objet"],
+ "موضوع الرسالة...":["Message subject...","Objet du message..."],"نص الرسالة":["Message body","Corps du message"],"اكتب نص الرسالة...":["Write your message...","Rédigez votre message..."],
+ "حفظ المسودة":["Save draft","Enregistrer le brouillon"],"تُحفظ هذه المسودة على هذا الجهاز فقط. لا يتم إرسال أي بريد.":["This draft is saved only on this device. No email is sent.","Ce brouillon est enregistré uniquement sur cet appareil. Aucun e-mail n’est envoyé."],
+ "مسودة":["Draft","Brouillon"],"لا يوجد نص للرسالة بعد":["No message body yet","Aucun texte pour le moment"],"مسودة محفوظة محليًا":["Draft saved locally","Brouillon enregistré localement"],
+ "العودة إلى المسودات":["Back to drafts","Retour aux brouillons"],
+ "هذا مشروع محفوظ محليًا على هذا الجهاز. إدارة المهام والملفات داخل المشروع غير متاحة بعد.":["This project is saved locally on this device. Project-level task and file management is not available yet.","Ce projet est enregistré localement sur cet appareil. La gestion des tâches et fichiers du projet n’est pas encore disponible."]
 };
 function translateStaticInterface(lang,root=document){
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
