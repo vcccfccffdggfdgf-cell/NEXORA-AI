@@ -780,7 +780,7 @@ $("cancelProfileEdit")?.addEventListener("click",()=>{
 loadLocalPreferences();
 $("profileForm")?.querySelectorAll("input").forEach(input=>input.disabled=true);
 $("profileEditActions").hidden=true;
-["notificationsToggle","memoryToggle","responseStyleSelect"].forEach(id=>$(id)?.addEventListener("change",saveLocalPreferences));
+["memoryToggle","responseStyleSelect"].forEach(id=>$(id)?.addEventListener("change",saveLocalPreferences));
 document.querySelectorAll("[data-settings-action]").forEach(button=>button.addEventListener("click",()=>{
  const action=button.dataset.settingsAction;
  if(action==="instructions"){
