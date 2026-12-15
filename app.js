@@ -484,7 +484,7 @@ $("fileInput").addEventListener("change",async e=>{
  }else if(["txt","csv","json","md"].includes(f.name.split(".").pop().toLowerCase())){
   try{const content=(await f.text()).slice(0,12000);localStorage.setItem("qalam_last_uploaded_text",content);localStorage.setItem("qalam_last_uploaded_name",f.name);$("attachmentLabel").textContent="＋ "+f.name+" · نص جاهز";}
   catch{toast("تعذرت قراءة الملف.");}
- }else{$("attachmentLabel").textContent="＋ "+f.name+" · مرفق";toast("تم إرفاق الملف، لكن تحليل PDF وWord وExcel يحتاج قارئ مستندات.");}
+ }else{attachedFile=null;$("attachmentLabel").textContent="";toast("هذا النوع لا يمكن تحليله داخل المحادثة بعد. أرفق صورة أو ملف TXT أو CSV أو JSON أو MD.");}
  e.target.value="";
 });
 
