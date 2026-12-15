@@ -104,7 +104,7 @@
  });
  $("frontdeskToggle")?.addEventListener("change",event=>{
   const active=event.target.checked;const title=$("receptionStateTitle");const card=document.querySelector(".reception-state-card");
-  if(title)title.textContent=active?"يعمل الآن":"متوقف";card?.classList.toggle("is-paused",!active);localStorage.setItem("qalam_frontdesk_preview",String(active));toast(active?"تم تشغيل وضع المعاينة.":"تم إيقاف وضع المعاينة.");
+  if(title)title.textContent=active?"المعاينة تعمل":"المعاينة متوقفة";card?.classList.toggle("is-paused",!active);localStorage.setItem("qalam_frontdesk_preview",String(active));toast(active?"تم تشغيل وضع المعاينة.":"تم إيقاف وضع المعاينة.");
  });
  document.querySelectorAll(".connected-channel-pills span").forEach(pill=>pill.addEventListener("click",()=>toast("هذه القناة تحتاج ربط مزوّد خارجي ولم يتم تفعيلها بعد.")));
  // Customer conversation is a local demo; messages persist on this device only.
@@ -141,6 +141,7 @@
  if(projectHost){
   let projects=[];try{projects=JSON.parse(localStorage.getItem("qalam_extra_projects_v1")||"[]");}catch{}
   projects.forEach(name=>{
+   projectHost.querySelector(".files-empty-state")?.remove();
    const card=document.createElement("button");card.className="project-reference-card";
    card.innerHTML='<span class="project-icon">◇</span><span><b></b><small>مشروع جديد</small><i><span style="width:0%"></span></i></span><em>0%</em>';
    card.querySelector("b").textContent=name;projectHost.appendChild(card);
