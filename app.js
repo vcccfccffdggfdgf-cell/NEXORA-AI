@@ -81,23 +81,33 @@ function applyLanguage(lang){
 }
 
 let currentPage="home";
-const pageTitles={home:"",schedule:"جدول الأسبوع",files:"الملفات",settings:"الإعدادات",profile:"الملف الشخصي",tasks:"المهام",projects:"المشاريع",reception:"موظف الاستقبال",calls:"المكالمات",messages:"البريد",conversation:"عيادة الأسنان",liveCall:""};
+const pageTitles={home:"",schedule:"جدول الأسبوع",files:"الملفات",profile:"الملف الشخصي",settings:"الإعدادات",reception:"موظف الاستقبال",calls:"المكالمات",messages:"البريد",conversation:"عيادة الأسنان",liveCall:"",tasks:"المهام",projects:"المشاريع",emailSummary:"تلخيص بريد اليوم",history:"السجل",discover:"استكشف",work:"مساحة العمل"};
+const pageBack={schedule:"home",files:"home",profile:"settings",settings:"home",reception:"home",calls:"home",messages:"home",conversation:"messages",liveCall:"calls",tasks:"home",projects:"home",emailSummary:"home",history:"home",discover:"home",work:"home"};
+const leftActions={home:"search",schedule:"edit",files:"upload",profile:"edit",reception:"settings",messages:"compose",conversation:"phone",tasks:"add",projects:"add"};
+const composerPages=["home","schedule","files"];
+function updateTopbar(page){
+ const header=$("appTopbar"),left=$("topSearch"),right=$("menuBtn"),title=$("topbarTitle");
+ const action=leftActions[page]||"";
+ const icons={search:"⌕",edit:"✎",upload:"↑",settings:"☷",compose:"＋",phone:"☎",add:"＋"};
+ if(header)header.hidden=page==="liveCall"||page==="conversation";
+ if(left){left.hidden=!action;left.textContent=icons[action]||"⌕";left.setAttribute("aria-label",({search:"بحث",edit:"تعديل أو إضافة",upload:"رفع ملف",settings:"الإعدادات",compose:"كتابة رسالة",phone:"اتصال",add:"إضافة"})[action]||"");}
+ if(right){right.hidden=false;right.textContent=page==="home"?"☰":"›";right.setAttribute("aria-label",page==="home"?"القائمة":"رجوع");}
+ if(title)title.textContent=pageTitles[page]||"";
+ document.body.dataset.qalamPage=page;
+}
 function setPage(page){
  const target=$(page+"Page");if(!target)return;
  currentPage=page;
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  target.classList.add("active");
  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- const title=$("topbarTitle");if(title)title.textContent=pageTitles[page]||"";
- const menu=$("menuBtn");if(menu){menu.textContent=page==="home"?"☰":"›";menu.setAttribute("aria-label",page==="home"?"القائمة":"رجوع");}
- const search=$("topSearch");if(search)search.textContent=page==="home"?"⌕":"✎";
- const composerPages=["home","schedule","files"];
+ updateTopbar(page);
  $("composerWrap").style.display=composerPages.includes(page)?"flex":"none";
  if(page==="history")renderHistory();
- if(page==="profile"||page==="tasks"||page==="projects"){}
  $("sidebar").classList.remove("open");
  $("overlay").classList.remove("show");
 }
+window.setPage=setPage;
 
 function renderRecent(){
  const host=$("recentList");
@@ -248,10 +258,12 @@ async function sendMessage(text){
  bubble.appendChild(dots); thinking.appendChild(bubble); $("messages").appendChild(thinking);
  $("stopButton").hidden=false;
  try{
-  const history=chat.messages.slice(-16).map(item=>({role:item.role==="assistant"?"model":"user",text:item.text}));
+  const prefs=(()=>{try{return JSON.parse(localStorage.getItem("qalam_preferences")||"{}");}catch{return {};}})();
+  const sourceHistory=prefs.memory===false?chat.messages.slice(-1):chat.messages.slice(-16);
+  const history=sourceHistory.map(item=>({role:item.role==="assistant"?"model":"user",text:item.text}));
   const response=await fetch("/api/chat",{
    method:"POST",headers:{"Content-Type":"application/json",work:"Travail",chat:"Discussion",workEyebrow:"ESPACE DE TRAVAIL",workTitle:"Que souhaitez-vous accomplir ?",workCopy:"Choisissez une tâche ou décrivez votre besoin. Qalam vous aide étape par étape.",shortcuts:"ACTIONS RAPIDES",emailTask:"Gestion des e-mails",emailTaskDesc:"Comprendre et préparer des réponses",supportTask:"Service client",supportTaskDesc:"Comprendre les demandes et répondre",scheduleTask:"Réunions et planning",scheduleTaskDesc:"Organiser le temps et les invitations",docsTask:"Documents et rapports",docsTaskDesc:"Rapports, résumés et documents",projectTask:"Gestion de projet",projectTaskDesc:"Plans, tâches et priorités",analysisTask:"Recherche et analyse",analysisTaskDesc:"Analyser les informations",workNoteTitle:"Un assistant de travail",workNote:"Qalam peut préparer des brouillons et des plans. La connexion aux e-mails et au calendrier nécessite des services et autorisations; votre accord doit être demandé avant tout envoi.",generalGroup:"GÉNÉRAL",workGroup:"ESPACE DE TRAVAIL",privacyGroup:"CONFIDENTIALITÉ ET DONNÉES",darkTheme:"Sombre",open:"Ouvrir",aiConnection:"Connexion IA",aiConnectionDesc:"Gemini via Cloudflare Pages",connected:"Configuré",storageTitle:"Stockage des discussions",storageDesc:"Enregistré dans ce navigateur",localOnly:"Cet appareil",shortcutsDesc:"Tâches prêtes pour le travail et la planification"},signal:controller.signal,
-   body:JSON.stringify({message:full,messages:history,mode:chat.messages[chat.messages.length-1].mode})
+   body:JSON.stringify({message:full,messages:history,mode:chat.messages[chat.messages.length-1].mode,responseStyle:prefs.responseStyle||"balanced",customInstructions:localStorage.getItem("qalam_custom_instructions")||""})
   });
   let data; try{data=await response.json();}catch{throw new Error("The server returned an invalid response.");}
   if(requestId!==activeRequestId)return;
@@ -321,6 +333,19 @@ function toggleVoiceMode(){
  beginVoiceListening();
 }
 
+function enterProfileEdit(){
+ const form=$("profileForm");if(!form)return;
+ form.querySelectorAll("input").forEach(input=>input.disabled=false);
+ $("profileEditActions").hidden=false;
+ $("profileNameInput").focus();
+}
+function addProject(){
+ const name=prompt("اسم المشروع الجديد");if(!name||!name.trim())return;
+ const host=$("projectsPage .extra-page-content");if(!host)return;
+ const card=document.createElement("button");card.className="project-reference-card";
+ card.innerHTML='<span class="project-icon">◇</span><span><b></b><small>مشروع جديد</small><i><span style="width:0%"></span></i></span><em>0%</em>';
+ card.querySelector("b").textContent=name.trim();host.appendChild(card);
+}
 function exportChats(){
  const data=JSON.stringify(chats,null,2);
  const blob=new Blob([data],{type:"application/json"});
@@ -366,7 +391,7 @@ $("messageInput").addEventListener("input",e=>{
 });
 
 $("menuBtn").addEventListener("click",()=>{
- if(currentPage!=="home"){setPage("home");return;}
+ if(currentPage!=="home"){setPage(pageBack[currentPage]||"home");return;}
  $("sidebar").classList.add("open");
  $("overlay").classList.add("show");
 });
@@ -382,9 +407,17 @@ $("overlay").addEventListener("click",()=>{
 });
 
 $("topSearch").addEventListener("click",()=>{
- if(currentPage!=="home"){newChat();return;}
- setPage("history");
- $("historySearch").focus();
+ switch(currentPage){
+  case "home": setPage("history"); $("historySearch")?.focus(); break;
+  case "schedule": $("addScheduleItem")?.click(); break;
+  case "files": $("knowledgeFile")?.click(); break;
+  case "profile": enterProfileEdit(); break;
+  case "reception": setPage("settings"); break;
+  case "messages": $("composeMailButton")?.click(); break;
+  case "conversation": setPage("liveCall"); break;
+  case "tasks": $("newTaskInput")?.focus(); break;
+  case "projects": addProject(); break;
+ }
 });
 
 $("historySearch").addEventListener("input",renderHistory);
@@ -440,6 +473,54 @@ $("stopButton").addEventListener("click",()=>{
  $("stopButton").hidden=true;
  toast(currentLang==="ar"?"تم إيقاف الرد":currentLang==="fr"?"Réponse arrêtée":"Response stopped");
 });
+
+function loadLocalPreferences(){
+ try{
+  const saved=JSON.parse(localStorage.getItem("qalam_preferences")||"{}");
+  if($("notificationsToggle"))$("notificationsToggle").checked=saved.notifications!==false;
+  if($("memoryToggle"))$("memoryToggle").checked=saved.memory!==false;
+  if($("responseStyleSelect"))$("responseStyleSelect").value=saved.responseStyle||"balanced";
+  if($("profileNameInput"))$("profileNameInput").value=localStorage.getItem("qalam_profile_name")||"اسم المستخدم";
+  if($("profileEmailInput"))$("profileEmailInput").value=localStorage.getItem("qalam_profile_email")||"example@mail.com";
+  const name=$("profileNameInput")?.value||"اسم المستخدم",email=$("profileEmailInput")?.value||"example@mail.com";
+  if($("profileDisplayName"))$("profileDisplayName").textContent=name;
+  if($("profileDisplayEmail"))$("profileDisplayEmail").textContent=email;
+  if($("settingsProfileName"))$("settingsProfileName").textContent=name;
+  if($("settingsProfileEmail"))$("settingsProfileEmail").textContent=email;
+ }catch{}
+}
+function saveLocalPreferences(){
+ const data={notifications:$("notificationsToggle")?.checked!==false,memory:$("memoryToggle")?.checked!==false,responseStyle:$("responseStyleSelect")?.value||"balanced"};
+ localStorage.setItem("qalam_preferences",JSON.stringify(data));
+}
+$("profileForm")?.addEventListener("submit",event=>{
+ event.preventDefault();
+ const name=$("profileNameInput").value.trim(),email=$("profileEmailInput").value.trim();
+ if(!name||!email||!email.includes("@")){toast("تحقق من الاسم والبريد الإلكتروني.");return;}
+ localStorage.setItem("qalam_profile_name",name);localStorage.setItem("qalam_profile_email",email);
+ if($("profileDisplayName"))$("profileDisplayName").textContent=name;
+ if($("profileDisplayEmail"))$("profileDisplayEmail").textContent=email;
+ if($("settingsProfileName"))$("settingsProfileName").textContent=name;
+ if($("settingsProfileEmail"))$("settingsProfileEmail").textContent=email;
+ $("profileForm").querySelectorAll("input").forEach(input=>input.disabled=true);
+ $("profileEditActions").hidden=true;toast("حُفظت بيانات العرض على هذا الجهاز.");
+});
+$("cancelProfileEdit")?.addEventListener("click",()=>{
+ loadLocalPreferences();$("profileForm").querySelectorAll("input").forEach(input=>input.disabled=true);$("profileEditActions").hidden=true;
+});
+["notificationsToggle","memoryToggle","responseStyleSelect"].forEach(id=>$(id)?.addEventListener("change",saveLocalPreferences));
+$("upgradePlanButton")?.addEventListener("click",()=>toast("الاشتراكات غير مفعّلة في هذه النسخة."));
+$("profileLogout")?.addEventListener("click",()=>toast("لا توجد جلسة تسجيل دخول فعلية مرتبطة بهذا النموذج."));
+$("settingsLogout")?.addEventListener("click",()=>toast("لا توجد جلسة تسجيل دخول فعلية مرتبطة بهذا النموذج."));
+document.querySelectorAll("[data-settings-action]").forEach(button=>button.addEventListener("click",()=>{
+ const action=button.dataset.settingsAction;
+ if(action==="instructions"){
+  const value=prompt("اكتب التعليمات التي تريد من Qalam اتباعها:");
+  if(value!==null){localStorage.setItem("qalam_custom_instructions",value);toast("حُفظت التعليمات محليًا.");}
+ }else if(action==="connections")toast("ربط البريد والتقويم يحتاج حسابات خدمات خارجية وموافقة المستخدم.");
+ else if(action==="privacy")toast("المحادثات محفوظة في هذا المتصفح. راجع خيار حذف المحادثات في الإعدادات.");
+}));
+loadLocalPreferences();
 
 setPage("home");
 applyLanguage(currentLang);
