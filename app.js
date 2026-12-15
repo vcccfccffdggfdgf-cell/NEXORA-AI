@@ -257,12 +257,16 @@ async function sendMessage(text){
  if(attachedFile)full+="\n["+t("file")+": "+attachedFile+"]";
  const fileText=localStorage.getItem("qalam_last_uploaded_text");
  const fileName=localStorage.getItem("qalam_last_uploaded_name");
+ let includedUploadedText=false;
  if(fileText&&/(ملف|الملف|مستند|المستند|حلل|حلّل|تقرير|document|file|spreadsheet)/i.test(value)){
-  full+="\n\nمحتوى الملف المرفوع ("+(fileName||"")+"):\n"+fileText.slice(0,12000);
+  full+="\n\nمحتوى الملف المرفوع ("+(fileName||"")+"): \n"+fileText.slice(0,12000);
+  includedUploadedText=true;
  }
+ const imageForRequest=attachedImage;
  chat.messages.push({role:"user",text:full,mode:$("modeSelect").value});
  chat.updated=Date.now();sortChatsRecent();
  save(); attachedFile=null; attachedImage=null; $("attachmentLabel").textContent="";
+ if(includedUploadedText){localStorage.removeItem("qalam_last_uploaded_text");localStorage.removeItem("qalam_last_uploaded_name");}
  $("messageInput").value=""; $("messageInput").style.height="auto";
  renderMessages(); renderRecent();
  const thinking=document.createElement("div");
@@ -278,7 +282,7 @@ async function sendMessage(text){
   const history=sourceHistory.map(item=>({role:item.role==="assistant"?"model":"user",text:item.text}));
   const response=await fetch("/api/chat",{
    method:"POST",headers:{"Content-Type":"application/json"},signal:controller.signal,
-   body:JSON.stringify({message:full,messages:history,mode:chat.messages[chat.messages.length-1].mode,responseStyle:prefs.responseStyle||"balanced",customInstructions:localStorage.getItem("qalam_custom_instructions")||"",image:attachedImage})
+   body:JSON.stringify({message:full,messages:history,mode:chat.messages[chat.messages.length-1].mode,responseStyle:prefs.responseStyle||"balanced",customInstructions:localStorage.getItem("qalam_custom_instructions")||"",image:imageForRequest})
   });
   let data; try{data=await response.json();}catch{throw new Error("The server returned an invalid response.");}
   if(requestId!==activeRequestId)return;
@@ -454,7 +458,7 @@ $("topSearch").addEventListener("click",()=>{
 $("historySearch").addEventListener("input",renderHistory);
 $("exportAll").addEventListener("click",exportChats);
 
-$("clearChats").addEventListener("click",()=>{
+$("clearChats")?.addEventListener("click",()=>{
  if(confirm(t("confirmClear"))){
   chats=[];
   activeId=null;
