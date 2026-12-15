@@ -88,7 +88,16 @@ const interfaceTranslations={
  "إضافة مشروع":["Add project","Ajouter un projet"],"اسم المشروع الجديد...":["New project name...","Nom du nouveau projet..."],
  "عنوان الموعد...":["Appointment title...","Titre du rendez-vous..."],"التاريخ أو الوقت (اختياري)":["Date or time (optional)","Date ou heure (facultatif)"],
  "لا توجد مواعيد بعد":["No appointments yet","Aucun rendez-vous pour le moment."],
- "أضف موعدك الأول من الحقول أعلاه.":["Add your first appointment above.","Ajoutez votre premier rendez-vous ci-dessus."]
+ "أضف موعدك الأول من الحقول أعلاه.":["Add your first appointment above.","Ajoutez votre premier rendez-vous ci-dessus."],
+ "الملف الشخصي":["Workspace profile","Profil de l’espace de travail"],"محادثة جديدة":["New chat","Nouvelle discussion"],
+ "سجل المحادثات":["Conversation history","Historique des discussions"],
+ "ابحث في المحادثات...":["Search conversations...","Rechercher des discussions..."],"ابحث...":["Search...","Rechercher..."],
+ "ابحث في البريد...":["Search email...","Rechercher dans les e-mails..."],"اكتب مهمة جديدة...":["Add a task...","Ajouter une tâche..."],
+ "اكتب ما تريد صياغته...":["Write what you need...","Décrivez votre besoin..."],"اسأل Qalam...":["Ask Qalam...","Demander à Qalam..."],
+ "تعلّم شيئًا":["Learn something","Apprendre"],"أنشئ صورة":["Create an image","Créer une image"],"اكتب أو حرّر":["Write or edit","Rédiger ou modifier"],
+ "المكتبة":["Library","Bibliothèque"],"استكشف":["Explore","Explorer"],
+ "قيد التنفيذ":["In progress","En cours"],"مكتملة":["Completed","Terminée"],"أُضيفت الآن":["Added just now","Ajoutée à l’instant"],
+ "مشروع محفوظ على هذا الجهاز":["Project saved on this device","Projet enregistré sur cet appareil"],"دون وقت محدد":["No time set","Aucune heure définie"]
 };
 function translateStaticInterface(lang,root=document){
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
@@ -112,6 +121,7 @@ function translateStaticInterface(lang,root=document){
   });
  });
 }
+window.translateStaticInterface=translateStaticInterface;
 
 const translations={
 en:{newChat:"New chat",workspace:"WORKSPACE",home:"Home",history:"History",discover:"Discover",settings:"Settings",recent:"RECENT CONVERSATIONS",personalWorkspace:"Personal workspace",tagline:"Intelligence, refined.",workspaceTitle:"AI WORKSPACE",eyebrow:"A CLEARER WAY TO THINK",greeting:"",welcomeCopy:"",learn:"Learn",learnDesc:"Understand something new",create:"Create",createDesc:"Turn ideas into a plan",code:"Code",codeDesc:"Build and solve problems",plan:"Plan",planDesc:"Bring structure to your day",historyTitle:"Conversation history",historyCopy:"Your previous conversations, saved on this device.",searchConversations:"Search conversations...",exportAll:"Export all",discoverTitle:"Explore possibilities",discoverCopy:"Choose a starting point for your next task.",research:"Research & learn",researchDesc:"Break down topics and explore ideas",brainstorm:"Brainstorm",brainstormDesc:"Generate and shape new concepts",programming:"Programming",programmingDesc:"Understand, write and debug code",writing:"Writing",writingDesc:"Draft, rewrite and improve text",inspiredBy:"Inspired by modern AI workspaces",inspiredCopy:"Qalam brings together a clean chat experience, saved conversations, writing and coding shortcuts, and a focused workspace. Work integrations such as email and calendar require a separate connection and explicit permissions.",preferences:"PREFERENCES",settingsTitle:"Settings",settingsCopy:"Configure your Qalam workspace.",language:"Language",languageDesc:"Change the interface language.",appearance:"Appearance",appearanceDesc:"A minimal black interface.",blackTheme:"Black / White",privacy:"Conversation storage",privacyDesc:"Conversations stay in this browser on this device.",localStorage:"Local",aiProvider:"AI connection",aiProviderDesc:"Gemini AI is connected through Cloudflare Pages.",notConnected:"Gemini connection",clearChats:"Delete all conversations",generalMode:"General",creativeMode:"Creative",reasoningMode:"Reasoning",codingMode:"Coding",messagePlaceholder:"Write what you need...",disclaimer:"Qalam may make mistakes. Verify important information.",noChats:"No conversations yet.",noResults:"No matching conversations.",saved:"Saved on this device.",attachUnsupported:"File selected. File reading is not enabled yet.",voiceUnsupported:"Voice input is not supported by this browser.",voiceListening:"Listening… speak now.",confirmClear:"Delete all saved conversations from this browser?",deleted:"All conversations deleted.",exported:"Conversation export prepared.",searchHint:"Search your conversations.",aiNotice:"Connecting to Gemini...",file:"File",thinking:"Qalam is preparing your text…",work:"Work",chat:"Chat",workEyebrow:"WORK HUB",workTitle:"What would you like to get done?",workCopy:"Choose a task or describe what you need. Qalam helps prepare the work step by step.",shortcuts:"QUICK ACTIONS",emailTask:"Email management",emailTaskDesc:"Understand messages and draft replies",supportTask:"Customer support",supportTaskDesc:"Understand requests and prepare responses",scheduleTask:"Meetings & scheduling",scheduleTaskDesc:"Organize time and prepare invitations",docsTask:"Documents & reports",docsTaskDesc:"Reports, summaries and documents",projectTask:"Project management",projectTaskDesc:"Plans, tasks and priorities",analysisTask:"Research & analysis",analysisTaskDesc:"Analyze information and support decisions",workNoteTitle:"A work assistant, not just a chat",workNote:"Qalam can currently understand what you provide and prepare drafts and plans. Email, calendar and automatic sending require connected services and permissions; your approval should be requested before anything is sent.",generalGroup:"GENERAL",workGroup:"WORKSPACE",privacyGroup:"PRIVACY & DATA",darkTheme:"Dark",open:"Open",aiConnection:"AI connection",aiConnectionDesc:"Gemini through Cloudflare Pages",connected:"Configured",storageTitle:"Conversation storage",storageDesc:"Saved locally in this browser",localOnly:"This device",shortcutsDesc:"Ready-made work and planning tasks"},
@@ -508,7 +518,7 @@ document.querySelectorAll("[data-page]").forEach(b=>{
 document.addEventListener("click",e=>{const target=e.target.closest("[data-open-page]");if(target){e.preventDefault();setPage(target.dataset.openPage);}});
 
 
-document.querySelectorAll("[data-work-prompt]").forEach(b=>b.addEventListener("click",()=>{setPage("home");sendMessage(b.dataset.workPrompt);}));
+document.querySelectorAll("[data-work-prompt]").forEach(b=>b.addEventListener("click",()=>{const key="workPrompt"+currentLang[0].toUpperCase()+currentLang.slice(1);setPage("home");sendMessage(b.dataset[key]||b.dataset.workPrompt);}));
 document.querySelectorAll("[data-go-work]").forEach(b=>b.addEventListener("click",()=>setPage("work")));
 
 document.querySelectorAll("[data-prompt-en], [data-prompt-ar]").forEach(b=>{
