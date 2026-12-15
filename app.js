@@ -348,6 +348,19 @@ function toggleVoiceMode(){
  beginVoiceListening();
 }
 
+function renderUploadedFiles(){
+ const host=$("uploadedFileList"),empty=$("filesEmptyState");if(!host)return;
+ let items=[];try{items=JSON.parse(localStorage.getItem("qalam_uploaded_files")||"[]");}catch{}
+ host.innerHTML="";
+ items.forEach(item=>{
+  const row=document.createElement("button");row.type="button";row.className="reference-file-row";
+  row.innerHTML="<span class='file-preview-pill'>معاينة</span><span class='file-row-copy'><b></b><small></small></span><span class='reference-file-icon'>▤</span>";
+  row.querySelector("b").textContent=item.name;row.querySelector("small").textContent=item.type+" · "+item.size;
+  row.dataset.fileName=item.name;row.dataset.fileSummary=item.summary;host.appendChild(row);
+ });
+ if(empty)empty.hidden=items.length>0;
+}
+window.renderUploadedFiles=renderUploadedFiles;
 function enterProfileEdit(){
  const form=$("profileForm");if(!form)return;
  form.querySelectorAll("input").forEach(input=>input.disabled=false);
@@ -543,6 +556,7 @@ document.querySelectorAll("[data-settings-action]").forEach(button=>button.addEv
  else if(action==="privacy")toast("المحادثات محفوظة في هذا المتصفح. راجع خيار حذف المحادثات في الإعدادات.");
 }));
 loadLocalPreferences();
+renderUploadedFiles();
 $("stopButton").style.display="none";
 
 setPage("home");
