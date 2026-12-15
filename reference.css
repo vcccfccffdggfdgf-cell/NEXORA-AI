@@ -995,3 +995,108 @@ html[dir="rtl"] .draft-modal-actions{justify-content:flex-start}
 .composer textarea{order:1!important}
 #chatForm .send-button{order:2!important}
 #stopButton{order:2!important}
+
+
+/* Structural correction: use a real three-column composer grid, not conflicting flex orders. */
+#chatForm.composer{
+  display:grid!important;
+  grid-template-columns:40px minmax(0,1fr) 40px!important;
+  grid-template-areas:"attach entry send";
+  align-items:center!important;
+  justify-items:stretch;
+  flex-wrap:initial!important;
+  gap:8px!important;
+  min-height:62px!important;
+  height:auto!important;
+  padding:7px 9px!important;
+  direction:ltr!important;
+}
+#chatForm #attachButton{
+  grid-area:attach!important;
+  order:initial!important;
+  justify-self:center;
+  margin:0!important;
+  width:38px!important;height:38px!important;
+  min-width:38px;flex:none!important;
+}
+#chatForm #messageInput{
+  grid-area:entry!important;
+  order:initial!important;
+  width:100%!important;min-width:0!important;
+  min-height:40px!important;max-height:132px!important;
+  flex:none!important;
+  margin:0!important;padding:7px 5px!important;
+  border:0!important;outline:0!important;
+  background:transparent!important;box-shadow:none!important;
+  resize:none!important;align-self:center;
+  line-height:1.65!important;
+}
+#chatForm .send-button,#chatForm #stopButton{
+  grid-area:send!important;
+  order:initial!important;
+  justify-self:center;
+  width:38px!important;height:38px!important;
+  min-width:38px;flex:none!important;
+  margin:0!important;border-radius:50%!important;
+}
+#chatForm .send-button{font-size:21px!important}
+#chatForm #stopButton{font-size:13px!important}
+#chatForm .send-button[hidden],#chatForm #stopButton[hidden]{display:none!important}
+#topSettingsButton svg,.sidebar-settings-button svg{
+  display:block;width:21px;height:21px;fill:none;stroke:currentColor;
+  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+}
+.settings-reference-content{padding:5px 0 22px}
+.reference-section-caption{
+  margin:21px 4px 9px!important;
+  color:#a9b7ce!important;font-size:12px!important;font-weight:600;
+}
+.settings-reference-card{
+  display:flex;flex-direction:column;
+  padding:0 12px!important;
+  border:1px solid #2a3c5a!important;
+  border-radius:14px!important;
+  background:#14223a!important;
+  overflow:hidden;
+}
+.settings-reference-row{
+  width:100%;min-height:56px!important;
+  display:flex;align-items:center;gap:12px!important;
+  padding:9px 2px!important;
+  border-bottom:1px solid #263751!important;
+  color:#edf2fa!important;
+  text-align:right;direction:rtl;
+}
+.settings-reference-row:last-child{border-bottom:0!important}
+.settings-row-icon{
+  width:24px!important;height:24px!important;flex:0 0 24px!important;
+  display:grid!important;place-items:center!important;color:#d9c18a!important;
+}
+.settings-row-icon svg{
+  width:19px!important;height:19px!important;display:block!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.settings-reference-row b{flex:1;min-width:0;font-size:13px!important;font-weight:500}
+.settings-reference-row select{
+  flex:0 1 auto;min-width:92px!important;max-width:42%!important;
+  min-height:36px;padding:0 7px!important;border:1px solid #344766!important;
+  border-radius:8px;background:#1b2d49!important;color:#f0f3f8!important;
+  font-size:12px!important;text-align:center;
+}
+.settings-value{margin-inline-start:auto;color:#aebbd0!important;font-size:12px!important}
+.settings-spacer{flex:1}
+.settings-action-row{cursor:pointer}
+.settings-action-row .setting-chevron{font-size:0!important;width:18px;height:18px;margin-inline-start:auto;position:relative}
+.settings-action-row .setting-chevron:before{
+ content:"";position:absolute;top:5px;right:6px;width:7px;height:7px;
+ border-top:1.7px solid #aebbd0;border-right:1.7px solid #aebbd0;transform:rotate(45deg);
+}
+.reference-switch{width:42px!important;height:24px!important;flex:0 0 42px!important}
+@media(max-width:600px){
+ #chatForm.composer{grid-template-columns:36px minmax(0,1fr) 37px!important;gap:6px!important;min-height:56px!important;padding:6px 7px!important}
+ #chatForm #attachButton{width:34px!important;height:34px!important;min-width:34px}
+ #chatForm .send-button,#chatForm #stopButton{width:36px!important;height:36px!important;min-width:36px}
+ .settings-reference-content{padding-inline:1px}
+ .settings-reference-row{min-height:54px!important}
+}
