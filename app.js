@@ -211,6 +211,7 @@ const interfaceTranslations={
  "Qalam يكتب الرد…":["Qalam is typing a reply…","Qalam rédige une réponse…"],
 
 
+ "هذا النوع لا يمكن تحليله داخل المحادثة بعد. أرفق صورة أو ملف TXT أو CSV أو JSON أو MD.":["This file type cannot be analyzed in chat yet. Attach an image or a TXT, CSV, JSON, or MD file.","Ce type de fichier ne peut pas encore être analysé dans la conversation. Joignez une image ou un fichier TXT, CSV, JSON ou MD."]
 };
 function translateStaticInterface(lang,root=document){
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
