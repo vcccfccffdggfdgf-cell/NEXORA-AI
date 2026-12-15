@@ -192,6 +192,19 @@ const interfaceTranslations={
  " — مفعّل في المعاينة":[" — enabled in preview"," — activé dans l’aperçu"]," — غير مفعّل":[" — disabled"," — désactivé"],
  "Export all":["Export all","Tout exporter"],"Search conversations":["Search conversations","Rechercher des discussions..."],"Mode":["Mode","Mode"],
  "Fast":["Fast","Rapide"],"Deep":["Deep","Approfondi"],"Balanced":["Balanced","Équilibré"]
+,
+ "الرئيسية":["Home","Accueil"],"السجل":["History","Historique"],"المحادثات الأخيرة":["Recent conversations","Discussions récentes"],
+ "مساحة العمل الشخصية":["Personal workspace","Espace de travail personnel"],"ذكاء، بأسلوب متقن.":["Intelligence, refined.","L’intelligence, avec précision."],
+ "مساحة الذكاء الاصطناعي":["AI workspace","Espace IA"],"طريقة أوضح للتفكير":["A clearer way to think","Une façon plus claire de penser"],
+ "تعديل أو إضافة":["Edit or add","Modifier ou ajouter"],"كتابة رسالة":["Compose a message","Rédiger un message"],"اتصال":["Call","Appeler"],"إضافة":["Add","Ajouter"],
+ " · نص جاهز":[" · Text ready"," · Texte prêt"]," · سجل محلي فقط":[" · Local record only"," · Dossier local uniquement"],
+ "المريض":["Patient","Patient"],"Qalam يكتب الرد…":["Qalam is writing a reply…","Qalam rédige une réponse…"],
+ "لا توجد رسائل بعد. اكتب رسالة اختبار لتجربة رد Qalam.":["No messages yet. Write a test message to try Qalam.","Aucun message pour le moment. Écrivez un message test pour essayer Qalam."],
+ "مشروع محفوظ على هذا الجهاز":["Project saved on this device","Projet enregistré sur cet appareil"],
+ "لا توجد مهام مفتوحة":["No open tasks","Aucune tâche en cours"],
+ "أضف مهمة جديدة لتظهر هنا.":["Add a task to see it here.","Ajoutez une tâche pour l’afficher ici."],
+ "مهمة":["Task","Tâche"],"قيد التنفيذ":["In progress","En cours"],
+ "ملف":["File","Fichier"],"إلى القائمة.":["to the list.","à la liste."]
 
 };
 function translateStaticInterface(lang,root=document){
