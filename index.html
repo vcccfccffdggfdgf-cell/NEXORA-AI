@@ -23,11 +23,12 @@
  <div class="sidebar-divider"></div>
  <div class="recent-title" data-i18n="recent">Recents</div>
  <label class="sidebar-search-field" id="sidebarSearchField"><input id="sidebarSearch" type="search" placeholder="Search conversations..." aria-label="Search conversations"></label>
- <div class="recent-list" id="recentList"></div>
+ <div class="recent-list" id="recentList"></div><div class="sidebar-history-shortcuts"><div class="recent-title">الأخيرة</div>
+ <button data-page="emailSummary">تلخيص بريد اليوم</button><button data-page="projects">خطة مشروع التطبيق</button><button data-page="schedule">جدول مواعيد الأسبوع</button><button data-page="files">تحليل ملف المبيعات</button></div>
  <div class="sidebar-bottom"><button class="sidebar-chat-button" id="newChat"><span>＋</span> <span data-i18n="newChat">محادثة جديدة</span></button><button class="sidebar-settings-button" data-page="settings" aria-label="الإعدادات">☷</button></div>
  </aside>
 <main class="main">
- <header class="topbar"><div class="topbar-start"><button class="icon-btn" id="topSearch" aria-label="بحث" title="بحث">⌕</button></div><div class="topbar-title" id="topbarTitle"></div><div class="top-actions"><button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button></div><button class="icon-btn voice-top-button" type="button" aria-label="محادثة صوتية" id="topVoiceButton" hidden>◌</button></header>
+ <header class="topbar" id="appTopbar"><div class="topbar-start"><button class="icon-btn" id="topSearch" aria-label="بحث" title="بحث">⌕</button></div><div class="topbar-title" id="topbarTitle"></div><div class="top-actions"><button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button></div></header>
  <section class="page active" id="homePage">
   <div class="welcome" id="welcome">
    <div class="welcome-center">
@@ -59,107 +60,133 @@
  </section>
  <section class="page content-page" id="historyPage"><div class="page-heading"><div class="eyebrow">Library</div><h1>Library</h1></div><div class="history-tools"><input id="historySearch" type="search" placeholder="Search..."><button id="exportAll" class="subtle-button">Export all</button></div><div class="history-list" id="historyList"></div></section>
  <section class="page content-page" id="discoverPage"><div class="page-heading"><div class="eyebrow">Explore</div><h1>Explore</h1><p>Learn something, create an image, or write and edit.</p></div><div class="reference-explore"><button class="reference-explore-item" data-prompt-ar="ساعدني على تعلّم موضوع جديد خطوة بخطوة." data-prompt-en="Help me learn something new step by step."><span>♧</span>Learn something</button><button class="reference-explore-item" data-prompt-ar="ساعدني في إنشاء فكرة لصورة." data-prompt-en="Help me create an image idea."><span>▧</span>Create an image</button><button class="reference-explore-item" data-prompt-ar="ساعدني في كتابة نص أو تحريره." data-prompt-en="Help me write or edit something."><span>✎</span>Write or edit</button></div></section>
- <section class="page content-page" id="settingsPage">
-  <div class="page-heading"><div class="eyebrow" data-i18n="preferences">التفضيلات</div><h1 data-i18n="settingsTitle">الإعدادات</h1><p data-i18n="settingsCopy">إدارة مساحة عمل قلم.</p></div>
-  <div class="settings-groups">
-   <div class="settings-group"><div class="settings-group-title" data-i18n="generalGroup">عام</div><div class="setting-row"><div><b data-i18n="language">اللغة</b><small data-i18n="languageDesc">لغة واجهة التطبيق</small></div><select id="languageSelect"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></div><div class="setting-row"><div><b data-i18n="appearance">المظهر</b><small data-i18n="appearanceDesc">أسود مع أبيض وأزرق هادئ</small></div><span class="setting-value" data-i18n="darkTheme">داكن</span></div></div>
-   <div class="settings-group"><div class="settings-group-title" data-i18n="workGroup">مساحة العمل</div><div class="setting-row"><div><b data-i18n="shortcuts">الاختصارات</b><small data-i18n="shortcutsDesc">مهام جاهزة للبريد والعمل والتخطيط</small></div><button class="setting-action" type="button" data-go-work="1" data-i18n="open">فتح</button></div><div class="setting-row"><div><b data-i18n="aiConnection">اتصال الذكاء الاصطناعي</b><small data-i18n="aiConnectionDesc">Gemini عبر Cloudflare Pages</small></div><span class="setting-value" data-i18n="connected">متصل بالكود</span></div></div>
-   <div class="settings-group"><div class="settings-group-title" data-i18n="privacyGroup">الخصوصية والبيانات</div><div class="setting-row"><div><b data-i18n="storageTitle">حفظ المحادثات</b><small data-i18n="storageDesc">محفوظة محليًا في هذا المتصفح</small></div><span class="setting-value" data-i18n="localOnly">على هذا الجهاز</span></div><button class="danger-button" id="clearChats" data-i18n="clearChats">حذف جميع المحادثات</button></div>
+ <section class="page content-page reference-page" id="settingsPage">
+ <div class="settings-reference-content">
+  <button class="settings-profile-entry" data-page="profile"><span class="settings-profile-avatar">♙</span><span><b id="settingsProfileName">اسم المستخدم</b><small id="settingsProfileEmail">example@mail.com</small></span><span class="setting-chevron">‹</span></button>
+  <div class="reference-section-caption">عام</div>
+  <div class="settings-reference-card">
+   <label class="settings-reference-row"><span class="settings-row-icon">◎</span><b>اللغة</b><select id="languageSelect"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></label>
+   <div class="settings-reference-row"><span class="settings-row-icon">☾</span><b>المظهر</b><span class="settings-value">داكن</span></div>
+   <label class="settings-reference-row"><span class="settings-row-icon">♧</span><b>الإشعارات</b><span class="settings-spacer"></span><input class="reference-switch" type="checkbox" id="notificationsToggle" checked></label>
   </div>
- <button class="profile-entry" data-page="profile"><span class="profile-entry-avatar">♙</span><span><b>اسم المستخدم</b><small>example@mail.com</small></span><span class="profile-entry-arrow">‹</span></button>
+  <div class="reference-section-caption">الذكاء الاصطناعي</div>
+  <div class="settings-reference-card">
+   <label class="settings-reference-row"><span class="settings-row-icon">☷</span><b>أسلوب الردود</b><select id="responseStyleSelect"><option value="balanced">متوازن</option><option value="professional">احترافي</option><option value="detailed">مفصل</option></select></label>
+   <button class="settings-reference-row settings-action-row" data-settings-action="instructions"><span class="settings-row-icon">✎</span><b>التعليمات المخصصة</b><span class="setting-chevron">‹</span></button>
+   <label class="settings-reference-row"><span class="settings-row-icon">▣</span><b>الذاكرة</b><span class="settings-spacer"></span><input class="reference-switch" type="checkbox" id="memoryToggle" checked></label>
+  </div>
+  <div class="reference-section-caption">الأمان</div>
+  <div class="settings-reference-card">
+   <button class="settings-reference-row settings-action-row" data-settings-action="connections"><span class="settings-row-icon">↗</span><b>الحسابات المرتبطة</b><span class="setting-chevron">‹</span></button>
+   <button class="settings-reference-row settings-action-row" data-settings-action="privacy"><span class="settings-row-icon">⬡</span><b>الخصوصية والبيانات</b><span class="setting-chevron">‹</span></button>
+  </div>
+  <button class="logout-button" id="settingsLogout">↪ تسجيل الخروج</button>
+  <p class="settings-footnote">هذه إعدادات نسخة المعاينة وتحفظ على هذا الجهاز.</p>
+ </div>
 </section>
  
- <section class="page content-page business-page" id="tasksPage">
-  <div class="page-heading"><h1>المهام</h1><p>قائمة المهام ومتابعة حالة التنفيذ.</p></div>
-  <div class="section-caption">قائمة المهام</div>
-  <div class="record-list">
-   <div class="record-row"><span class="record-icon">✓</span><div><b>مراجعة طلبات العملاء</b><small>اليوم · أولوية مرتفعة</small></div><span class="record-state pending">قيد التنفيذ</span></div>
-   <div class="record-row"><span class="record-icon">✓</span><div><b>إعداد تقرير الأسبوع</b><small>غدًا · أولوية متوسطة</small></div><span class="record-state pending">لم تبدأ</span></div>
-   <div class="record-row"><span class="record-icon">✓</span><div><b>تحديث معلومات الخدمات</b><small>هذا الأسبوع</small></div><span class="record-state done">مكتملة</span></div>
+ <section class="page content-page reference-page" id="tasksPage">
+ <div class="extra-page-content"><div class="reference-section-caption">المهام الحالية</div>
+  <form class="add-item-form" id="newTaskForm"><input id="newTaskInput" type="text" maxlength="90" placeholder="اكتب مهمة جديدة..." required><button type="submit">＋</button></form>
+  <div class="reference-file-list task-list" id="taskList">
+   <label class="task-reference-row"><input type="checkbox"><span><b>مراجعة طلبات العملاء</b><small>اليوم · أولوية مرتفعة</small></span><em>قيد التنفيذ</em></label>
+   <label class="task-reference-row"><input type="checkbox"><span><b>إعداد تقرير الأسبوع</b><small>غدًا · أولوية متوسطة</small></span><em>لم تبدأ</em></label>
+   <label class="task-reference-row"><input type="checkbox" checked><span><b>تحديث معلومات الخدمات</b><small>هذا الأسبوع</small></span><em>مكتملة</em></label>
+  </div></div>
+</section>
+ <section class="page content-page reference-page" id="projectsPage"><div class="extra-page-content">
+ <div class="reference-section-caption">المشاريع النشطة</div>
+ <button class="project-reference-card"><span class="project-icon">◇</span><span><b>تشغيل موظف الاستقبال الذكي</b><small>إعداد القنوات وقواعد الرد</small><i><span style="width:68%"></span></i></span><em>68%</em></button>
+ <button class="project-reference-card"><span class="project-icon">◇</span><span><b>تطوير تجربة العملاء</b><small>تحسين المحادثات والمتابعة</small><i><span style="width:42%"></span></i></span><em>42%</em></button>
+ <button class="project-reference-card"><span class="project-icon">◇</span><span><b>تنظيم الملفات والتقارير</b><small>أرشفة المستندات المهمة</small><i><span style="width:25%"></span></i></span><em>25%</em></button>
+ </div></section>
+ <section class="page content-page reference-page" id="profilePage">
+ <div class="profile-content">
+  <div class="profile-hero"><div class="profile-avatar">♙</div><h2 id="profileDisplayName">اسم المستخدم</h2><p id="profileDisplayEmail">example@mail.com</p><div class="profile-plan"><span>الخطة المجانية</span><button type="button" id="upgradePlanButton">ترقية</button></div></div>
+  <div class="reference-section-caption">معلومات الحساب</div>
+  <form class="profile-info-card" id="profileForm">
+   <label class="profile-info-row"><span>♙</span><b>الاسم</b><input id="profileNameInput" value="اسم المستخدم" maxlength="50" disabled><span class="profile-row-chevron">‹</span></label>
+   <label class="profile-info-row"><span>✉</span><b>البريد الإلكتروني</b><input id="profileEmailInput" value="example@mail.com" maxlength="100" disabled><span class="profile-row-chevron">‹</span></label>
+   <div class="profile-info-row"><span>♙</span><b>كلمة المرور</b><span class="profile-static-value">••••••••</span><span class="profile-row-chevron">‹</span></div>
+   <div class="profile-edit-actions" id="profileEditActions" hidden><button type="submit" class="gold-pill">حفظ التعديلات</button><button type="button" class="ghost-pill" id="cancelProfileEdit">إلغاء</button></div>
+  </form>
+  <div class="reference-section-caption">الحسابات المرتبطة</div>
+  <div class="profile-linked-card"><div class="profile-linked-row"><span>البريد</span><b class="connection-state">غير متصل</b></div><div class="profile-linked-row"><span>التقويم</span><b class="connection-state">غير متصل</b></div></div>
+  <button class="logout-button" id="profileLogout">↪ تسجيل الخروج</button>
+ </div>
+</section>
+ <section class="page content-page reference-page" id="receptionPage"><div class="reception-reference-content">
+ <div class="reception-state-card"><div><b id="receptionStateTitle">يعمل الآن</b><small>يرد على رسائل ومكالمات العملاء التجريبية</small></div><label class="reference-switch-wrap"><input type="checkbox" id="frontdeskToggle" checked><span></span></label><span class="state-dot"></span></div>
+ <div class="reception-stats-card"><small>اليوم</small><div class="reception-stat-title"><b>رسائل وصلت</b><strong>٢٨</strong></div><div class="reception-progress"><span></span></div><div class="reception-stat-foot"><span>٢٤ رد تلقائي</span><b>٤ تحتاج قرارك</b></div></div>
+ <button class="reception-alert" data-open-page="messages"><span>⚠</span><b>رسالة تحتاج قرارك</b><i>‹</i></button>
+ <div class="reference-section-caption">القنوات المتصلة</div><div class="connected-channel-pills"><span>● المكالمات</span><span>● الرسائل</span><span>● واتساب</span><span>● البريد</span></div>
+ <div class="reference-section-caption">آخر ما أنجزه Qalam</div>
+ <div class="reception-activity-card">
+  <button data-open-page="schedule"><span class="activity-icon">▦</span><span><b>حجز موعد الأربعاء ٤:٠٠ م</b><small>أرسل تأكيدًا للعميل</small></span></button>
+  <button data-open-page="calls"><span class="activity-icon">☎</span><span><b>اتصل بعميل لتأكيد موعده</b><small>ملخص المكالمة جاهز</small></span></button>
+  <button data-open-page="messages"><span class="activity-icon">▤</span><span><b>ردّ على سؤال عن الأسعار</b><small>تلقائيًا</small></span></button>
+ </div><p class="prototype-note">هذه شاشة معاينة. لا توجد مكالمات أو رسائل خارجية فعلية قبل ربط مزوّد الخدمة.</p>
+ </div></section>
+ <section class="page content-page reference-page" id="callsPage"><div class="calls-reference-content">
+ <div class="call-primary-card"><div class="call-primary-heading"><span class="call-primary-avatar">☎</span><span><b>اتصال Qalam بعميل</b><small>تأكيد موعد الأربعاء ٤:٠٠ م</small></span><em>مكتملة</em></div>
+  <div class="call-waveform" aria-label="تمثيل بصري للصوت"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+ <div class="call-summary-card"><small>ملخص Qalam</small><ul><li>أكد حضور الموعد</li><li>طلب منه الحضور قبل الموعد بعشر دقائق</li><li>لا يحتاج أي إجراء منك</li></ul></div>
+ <div class="call-transcript-card"><small>جزء من المكالمة</small><p><b>Qalam:</b> السلام عليكم، معك المساعد الذكي لعيادة الأسنان. أتصل لتأكيد موعدك يوم الأربعاء الساعة ٤:٠٠ م.</p><p><b>العميل:</b> أكيد، سأكون موجودًا.</p></div>
+ <div class="reference-section-caption">مكالمات مجدولة</div><div class="reference-file-list">
+  <button class="reference-call-row" data-open-page="liveCall"><span class="call-row-icon">☎</span><span><b>تذكير بموعد الأربعاء</b><small>الثلاثاء · ٤:٠٠ م</small></span><em>›</em></button>
+  <button class="reference-call-row" data-open-page="liveCall"><span class="call-row-icon">☎</span><span><b>تأكيد موعد الخميس</b><small>الأربعاء · ١٠:٠٠ ص</small></span><em>›</em></button>
+ </div></div></section>
+ <section class="page content-page reference-page" id="messagesPage"><div class="mail-reference-content">
+ <div class="mail-toolbar"><input type="search" id="inboxSearch" placeholder="ابحث في البريد..."><button id="composeMailButton" type="button">＋</button></div>
+ <div class="mail-filter-row"><button class="selected" data-mail-filter="all">الكل</button><button data-mail-filter="unread">غير مقروء</button><button data-mail-filter="important">مهم</button></div>
+ <div class="reference-file-list" id="mailList">
+  <button class="mail-reference-row" data-mail-title="اجتماع الفريق" data-mail-from="مدير الفريق" data-mail-body="مرحبًا، نذكّركم باجتماع الفريق يوم الخميس الساعة 10:00 صباحًا. يرجى تجهيز نقاط التحديث قبل الاجتماع."><span class="mail-avatar">م</span><span><b>اجتماع الفريق</b><small>مدير الفريق · يرجى تجهيز نقاط التحديث قبل الاجتماع</small></span><time>10:30</time></button>
+  <button class="mail-reference-row" data-mail-title="تقرير المبيعات" data-mail-from="قسم المبيعات" data-mail-body="تم إرفاق تقرير المبيعات الأسبوعي للمراجعة. يرجى مراجعة النتائج والملاحظات قبل نهاية الأسبوع."><span class="mail-avatar">م</span><span><b>تقرير المبيعات</b><small>قسم المبيعات · التقرير الأسبوعي للمراجعة</small></span><time>أمس</time></button>
+  <button class="mail-reference-row" data-mail-title="تأكيد موعد العميل" data-mail-from="خدمة العملاء" data-mail-body="تم تأكيد الموعد مع العميل. التفاصيل موجودة في جدول المواعيد."><span class="mail-avatar">خ</span><span><b>تأكيد موعد العميل</b><small>خدمة العملاء · تم تأكيد الموعد</small></span><time>أمس</time></button>
+ </div></div></section>
+ <section class="page content-page reference-page" id="schedulePage">
+ <div class="schedule-conversation">
+  <div class="schedule-user-message">رتّب لي مواعيد الأسبوع وذكّرني باجتماع الخميس</div>
+  <div class="assistant-ident"><span>Qalam</span><img src="mark.svg" alt=""></div>
+  <p class="schedule-answer">تم. أضفت اجتماع الخميس الساعة 10:00 صباحًا، وضبطت تذكيرًا قبله بساعة.</p>
+  <div class="reference-record"><span class="record-status-check">✓</span><div class="reference-record-icon">▦</div><div class="reference-record-copy"><b>اجتماع الفريق</b><small>الخميس · 10:00 ص</small></div></div>
+  <div class="reference-record"><span class="record-status-check">✓</span><div class="reference-record-icon">☑</div><div class="reference-record-copy"><b>تجهيز تقرير الاجتماع</b><small>الثلاثاء · 9:00 ص</small></div></div>
+  <div class="schedule-add-row"><button type="button" class="outline-gold-button" id="addScheduleItem">＋ إضافة موعد</button><span class="prototype-note">المواعيد المعروضة نموذجية حتى ربط التقويم.</span></div>
+  <div class="schedule-extra-list" id="scheduleExtraList"></div>
+ </div>
+</section>
+ <section class="page content-page reference-page" id="filesPage">
+ <div class="file-page-content">
+  <label class="reference-upload-zone" for="knowledgeFile"><span class="upload-arrow">↑</span><b>ارفع ملفًا ليحلله Qalam</b><small>صور · PDF · Word · Excel</small><span class="gold-pill">رفع ملف</span></label>
+  <input id="knowledgeFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.csv,.png,.jpg,.jpeg,.json,.md" hidden>
+  <div class="reference-section-caption">الأحدث</div>
+  <div class="reference-file-list" id="referenceFileList">
+   <button class="reference-file-row" data-file-name="تقرير المبيعات.pdf" data-file-summary="لا توجد نسخة فعلية من هذا الملف في المعاينة. ارفع المستند الحقيقي لتحليله."><span class="file-preview-pill">لخّص</span><span class="file-row-copy"><b>تقرير المبيعات.pdf</b><small>PDF · اليوم</small></span><span class="reference-file-icon">▤</span></button>
+   <button class="reference-file-row" data-file-name="عقد الخدمة.docx" data-file-summary="لا توجد نسخة فعلية من هذا الملف في المعاينة. ارفع المستند الحقيقي لتحليله."><span class="file-preview-pill">لخّص</span><span class="file-row-copy"><b>عقد الخدمة.docx</b><small>Word · أمس</small></span><span class="reference-file-icon">▤</span></button>
+   <button class="reference-file-row" data-file-name="الميزانية.xlsx" data-file-summary="لا توجد نسخة فعلية من هذا الملف في المعاينة. ارفع المستند الحقيقي لتحليله."><span class="file-preview-pill">لخّص</span><span class="file-row-copy"><b>الميزانية.xlsx</b><small>Excel · هذا الأسبوع</small></span><span class="reference-file-icon">▤</span></button>
+   <button class="reference-file-row" data-file-name="ملاحظات الاجتماع.txt" data-file-summary="لا توجد نسخة فعلية من هذا الملف في المعاينة. ارفع المستند الحقيقي لتحليله."><span class="file-preview-pill">لخّص</span><span class="file-row-copy"><b>ملاحظات الاجتماع.txt</b><small>نص · هذا الأسبوع</small></span><span class="reference-file-icon">▤</span></button>
   </div>
-  <p class="prototype-note">هذه بيانات عرض تجريبية. الحفظ والمزامنة الدائمة سيتم ربطهما بقاعدة البيانات.</p>
- </section>
- <section class="page content-page business-page" id="projectsPage">
-  <div class="page-heading"><h1>المشاريع</h1><p>المشاريع النشطة والملفات المرتبطة بكل مشروع.</p></div>
-  <div class="record-list">
-   <div class="record-row"><span class="record-icon">◇</span><div><b>تشغيل موظف الاستقبال الذكي</b><small>إعداد القنوات وقواعد الرد</small></div><span class="record-state pending">قيد الإعداد</span></div>
-   <div class="record-row"><span class="record-icon">◇</span><div><b>تطوير تجربة العملاء</b><small>تحسين المحادثات والمتابعة</small></div><span class="record-state done">نشط</span></div>
-  </div>
- </section>
- <section class="page content-page business-page" id="profilePage">
-  <div class="page-heading"><h1>الملف الشخصي</h1></div>
-  <div class="profile-hero"><div class="profile-avatar">♙</div><h2>اسم المستخدم</h2><p>example@mail.com</p><div class="profile-plan"><span>الخطة المجانية</span><b>ترقية</b></div></div>
-  <div class="section-caption">معلومات الحساب</div>
-  <div class="record-list">
-   <div class="setting-row"><b>الاسم</b><span>اسم المستخدم</span></div>
-   <div class="setting-row"><b>البريد الإلكتروني</b><span>example@mail.com</span></div>
-   <div class="setting-row"><b>كلمة المرور</b><span>••••••••</span></div>
-  </div>
-  <div class="section-caption">الحسابات المرتبطة</div>
-  <div class="record-list">
-   <div class="setting-row"><b>البريد</b><span class="profile-connected">غير متصل</span></div>
-   <div class="setting-row"><b>التقويم</b><span class="profile-connected">غير متصل</span></div>
-  </div>
-  <button class="danger-button" data-page="settings">العودة إلى الإعدادات</button>
- </section>
- <section class="page content-page business-page" id="receptionPage">
-  <div class="page-heading"><div class="eyebrow">QALAM FRONT DESK</div><h1>موظف الاستقبال</h1><p>تحكّم في الموظف الذكي وقنوات استقبال العملاء.</p></div>
-  <div class="frontdesk-status"><div><span class="status-dot"></span><b>وضع المعاينة</b><small>هذه واجهة تجريبية — لم يتم ربط رقم هاتف أو واتساب بعد.</small></div><button class="gold-button" id="frontdeskToggle" type="button">إيقاف المعاينة</button></div>
-  <div class="business-stats"><article><small>طلبات اليوم</small><strong>28</strong><span>رسائل ومكالمات تجريبية</span></article><article><small>تمت معالجتها</small><strong>24</strong><span>ضمن قواعد العمل</span></article><article><small>تحتاج قرارك</small><strong>4</strong><span>تنتظر مراجعتك</span></article></div>
-  <div class="business-panel"><div class="panel-title"><div><h2>قنوات الاستقبال</h2><p>اربط القنوات بعد إعداد حسابات المزوّدين.</p></div><span class="soft-tag">3 قنوات</span></div>
-   <div class="channel-row"><span class="channel-icon">☎</span><div><b>المكالمات الهاتفية</b><small>رقم عمل مخصص أو تحويل رقمك الحالي</small></div><span class="coming-tag">يتطلب ربطًا</span></div>
-   <div class="channel-row"><span class="channel-icon">◉</span><div><b>WhatsApp Business</b><small>الرسائل ومشاركة تفاصيل الحجوزات</small></div><span class="coming-tag">يتطلب ربطًا</span></div>
-   <div class="channel-row"><span class="channel-icon">✉</span><div><b>رسائل الموقع</b><small>نافذة محادثة لموقع شركتك</small></div><span class="coming-tag">قريبًا</span></div>
-  </div>
-  <div class="business-panel"><div class="panel-title"><div><h2>قواعد التصعيد</h2><p>متى يتوقف Qalam ويطلب تدخلك؟</p></div></div>
-   <div class="rule-row"><span>شكوى أو طلب استثناء</span><b>تحويل للمدير</b></div><div class="rule-row"><span>سؤال خارج معلومات الشركة</span><b>لا يخمّن</b></div><div class="rule-row"><span>حالة طبية أو طارئة</span><b>بروتوكول عاجل</b></div>
-  </div>
- </section>
- <section class="page content-page business-page" id="callsPage">
-  <div class="page-heading"><div class="eyebrow">VOICE INBOX</div><h1>المكالمات</h1><p>سجل المكالمات وملخصاتها ومتابعاتها.</p></div>
-  <div class="call-hero"><div class="call-hero-top"><span class="soft-tag">مكالمة تجريبية</span><span class="call-wave">▂ ▅ ▃ ▇ ▄ ▆ ▂ ▅</span></div><div class="call-person"><span class="call-avatar">☎</span><div><b>اتصال Qalam بعميل</b><small>مثال توضيحي — الأربعاء، 10:00 ص</small></div><span class="call-duration">00:42</span></div><div class="call-summary"><b>ملخص المكالمة</b><p>تم تأكيد موعد العميل وإبلاغه بوقت الزيارة ومعلومات العنوان.</p></div><button class="gold-button call-demo-open" data-open-page="liveCall" type="button">معاينة شاشة المكالمة</button></div>
-  <div class="section-caption">أحدث المكالمات</div>
-  <div class="record-list"><div class="record-row"><span class="record-icon">☎</span><div><b>تأكيد موعد — عيادة الأسنان</b><small>الأربعاء · 10:00 ص · تم التأكيد</small></div><span class="record-state done">مكتملة</span></div><div class="record-row"><span class="record-icon">☎</span><div><b>استفسار عن الأسعار</b><small>الأربعاء · 09:20 ص · ملخص جاهز</small></div><span class="record-state done">مكتملة</span></div><div class="record-row"><span class="record-icon">☎</span><div><b>طلب يحتاج مراجعة</b><small>الثلاثاء · 04:15 م · ينتظر قرارك</small></div><span class="record-state pending">مراجعة</span></div></div>
-  <p class="prototype-note">المكالمات المعروضة بيانات نموذجية للتصميم، وليست سجلات اتصالات فعلية.</p>
- </section>
- <section class="page content-page business-page" id="messagesPage">
-  <div class="page-heading"><div class="eyebrow">UNIFIED INBOX</div><h1>المحادثات</h1><p>مكان واحد لمتابعة تواصل العملاء عبر القنوات المختلفة.</p></div>
-  <div class="inbox-toolbar"><input id="inboxSearch" type="search" placeholder="ابحث باسم العميل أو الطلب..."><div class="filter-pills" id="inboxFilters"><button class="selected" data-filter="all">الكل</button><button data-filter="message">رسائل</button><button data-filter="call">مكالمات</button><button data-filter="urgent">تحتاج قرارك</button></div></div>
-  <div class="inbox-list" id="inboxList">
-   <button class="inbox-item" data-kind="message" data-title="حجز موعد تنظيف الأسنان"><span class="inbox-symbol">▤</span><span class="inbox-copy"><b>حجز موعد تنظيف الأسنان</b><small>أريد موعدًا يوم الأربعاء صباحًا</small></span><span class="inbox-meta">10:42 ص<small class="record-state done">تم الحجز</small></span></button>
-   <button class="inbox-item" data-kind="call" data-title="سؤال عن سعر الكشف"><span class="inbox-symbol">☎</span><span class="inbox-copy"><b>سؤال عن سعر الكشف</b><small>تم الرد وإرسال معلومات الأسعار</small></span><span class="inbox-meta">10:10 ص<small class="record-state done">تم الرد</small></span></button>
-   <button class="inbox-item" data-kind="urgent" data-title="طلب استثناء في الموعد"><span class="inbox-symbol">!</span><span class="inbox-copy"><b>طلب استثناء في الموعد</b><small>العميل يطلب موعدًا خارج أوقات العمل</small></span><span class="inbox-meta">09:58 ص<small class="record-state pending">تحتاج قرارك</small></span></button>
-   <button class="inbox-item" data-kind="message" data-title="تأكيد موعد الخميس"><span class="inbox-symbol">▤</span><span class="inbox-copy"><b>تأكيد موعد الخميس</b><small>تم إرسال تفاصيل الزيارة</small></span><span class="inbox-meta">أمس<small class="record-state done">مؤكد</small></span></button>
-  </div>
-  <div class="business-panel decision-panel"><div class="panel-title"><div><h2>تحتاج قرارك</h2><p>حالة واحدة تنتظر مراجعتك في هذا المثال.</p></div><span class="record-state pending">1 معلّقة</span></div><b>طلب موعد خارج ساعات العمل</b><p>اقتراح Qalam: «سأتحقق من إمكانية توفير موعد استثنائي وأعود إليك بعد مراجعة الفريق».</p><button class="gold-button" id="takeConversation" type="button">استلام المحادثة</button><span id="takeStatus" class="inline-status" aria-live="polite"></span></div>
- </section>
- <section class="page content-page business-page" id="schedulePage">
-  <div class="page-heading"><div class="eyebrow">SCHEDULE</div><h1>جدول المواعيد</h1><p>نظرة على المواعيد والمهام المرتبطة بالعمل.</p></div>
-  <div class="schedule-head"><div><b>هذا الأسبوع</b><small>معاينة جدول تجريبي</small></div><span class="soft-tag">أكتوبر · أسبوع 2</span></div>
-  <div class="week-strip"><div><small>الإثنين</small><b>12</b></div><div><small>الثلاثاء</small><b>13</b></div><div class="today"><small>الأربعاء</small><b>14</b></div><div><small>الخميس</small><b>15</b></div><div><small>الجمعة</small><b>16</b></div></div>
-  <div class="section-caption">المواعيد القادمة</div>
-  <div class="record-list"><div class="record-row"><span class="time-label">10:00</span><div><b>موعد تنظيف الأسنان</b><small>عميل تجريبي · تم التأكيد</small></div><span class="record-state done">مؤكد</span></div><div class="record-row"><span class="time-label">11:30</span><div><b>استشارة أولية</b><small>عميل تجريبي · بانتظار التأكيد</small></div><span class="record-state pending">بانتظار</span></div><div class="record-row"><span class="time-label">14:00</span><div><b>متابعة علاج</b><small>عميل تجريبي · تم التأكيد</small></div><span class="record-state done">مؤكد</span></div></div>
-  <p class="prototype-note">لا يتم إنشاء مواعيد حقيقية حتى ربط تقويم أو نظام حجوزات فعلي.</p>
- </section>
- <section class="page content-page business-page" id="filesPage">
-  <div class="page-heading"><div class="eyebrow">BUSINESS KNOWLEDGE</div><h1>ملفات ومعلومات العمل</h1><p>المعلومات التي يعتمد عليها Qalam عند الرد على العملاء.</p></div>
-  <div class="upload-zone"><span>↑</span><b>أضف ملفات معلومات الشركة</b><small>PDF · DOCX · XLSX · TXT — واجهة تجهيز، رفع الملفات غير مربوط بعد.</small><button type="button" class="gold-button" id="knowledgeUpload">اختيار ملف</button><input id="knowledgeFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt" hidden></div>
-  <div class="section-caption">معلومات النشاط</div><div class="record-list"><div class="record-row"><span class="record-icon">⌂</span><div><b>معلومات الشركة</b><small>الاسم والعنوان وساعات العمل</small></div><span class="coming-tag">إعداد</span></div><div class="record-row"><span class="record-icon">▤</span><div><b>الخدمات والأسعار</b><small>قائمة الخدمات والأسعار المعتمدة</small></div><span class="coming-tag">إعداد</span></div><div class="record-row"><span class="record-icon">✓</span><div><b>سياسات الحجز والإلغاء</b><small>القواعد التي يتبعها موظف الاستقبال</small></div><span class="coming-tag">إعداد</span></div></div>
- </section>
+  <div class="reference-file-list" id="uploadedFileList"></div>
+ </div>
+</section>
  
- <section class="page content-page business-page" id="conversationPage">
-  <div class="page-heading"><div class="eyebrow">CUSTOMER CONVERSATION</div><h1 id="customerChatTitle">عيادة الأسنان</h1><p>محادثة تجريبية مع العميل — دون اتصال خارجي.</p></div>
-  <div class="customer-chat-shell"><div class="customer-chat-head"><span class="chat-back" data-open-page="messages">‹</span><div><b id="customerChatName">عيادة الأسنان</b><small>مساعد الاستقبال الذكي · معاينة</small></div><span class="chat-head-phone" data-open-page="liveCall">☎</span></div>
-   <div class="customer-chat-body"><div class="chat-date">اليوم</div><div class="client-bubble">السلام عليكم، أبغى أحجز موعد تنظيف الأسنان هذا الأسبوع.</div><div class="qalam-bubble">وعليكم السلام! أهلًا بك. يسعدني مساعدتك. هل يناسبك يوم الأربعاء أو الخميس؟</div><div class="client-bubble">الأربعاء.</div><div class="qalam-bubble">تم اختيار الأربعاء في هذه المعاينة. سأتحقق من الأوقات المتاحة عند ربط نظام المواعيد.</div></div>
-   <div class="customer-chat-compose"><input value="اكتب رسالة..." readonly aria-label="معاينة صندوق الرسالة"><button type="button" disabled>↑</button></div>
-  </div>
-  <p class="prototype-note">هذه محادثة تصميمية توضح تجربة العميل. إرسال الرسائل الفعلية يحتاج ربط قناة واتساب أو قناة محادثة.</p>
- </section>
- <section class="page live-call-page" id="liveCallPage">
-  <div class="live-call-top"><span class="live-call-pill">☎ اتصال تجريبي · دون تطبيق</span><button class="live-call-close" data-open-page="calls" type="button">×</button></div>
-  <div class="live-call-center"><div class="live-call-avatar">☎</div><h1>عيادة الأسنان</h1><p>مساعد Qalam الذكي</p><span class="live-call-timer">00:24</span></div>
-  <div class="live-call-controls"><div class="live-call-transcript"><small>ما يسمعه العميل</small><p>مرحبًا بك، معك مساعد الاستقبال الذكي. كيف أقدر أساعدك؟</p></div><div class="live-call-buttons"><button type="button" disabled><span>◖</span><small>مكبر الصوت</small></button><button type="button" disabled><span>▦</span><small>لوحة الأرقام</small></button><button type="button" disabled><span>♩</span><small>كتم الصوت</small></button></div><button class="end-call-button" data-open-page="calls" type="button">⌕</button><small class="call-end-label">إنهاء المعاينة</small></div>
- </section>
+ <section class="page customer-conversation-page" id="conversationPage">
+ <div class="customer-page-header"><button class="customer-phone-button" data-open-page="liveCall" aria-label="مكالمة">☎</button><div><b id="customerChatTitle">عيادة الأسنان</b><small>٠٥٠ · · · · · ·</small></div><button class="customer-back-button" data-open-page="messages" aria-label="رجوع">›</button></div>
+ <div class="customer-chat-body" id="customerConversationMessages"><div class="customer-date-pill">جوال العميل · بدون تطبيق　◌</div>
+  <div class="client-bubble">السلام عليكم، أبغى أنظف أسناني هذا الأسبوع</div><div class="qalam-bubble">وعليكم السلام، معك المساعد الذكي لعيادة الأسنان. المتاح الأربعاء ٤:٠٠ م أو الخميس ١١:٠٠ ص. أيهما يناسبك؟</div><div class="client-bubble">الأربعاء</div><div class="qalam-bubble">تم حجز موعدك يوم الأربعاء الساعة ٤:٠٠ م. سأرسل لك تذكيرًا قبل الموعد بيوم.</div>
+ </div><form class="customer-chat-compose" id="customerMessageForm"><input id="customerMessageInput" placeholder="اكتب رسالة..." autocomplete="off"><button type="submit" aria-label="إرسال">↑</button></form>
+</section>
+ <section class="page live-call-page reference-page" id="liveCallPage">
+ <div class="live-call-pill">جوال العميل · بدون تطبيق　☎</div>
+ <div class="live-call-center"><div class="live-call-avatar">☎</div><h1>عيادة الأسنان</h1><p>٠٥٠ · · · · · ·</p><span class="live-call-timer" id="liveCallTimer">٠:٢٤</span></div>
+ <div class="live-call-controls"><div class="live-call-transcript"><small>ما يسمعه العميل</small><p>مرحبًا بك، معك المساعد الذكي لعيادة الأسنان. كيف أقدر أخدمك؟</p></div>
+  <div class="live-call-buttons"><button type="button" data-call-control="speaker"><span>◖</span><small>مكبر الصوت</small></button><button type="button" data-call-control="keypad"><span>▦</span><small>لوحة الأرقام</small></button><button type="button" data-call-control="mute"><span>♩</span><small>كتم</small></button></div>
+  <button class="end-call-button" data-open-page="calls" type="button">⌕</button></div>
+</section>
+ <section class="page content-page reference-page" id="emailSummaryPage"><div class="extra-page-content">
+  <div class="mail-summary-card"><small>ملخص البريد</small><h2 id="mailDetailTitle">ملخص بريد اليوم</h2><p id="mailDetailFrom">أهم الرسائل والمتابعات</p><div id="mailDetailBody">هذه معاينة لملخص البريد. افتح رسالة من البريد الوارد لعرض تفاصيلها.</div></div>
+  <button class="gold-pill" data-open-page="messages">فتح البريد الوارد</button>
+ </div></section>
  <div class="composer-wrap" id="composerWrap">
   <form class="composer" id="chatForm" aria-label="اكتب إلى قلم">
    <button class="composer-icon attach-control" id="attachButton" type="button" aria-label="إرفاق ملف" title="إرفاق ملف">＋</button>
@@ -173,5 +200,6 @@
   <div class="composer-meta"><select class="model-select" id="modeSelect" aria-label="Mode" hidden><option value="balanced">Balanced</option><option value="fast">Fast</option><option value="deep">Deep</option></select><span id="attachmentLabel"></span></div>
  </div>
  </main></div>
+<div class="reference-modal-backdrop" id="referenceModal" hidden><div class="reference-modal" role="dialog" aria-modal="true"><button type="button" class="reference-modal-close" id="closeReferenceModal">×</button><h2 id="referenceModalTitle">معاينة</h2><p id="referenceModalBody"></p><div class="reference-modal-actions"><button type="button" class="gold-pill" id="sendModalToQalam">اسأل Qalam عن هذا</button></div></div></div>
 <div class="overlay" id="overlay"></div><div class="toast" id="toast" role="status"></div><script src="app.js"></script><script src="business.js"></script>
 </body></html>
