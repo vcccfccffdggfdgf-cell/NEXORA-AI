@@ -422,3 +422,148 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media(max-width:900px){.manager-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.manager-dashboard{padding:14px 14px 20px}.manager-hero{min-height:132px;padding:20px;border-radius:18px}.manager-hero-mark{width:49px;height:49px;flex-basis:49px;border-radius:15px}.manager-hero-mark img{width:29px;height:29px}.manager-lower-grid{grid-template-columns:1fr}.manager-overview-card{min-height:91px;padding:11px 10px;gap:9px}.manager-card-icon{width:34px;height:34px;flex-basis:34px}.manager-overview-card small{font-size:8px}.manager-integrations-note{align-items:flex-start}.manager-integrations-note button{padding-top:2px}}
 @media(max-width:370px){.manager-hero-mark{display:none}.manager-overview-grid{gap:7px}.manager-overview-card{gap:7px}.manager-overview-card small{font-size:7px}}
+
+
+/* Qalam quality pass: readable type, quieter surfaces, consistent controls */
+:root{
+ --q-bg:#101b2b;
+ --q-panel:#17263a;
+ --q-panel-2:#1b2d44;
+ --q-line:rgba(170,188,211,.15);
+ --q-border:rgba(170,188,211,.16);
+ --q-muted:#a9b6c8;
+ --q-text:#edf2f8;
+ --q-white:#edf2f8;
+ --q-gold:#d8bd7a;
+}
+html,body,button,input,textarea,select{font-family:"Noto Sans Arabic","DM Sans",Arial,sans-serif}
+body{font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,textarea,select{font-size:14px}
+button{line-height:1.45}
+small,.prototype-note,.recent-title,.reference-section-caption,.manager-eyebrow,.manager-live-note,
+.manager-overview-card small,.manager-integrations-note p,.manager-prompt-list button,
+.work-card small,.work-note p,.settings-footnote,.reference-file-row small,
+.reference-file-row b,.mail-reference-row b,.mail-reference-row small,
+.call-summary-card small,.call-transcript-card small,.patient-demo-row small,
+.patient-demo-chat-head small,.reference-record-copy small,.channel-row small,
+.record-row small,.inbox-copy small,.inbox-meta,.coming-tag,.soft-tag,
+.business-stats small,.business-stats span,.week-strip small,.time-label,
+.customer-page-header small,.live-call-pill,.live-call-transcript small{
+ font-size:12px!important;line-height:1.65
+}
+.reference-section-caption,.recent-title{font-size:13px!important;font-weight:600;color:#c3cfdd}
+.page-heading h1,.profile-hero h2,.mail-summary-card h2{font-size:22px;line-height:1.4}
+.topbar-title{font-size:15px;font-weight:600}
+.sidebar .reference-link,.sidebar-profile-button,.sidebar-chat-button{font-size:13px}
+.manager-dashboard{height:auto;min-height:100%;flex:0 0 auto;overflow:visible;padding:24px clamp(16px,3vw,32px) 28px}
+.manager-hero{min-height:128px;padding:25px 28px;border:0;border-radius:13px;background:#172a42}
+.manager-hero:after{display:none}
+.manager-eyebrow{font-size:11px!important;letter-spacing:1px}
+.manager-hero h1{font-size:27px;line-height:1.35;margin:9px 0 5px}
+.manager-hero p{font-size:14px;line-height:1.7;color:#bdc9d8}
+.manager-hero-mark{width:48px;height:48px;flex-basis:48px;border:0;border-radius:12px;background:#d8bd7a14}
+.manager-hero-mark img{width:29px;height:29px}
+.manager-section-heading{margin:24px 0 11px}
+.manager-section-heading h2{font-size:18px}
+.manager-section-heading>div>span,.manager-panel-head>div>span{font-size:12px!important;letter-spacing:0}
+.manager-live-note{font-size:12px!important}
+.manager-overview-grid{gap:8px}
+.manager-overview-card{min-height:82px;padding:12px;background:#17283e;border:0;border-radius:11px;box-shadow:none}
+.manager-overview-card:hover{transform:translateY(-1px);background:#1c3049}
+.manager-card-icon{width:34px;height:34px;flex-basis:34px;border-radius:9px;background:#d8bd7a14;font-size:17px}
+.manager-overview-card b{font-size:14px}
+.manager-overview-card small{font-size:12px!important;margin-top:3px;color:#b1bfd0}
+.manager-overview-card em{font-size:18px}
+.manager-lower-grid{gap:22px;margin-top:22px}
+.manager-panel{padding:15px 0;border:0;border-top:1px solid var(--q-line);border-radius:0;background:transparent}
+.manager-panel-head{margin-bottom:12px}
+.manager-panel-head h2{font-size:17px}
+.manager-panel-head>button{font-size:12px}
+.manager-empty-priority{padding:12px 0;border:0;border-radius:0;background:transparent}
+.manager-empty-priority b{font-size:13px}
+.manager-empty-priority p{font-size:12px!important}
+.manager-primary-action{width:auto;min-width:145px;margin-top:12px;padding:10px 16px;border:0;border-radius:8px;font-size:13px}
+.manager-assistant-panel>p{font-size:13px;line-height:1.7}
+.manager-prompt-list{gap:0}
+.manager-prompt-list button{padding:12px 3px;border:0;border-bottom:1px solid var(--q-line);border-radius:0;background:transparent;font-size:13px!important}
+.manager-prompt-list button:last-child{border-bottom:0}
+.manager-prompt-list button b{font-size:17px}
+.manager-integrations-note{gap:10px;margin-top:20px;padding:12px 14px;border:0;border-inline-start:2px solid #71849e;border-radius:7px;background:#17263a}
+.manager-integrations-note p{font-size:12px!important}
+.manager-integrations-note button{font-size:12px}
+.manager-priority-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--q-line)}
+.manager-priority-row:last-child{border-bottom:0}
+.manager-priority-mark{color:var(--q-gold);font-size:18px}
+.manager-priority-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.manager-priority-copy b{font-size:13px;font-weight:500;overflow-wrap:anywhere}
+.manager-priority-copy small{font-size:12px!important;color:var(--q-muted)}
+/* Reduce the nested-card effect across the rest of the workspace */
+.settings-reference-card,.profile-info-card,.profile-linked-card,.mail-summary-card,
+.call-summary-card,.call-transcript-card,.business-panel,.frontdesk-status,
+.inbox-list,.record-list,.upload-zone,.reference-upload-zone{
+ border-color:var(--q-line)!important;border-radius:11px!important;box-shadow:none!important
+}
+.settings-reference-card{background:transparent!important;border:0!important;border-radius:0!important}
+.settings-reference-row,.profile-info-row{min-height:52px;font-size:13px}
+.settings-reference-row b,.profile-info-row b{font-size:13px}
+.settings-reference-row select,.profile-info-row input{font-size:13px}
+.profile-hero{padding:20px 0 17px;background:transparent!important;border:0!important}
+.profile-hero h2{font-size:20px}
+.profile-hero p{font-size:13px}
+.profile-info-card,.profile-linked-card{background:#17263a!important;border:0!important}
+.profile-info-row{border-bottom:1px solid var(--q-line)!important}
+.profile-info-row:last-child{border-bottom:0!important}
+.files-empty-state{padding:20px 2px;border:0;border-top:1px solid var(--q-line);border-radius:0;background:transparent;margin:12px 0;color:var(--q-muted)}
+.files-empty-state b{font-size:14px}
+.files-empty-state p{font-size:12px!important;line-height:1.7}
+.add-item-form{display:flex;gap:8px;margin:12px 0 16px}
+.add-item-form input{min-width:0;min-height:46px;padding:0 13px;border:1px solid var(--q-line);border-radius:8px;background:#17263a;color:var(--q-text);font-size:13px;outline:none}
+.add-item-form input:focus{border-color:#b49a60;box-shadow:0 0 0 2px #d8bd7a16}
+.add-item-form button{width:46px;min-width:46px;border:0;border-radius:8px;background:var(--q-gold);color:#1b293b;font-size:21px}
+.schedule-add-form{flex-wrap:wrap}
+.schedule-add-form input:first-child{flex:1 1 190px}
+.schedule-add-form input:nth-child(2){flex:1 1 150px}
+.project-reference-card{min-height:66px;padding:12px 13px;border:0!important;border-bottom:1px solid var(--q-line)!important;border-radius:0!important;background:transparent!important}
+.project-reference-card b{font-size:14px}
+.project-reference-card small{font-size:12px!important}
+.reference-record{min-height:62px;border:0!important;border-bottom:1px solid var(--q-line)!important;border-radius:0!important;background:transparent!important}
+.reference-record-copy b{font-size:14px}
+.reference-record-copy small{font-size:12px!important}
+.reference-file-row,.mail-reference-row{border-bottom:1px solid var(--q-line)!important}
+.reference-file-row b,.mail-reference-row b{font-size:13px!important}
+.reference-file-row small,.mail-reference-row small{font-size:12px!important}
+.reference-modal{border:1px solid var(--q-line);border-radius:12px;background:#17263a}
+.reference-modal h2{font-size:17px}
+.reference-modal p{font-size:13px;line-height:1.75}
+.gold-pill,.gold-button,.outline-gold-button,.subtle-button{font-size:13px!important;min-height:40px}
+#workPage .page-heading{display:block!important;margin:0 0 20px}
+#workPage .page-heading h1{font-size:23px;margin:4px 0}
+#workPage .page-heading p{font-size:13px;line-height:1.7}
+.work-card{border:0!important;border-radius:10px!important;background:#17283e!important;min-height:78px;padding:13px!important}
+.work-card b{font-size:14px!important}
+.work-card small{font-size:12px!important}
+.work-note{border:0!important;border-inline-start:2px solid #71849e;border-radius:0!important;background:transparent!important;padding:10px 14px}
+.work-note b{font-size:14px}
+.work-note p{font-size:12px!important}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #d8bd7a;outline-offset:2px}
+@media(max-width:740px){
+ .manager-dashboard{padding:16px 15px 22px}
+ .manager-hero{min-height:116px;padding:19px 17px;border-radius:11px}
+ .manager-hero h1{font-size:24px}
+ .manager-hero p{font-size:13px}
+ .manager-section-heading{margin-top:20px}
+ .manager-overview-grid{gap:7px}
+ .manager-overview-card{min-height:78px;padding:10px 9px;gap:8px}
+ .manager-overview-card b{font-size:13px}
+ .manager-overview-card small{font-size:11.5px!important}
+ .manager-lower-grid{grid-template-columns:1fr;gap:10px;margin-top:15px}
+ .manager-panel{padding:13px 0}
+ .manager-integrations-note{margin-top:12px}
+ .content-page{padding:18px 15px!important}
+ .add-item-form{gap:6px}
+ .schedule-add-form input:nth-child(2){flex-basis:100%}
+}
+@media(max-width:360px){
+ .manager-hero-mark{display:none}
+ .manager-overview-card small{font-size:11px!important}
+}
