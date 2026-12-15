@@ -108,7 +108,21 @@ const interfaceTranslations={
  "حفظ المسودة":["Save draft","Enregistrer le brouillon"],"تُحفظ هذه المسودة على هذا الجهاز فقط. لا يتم إرسال أي بريد.":["This draft is saved only on this device. No email is sent.","Ce brouillon est enregistré uniquement sur cet appareil. Aucun e-mail n’est envoyé."],
  "مسودة":["Draft","Brouillon"],"لا يوجد نص للرسالة بعد":["No message body yet","Aucun texte pour le moment"],"مسودة محفوظة محليًا":["Draft saved locally","Brouillon enregistré localement"],
  "العودة إلى المسودات":["Back to drafts","Retour aux brouillons"],
- "هذا مشروع محفوظ محليًا على هذا الجهاز. إدارة المهام والملفات داخل المشروع غير متاحة بعد.":["This project is saved locally on this device. Project-level task and file management is not available yet.","Ce projet est enregistré localement sur cet appareil. La gestion des tâches et fichiers du projet n’est pas encore disponible."]
+ "هذا مشروع محفوظ محليًا على هذا الجهاز. إدارة المهام والملفات داخل المشروع غير متاحة بعد.":["This project is saved locally on this device. Project-level task and file management is not available yet.","Ce projet est enregistré localement sur cet appareil. La gestion des tâches et fichiers du projet n’est pas encore disponible."],
+ "Qalam — مساعدك الذكي":["Qalam — AI Assistant","Qalam — Assistant IA"],
+ "تعلّم شيئًا، أنشئ صورة، أو اكتب وحرّر.":["Learn something, create an image, or write and edit.","Apprenez, créez une image, ou rédigez et modifiez un texte."],
+ "تم حفظ المسودة على هذا الجهاز.":["Draft saved on this device.","Brouillon enregistré sur cet appareil."],
+ "تم حفظ الموعد على هذا الجهاز.":["Appointment saved on this device.","Rendez-vous enregistré sur cet appareil."],
+ "أُضيفت المهمة إلى قائمتك على هذا الجهاز.":["Task added to your list on this device.","Tâche ajoutée à votre liste sur cet appareil."],
+ "تم حفظ المشروع على هذا الجهاز.":["Project saved on this device.","Projet enregistré sur cet appareil."],
+ "أُضيف الملف إلى القائمة.":["File added to the list.","Fichier ajouté à la liste."],
+ "تعذرت قراءة الملف النصي.":["Could not read the text file.","Impossible de lire le fichier texte."],
+ "لا يوجد محتوى لإرساله.":["There is no content to send.","Aucun contenu à envoyer."],
+ "تم تشغيل وضع المعاينة.":["Preview mode enabled.","Mode aperçu activé."],
+ "تم إيقاف وضع المعاينة.":["Preview mode paused.","Mode aperçu suspendu."],
+ "هذه القناة تحتاج ربط مزوّد خارجي ولم يتم تفعيلها بعد.":["This channel requires an external provider and is not enabled yet.","Ce canal nécessite un fournisseur externe et n’est pas encore activé."],
+ "لا توجد رسائل بعد. اكتب رسالة اختبار لتجربة رد Qalam.":["No messages yet. Send a test message to try Qalam.","Aucun message pour le moment. Envoyez un message test pour essayer Qalam."],
+ "تم إنهاء المحادثة الصوتية":["Voice conversation ended","Conversation vocale terminée"]
 };
 function translateStaticInterface(lang,root=document){
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
@@ -186,7 +200,7 @@ function save(){localStorage.setItem(KEY,JSON.stringify(chats))}
 function activeChat(){return chats.find(c=>c.id===activeId)}
 function sortChatsRecent(){chats.sort((a,b)=>(Number(b.updated)||Number(b.created)||0)-(Number(a.updated)||Number(a.created)||0));}
 function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
+function toast(msg){const el=$("toast");el.textContent=msg;translateStaticInterface(currentLang,el);el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
 
 function applyLanguage(lang){
  currentLang=lang;
