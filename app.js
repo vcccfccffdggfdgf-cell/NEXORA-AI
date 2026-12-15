@@ -81,7 +81,7 @@ function applyLanguage(lang){
 }
 
 let currentPage="home";
-const pageTitles={home:"",schedule:"جدول الأسبوع",files:"الملفات",settings:"الإعدادات",reception:"موظف الاستقبال",calls:"المكالمات",messages:"البريد",conversation:"عيادة الأسنان",liveCall:""};
+const pageTitles={home:"",schedule:"جدول الأسبوع",files:"الملفات",settings:"الإعدادات",profile:"الملف الشخصي",tasks:"المهام",projects:"المشاريع",reception:"موظف الاستقبال",calls:"المكالمات",messages:"البريد",conversation:"عيادة الأسنان",liveCall:""};
 function setPage(page){
  const target=$(page+"Page");if(!target)return;
  currentPage=page;
@@ -91,9 +91,10 @@ function setPage(page){
  const title=$("topbarTitle");if(title)title.textContent=pageTitles[page]||"";
  const menu=$("menuBtn");if(menu){menu.textContent=page==="home"?"☰":"›";menu.setAttribute("aria-label",page==="home"?"القائمة":"رجوع");}
  const search=$("topSearch");if(search)search.textContent=page==="home"?"⌕":"✎";
- const composerPages=["home","schedule","files","reception"];
+ const composerPages=["home","schedule","files"];
  $("composerWrap").style.display=composerPages.includes(page)?"flex":"none";
  if(page==="history")renderHistory();
+ if(page==="profile"||page==="tasks"||page==="projects"){}
  $("sidebar").classList.remove("open");
  $("overlay").classList.remove("show");
 }
@@ -335,6 +336,8 @@ function exportChats(){
 document.querySelectorAll("[data-page]").forEach(b=>{
  b.addEventListener("click",()=>setPage(b.dataset.page));
 });
+
+document.addEventListener("click",e=>{const target=e.target.closest("[data-open-page]");if(target){e.preventDefault();setPage(target.dataset.openPage);}});
 
 
 document.querySelectorAll("[data-work-prompt]").forEach(b=>b.addEventListener("click",()=>{setPage("home");sendMessage(b.dataset.workPrompt);}));
