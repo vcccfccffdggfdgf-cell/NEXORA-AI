@@ -1207,3 +1207,74 @@ html[dir="ltr"] #chatForm #messageInput{direction:ltr!important}
   #composerWrap{padding:7px 10px calc(9px + env(safe-area-inset-bottom))!important}
   .settings-reference-row{min-height:54px!important}
 }
+
+
+/* Final visual corrections requested: neutral stop control and top-aligned settings. */
+#chatForm #stopButton:not([hidden]){
+  background:#263752!important;
+  color:#f3f6fb!important;
+  border:1px solid #405574!important;
+  box-shadow:none!important;
+}
+#chatForm #stopButton:not([hidden]):hover{
+  background:#314665!important;
+  color:#fff!important;
+}
+#chatForm #stopButton svg{stroke:currentColor!important}
+#settingsPage{
+  display:none;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  text-align:start!important;
+  padding-top:14px!important;
+}
+#settingsPage.active{display:flex!important;align-items:stretch!important;justify-content:flex-start!important}
+#settingsPage .settings-reference-content{
+  width:100%!important;
+  max-width:760px!important;
+  margin:0 auto!important;
+  padding:0 0 28px!important;
+  align-self:flex-start!important;
+}
+#settingsPage .reference-section-caption{
+  width:100%!important;
+  margin:17px 2px 8px!important;
+  text-align:start!important;
+}
+#settingsPage .settings-reference-card{
+  width:100%!important;
+  margin:0!important;
+  text-align:start!important;
+}
+#settingsPage .settings-reference-row{
+  width:100%!important;
+  justify-content:flex-start!important;
+  text-align:start!important;
+  direction:rtl!important;
+}
+#settingsPage .settings-reference-row b{
+  flex:1 1 auto!important;
+  text-align:start!important;
+}
+#settingsPage .settings-row-icon{
+  width:26px!important;height:26px!important;flex:0 0 26px!important;
+  color:#b9c9df!important;
+}
+#settingsPage .settings-row-icon svg{
+  width:20px!important;height:20px!important;
+  display:block!important;overflow:visible!important;
+  fill:none!important;stroke:currentColor!important;
+  stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+#settingsPage .setting-chevron{display:grid!important;place-items:center!important;font-size:0!important}
+#settingsPage .setting-chevron svg{
+  width:16px!important;height:16px!important;display:block!important;
+  fill:none!important;stroke:#aebbd0!important;stroke-width:1.8!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+#settingsPage .settings-reference-row select{flex:0 1 132px!important}
+@media(max-width:600px){
+  #settingsPage{padding:10px 13px 22px!important}
+  #settingsPage .settings-reference-content{max-width:none!important}
+  #settingsPage .reference-section-caption{margin-top:15px!important}
+}
