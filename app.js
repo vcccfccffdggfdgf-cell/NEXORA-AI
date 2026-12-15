@@ -207,16 +207,16 @@ const interfaceTranslations={
  "اختر سجلًا لعرض المحادثة.":["Choose a record to view the conversation.","Choisissez un dossier pour afficher la conversation."],
  "لا توجد رسائل بعد. أرسل رسالة اختبار لتجربة رد Qalam.":["No messages yet. Send a test message to try Qalam.","Aucun message pour le moment. Envoyez un message test pour essayer Qalam."],
  "لا يوجد نص للرسالة بعد":["No message text yet","Aucun texte dans le message"],
- "تعذر الرد: ":["Could not reply: ","Impossible de répondre : "],
+
  "Qalam يكتب الرد…":["Qalam is typing a reply…","Qalam rédige une réponse…"],
- "المريض":["Patient","Patient"]
+
 
 };
 function translateStaticInterface(lang,root=document){
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
  let node;
  while((node=walker.nextNode())){
-  if(node.parentElement?.closest("script,style,textarea,code,.message,.bubble,.manager-priority-copy b,.task-reference-row b,.project-reference-card b,.mail-reference-row,.reference-file-row b,.reference-file-row small,.reference-modal p,.customer-chat-body,.patient-demo-message,.history-entry b,.recent-chat,#profileDisplayName,#settingsProfileName,#mailDetailTitle,#mailDetailBody,#mailDetailFrom"))continue;
+  if(node.parentElement?.closest("script,style,textarea,code,.message,.bubble,.manager-priority-copy b,.task-reference-row b,.project-reference-card b,.mail-reference-row,.reference-file-row b,.reference-file-row small,.reference-modal p,.client-bubble,.qalam-bubble,.patient-demo-message,.history-entry b,.recent-chat,#profileDisplayName,#settingsProfileName,#mailDetailTitle,#mailDetailBody,#mailDetailFrom"))continue;
   if(node.__qalamOriginalText===undefined)node.__qalamOriginalText=node.nodeValue;
   const original=node.__qalamOriginalText,key=original.trim(),entry=interfaceTranslations[key];
   if(!entry)continue;
@@ -501,7 +501,7 @@ async function sendMessage(text){
  const fileName=localStorage.getItem("qalam_last_uploaded_name");
  let includedUploadedText=false;
  if(fileText&&/(ملف|الملف|مستند|المستند|حلل|حلّل|تقرير|document|file|spreadsheet)/i.test(value)){
-  full+="\n\nمحتوى الملف المرفوع ("+(fileName||"")+"): \n"+fileText.slice(0,12000);
+  full+="\n\n"+t("uploadedFileContext")+" ("+(fileName||"")+"): \n"+fileText.slice(0,12000);
   includedUploadedText=true;
  }
  const imageForRequest=attachedImage;
@@ -826,7 +826,7 @@ $("cancelProfileEdit")?.addEventListener("click",()=>{
    const history=p.messages.slice(0,-1).slice(-12).map(m=>({role:m.role==="patient"?"user":"model",text:m.text}));
    const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:value,messages:history,mode:"balanced",customInstructions:"أنت موظف استقبال تجريبي لعيادة. لا تشخّص ولا تصف علاجًا ولا تطلب بيانات صحية حساسة. اجمع سبب التواصل بشكل عام، وأحل أي سؤال طبي أو حالة عاجلة إلى موظف العيادة."})});
    const data=await r.json();if(!r.ok)throw new Error(data.error||"تعذر الحصول على الرد.");
-   waiting.text=data.answer||"لم يصل رد.";
+   waiting.text=data.answer||(document.documentElement.lang==="en"?"No response was received.":document.documentElement.lang==="fr"?"Aucune réponse n’a été reçue.":"لم يصل رد.");
   }catch(err){waiting.text=(document.documentElement.lang==="en"?"Could not reply: ":document.documentElement.lang==="fr"?"Impossible de répondre : ":"تعذر الرد: ")+err.message;}
   save();render();
  });
