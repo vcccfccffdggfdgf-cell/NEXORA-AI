@@ -14,19 +14,20 @@
  <div class="brand-row"><a class="brand" href="#" data-page="home"><span>Qalam</span></a><button class="icon-btn close-sidebar mobile-only" id="closeSidebar" aria-label="إغلاق">×</button></div>
  <div class="sidebar-tools"><button class="sidebar-search-icon" id="sidebarSearchToggle" aria-label="بحث">⌕</button></div>
  <nav class="reference-nav">
-  <button class="reference-link" data-page="history"><span class="reference-icon">▥</span><span data-i18n="history">Library</span></button>
-  <button class="reference-link" data-page="settings"><span class="reference-icon">☷</span><span data-i18n="settings">Customize</span></button>
-  <button class="reference-link" data-page="discover"><span class="reference-icon">⊞</span><span data-i18n="discover">Explore</span></button>
+  <button class="reference-link active" data-page="work"><span class="reference-icon">▦</span><span data-i18n="work">مساحة العمل</span></button>
+  <button class="reference-link" data-page="home"><span class="reference-icon">◌</span><span data-i18n="chat">المحادثة</span></button>
+  <button class="reference-link" data-page="history"><span class="reference-icon">▤</span><span data-i18n="history">السجل</span></button>
+  <button class="reference-link" data-page="settings"><span class="reference-icon">⚙</span><span data-i18n="settings">الإعدادات</span></button>
   </nav>
  <div class="sidebar-divider"></div>
  <div class="recent-title" data-i18n="recent">Recents</div>
  <label class="sidebar-search-field" id="sidebarSearchField"><input id="sidebarSearch" type="search" placeholder="Search conversations..." aria-label="Search conversations"></label>
  <div class="recent-list" id="recentList"></div>
- <div class="sidebar-bottom"><button class="sidebar-chat-button" id="newChat"><span>▱</span> Chat</button></div>
+ <div class="sidebar-bottom"><button class="sidebar-chat-button" id="newChat"><span>＋</span> <span data-i18n="newChat">محادثة جديدة</span></button></div>
  </aside>
 <main class="main">
  <header class="topbar"><div class="topbar-start"><button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button></div><div class="mobile-brand">Qalam</div><div class="top-actions"><button class="icon-btn" id="topSearch" aria-label="بحث" title="Search">⌕</button><button class="icon-btn voice-top-button" type="button" aria-label="محادثة صوتية" id="topVoiceButton">◌</button></div></header>
- <section class="page active" id="homePage">
+ <section class="page" id="homePage">
   <div class="welcome" id="welcome">
    <img class="welcome-mark-symbol" src="mark.svg" alt="Qalam">
    <div class="reference-suggestions">
@@ -37,9 +38,29 @@
   </div>
   <div class="messages" id="messages"></div>
  </section>
+ <section class="page content-page active" id="workPage">
+  <div class="page-heading work-heading"><div class="eyebrow" data-i18n="workEyebrow">مركز إنجاز الأعمال</div><h1 data-i18n="workTitle">ماذا تريد إنجاز اليوم؟</h1><p data-i18n="workCopy">اختر مهمة، واكتب المطلوب. قلم يساعدك في تجهيز العمل خطوة بخطوة.</p></div>
+  <div class="work-section-title" data-i18n="shortcuts">اختصارات سريعة</div>
+  <div class="work-grid">
+   <button class="work-card" data-work-prompt="ساعدني في إدارة البريد الإلكتروني: سأعطيك رسالة أو تفاصيلها، حلّلها وحدد المطلوب واكتب ردًا احترافيًا ومسودة رسالة للمسؤول عند الحاجة. لا تدّعِ أنك أرسلت أي شيء."><span class="work-card-icon">✉</span><b data-i18n="emailTask">إدارة البريد</b><small data-i18n="emailTaskDesc">فهم الرسائل وتجهيز الردود</small></button>
+   <button class="work-card" data-work-prompt="ساعدني في خدمة العملاء: افهم طلب العميل، لخّص المشكلة، اقترح الإجراء المناسب، واكتب ردًا واضحًا ولطيفًا. لا تتخذ قرارات أو ترسل ردودًا نيابة عني."><span class="work-card-icon">◉</span><b data-i18n="supportTask">خدمة العملاء</b><small data-i18n="supportTaskDesc">فهم الطلبات وصياغة الردود</small></button>
+   <button class="work-card" data-work-prompt="ساعدني في تنظيم المواعيد والاجتماعات. اسألني عن التفاصيل الناقصة ثم جهّز جدولًا واضحًا ورسالة دعوة عند الحاجة."><span class="work-card-icon">▦</span><b data-i18n="scheduleTask">المواعيد والاجتماعات</b><small data-i18n="scheduleTaskDesc">تنظيم الوقت وتجهيز الدعوات</small></button>
+   <button class="work-card" data-work-prompt="ساعدني في إعداد مستند عمل احترافي. اسألني عن الهدف والجمهور والتفاصيل الناقصة، ثم أنشئ مسودة منظمة قابلة للمراجعة."><span class="work-card-icon">▧</span><b data-i18n="docsTask">المستندات والتقارير</b><small data-i18n="docsTaskDesc">تقارير وملخصات ومستندات</small></button>
+   <button class="work-card" data-work-prompt="ساعدني في تخطيط مشروع عمل: حدد الهدف، قسّم العمل إلى مهام، رتّب الأولويات، واقترح جدولًا زمنيًا ومخرجات واضحة."><span class="work-card-icon">⌘</span><b data-i18n="projectTask">إدارة المشاريع</b><small data-i18n="projectTaskDesc">خطط ومهام وأولويات</small></button>
+   <button class="work-card" data-work-prompt="ساعدني في البحث والتحليل لقرار عمل. وضّح ما المعلومات المتاحة وما ينقص، ثم قدّم مقارنة منظمة وتوصية مبررة دون اختلاق مصادر."><span class="work-card-icon">⌕</span><b data-i18n="analysisTask">البحث والتحليل</b><small data-i18n="analysisTaskDesc">تحليل المعلومات ودعم القرار</small></button>
+  </div>
+  <div class="work-note"><b data-i18n="workNoteTitle">مساعد عمل، وليس مجرد دردشة</b><p data-i18n="workNote">قلم يستطيع حاليًا فهم ما تكتبه وتجهيز المسودات والخطط. ربط البريد والتقويم وإرسال الرسائل تلقائيًا يحتاج توصيل الخدمات ومنح الصلاحيات، وسيطلب موافقتك قبل أي إرسال.</p></div>
+ </section>
  <section class="page content-page" id="historyPage"><div class="page-heading"><div class="eyebrow">Library</div><h1>Library</h1></div><div class="history-tools"><input id="historySearch" type="search" placeholder="Search..."><button id="exportAll" class="subtle-button">Export all</button></div><div class="history-list" id="historyList"></div></section>
  <section class="page content-page" id="discoverPage"><div class="page-heading"><div class="eyebrow">Explore</div><h1>Explore</h1><p>Learn something, create an image, or write and edit.</p></div><div class="reference-explore"><button class="reference-explore-item" data-prompt-ar="ساعدني على تعلّم موضوع جديد خطوة بخطوة." data-prompt-en="Help me learn something new step by step."><span>♧</span>Learn something</button><button class="reference-explore-item" data-prompt-ar="ساعدني في إنشاء فكرة لصورة." data-prompt-en="Help me create an image idea."><span>▧</span>Create an image</button><button class="reference-explore-item" data-prompt-ar="ساعدني في كتابة نص أو تحريره." data-prompt-en="Help me write or edit something."><span>✎</span>Write or edit</button></div></section>
- <section class="page content-page" id="settingsPage"><div class="page-heading"><div class="eyebrow">Customize</div><h1>Customize</h1></div><div class="settings-card"><div class="setting-row"><div><b>Language</b></div><select id="languageSelect"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></div><button class="danger-button" id="clearChats">Clear all chats</button></div></section>
+ <section class="page content-page" id="settingsPage">
+  <div class="page-heading"><div class="eyebrow" data-i18n="preferences">التفضيلات</div><h1 data-i18n="settingsTitle">الإعدادات</h1><p data-i18n="settingsCopy">إدارة مساحة عمل قلم.</p></div>
+  <div class="settings-groups">
+   <div class="settings-group"><div class="settings-group-title" data-i18n="generalGroup">عام</div><div class="setting-row"><div><b data-i18n="language">اللغة</b><small data-i18n="languageDesc">لغة واجهة التطبيق</small></div><select id="languageSelect"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></div><div class="setting-row"><div><b data-i18n="appearance">المظهر</b><small data-i18n="appearanceDesc">أسود مع أبيض وأزرق هادئ</small></div><span class="setting-value" data-i18n="darkTheme">داكن</span></div></div>
+   <div class="settings-group"><div class="settings-group-title" data-i18n="workGroup">مساحة العمل</div><div class="setting-row"><div><b data-i18n="shortcuts">الاختصارات</b><small data-i18n="shortcutsDesc">مهام جاهزة للبريد والعمل والتخطيط</small></div><button class="setting-action" type="button" data-go-work="1" data-i18n="open">فتح</button></div><div class="setting-row"><div><b data-i18n="aiConnection">اتصال الذكاء الاصطناعي</b><small data-i18n="aiConnectionDesc">Gemini عبر Cloudflare Pages</small></div><span class="setting-value" data-i18n="connected">متصل بالكود</span></div></div>
+   <div class="settings-group"><div class="settings-group-title" data-i18n="privacyGroup">الخصوصية والبيانات</div><div class="setting-row"><div><b data-i18n="storageTitle">حفظ المحادثات</b><small data-i18n="storageDesc">محفوظة محليًا في هذا المتصفح</small></div><span class="setting-value" data-i18n="localOnly">على هذا الجهاز</span></div><button class="danger-button" id="clearChats" data-i18n="clearChats">حذف جميع المحادثات</button></div>
+  </div>
+ </section>
  <div class="composer-wrap" id="composerWrap">
   <form class="composer" id="chatForm" aria-label="اكتب إلى قلم">
    <button class="composer-icon attach-control" id="attachButton" type="button" aria-label="إرفاق ملف" title="إرفاق ملف">＋</button>
