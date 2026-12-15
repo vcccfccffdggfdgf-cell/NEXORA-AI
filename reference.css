@@ -567,3 +567,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  .manager-hero-mark{display:none}
  .manager-overview-card small{font-size:11px!important}
 }
+
+
+/* Final legibility floor for dense labels and controls */
+small{font-size:12px!important}
+.composer-meta,.composer-bottom,.recent-empty,.side-section-label,.mobile-nav-item small,
+.toast,.message-actions button,.customer-date-pill,.live-call-buttons button small,
+.call-end-label,.work-section-title,.section-caption,.filter-pills button,.record-state,
+.status-pill,.setting-value,.eyebrow,.settings-group-title,.sidebar .recent-chat,
+.manager-eyebrow,.manager-live-note{font-size:12px!important}
+.manager-overview-card small{font-size:12px!important}
+.composer-bottom{line-height:1.5}
+.sidebar .recent-chat{font-size:12px!important}
