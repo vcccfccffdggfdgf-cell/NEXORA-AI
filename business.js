@@ -1,7 +1,7 @@
 // Qalam reference screens: local interactions, clearly separated from external integrations.
 (() => {
  const $=id=>document.getElementById(id);
- const toast=message=>{const n=$("toast");if(!n)return;n.textContent=message;n.classList.add("show");clearTimeout(n._timer);n._timer=setTimeout(()=>n.classList.remove("show"),2600);};
+ const toast=message=>{const n=$("toast");if(!n)return;n.textContent=message;window.translateStaticInterface?.(document.documentElement.lang,n);n.classList.add("show");clearTimeout(n._timer);n._timer=setTimeout(()=>n.classList.remove("show"),2600);};
  const openPage=page=>{if(typeof window.setPage==="function")window.setPage(page);};
  const knowledgeFile=$("knowledgeFile");
  knowledgeFile?.addEventListener("change",async event=>{
@@ -97,7 +97,7 @@
     localStorage.setItem("qalam_selected_mail",JSON.stringify({title:draft.subject,from:"مسودة محفوظة محليًا",body:draft.body||""}));
     openPage("emailSummary");
     if($("mailDetailTitle"))$("mailDetailTitle").textContent=draft.subject;
-    if($("mailDetailFrom"))$("mailDetailFrom").textContent="مسودة محفوظة محليًا";
+    if($("mailDetailFrom"))$("mailDetailFrom").textContent=document.documentElement.lang==="fr"?"Brouillon enregistré localement":document.documentElement.lang==="en"?"Draft saved locally":"مسودة محفوظة محليًا";
     if($("mailDetailBody"))$("mailDetailBody").textContent=draft.body||"";
    });
    mailDraftList.appendChild(row);
