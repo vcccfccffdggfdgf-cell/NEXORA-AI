@@ -728,7 +728,7 @@ $("fileInput").addEventListener("change",async e=>{
  e.target.value="";
 });
 
-$("voiceButton").addEventListener("click",()=>{
+$("voiceButton")?.addEventListener("click",()=>{
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){toast(t("voiceUnsupported"));return;}
  const recognition=new SR();
@@ -738,7 +738,7 @@ $("voiceButton").addEventListener("click",()=>{
  recognition.onresult=e=>{$("messageInput").value+=($("messageInput").value?" ":"")+e.results[0][0].transcript;};
  try{recognition.start();}catch{toast(t("voiceUnsupported"));}
 });
-$("voiceModeButton").addEventListener("click",toggleVoiceMode);
+$("voiceModeButton")?.addEventListener("click",toggleVoiceMode);
 
 $("topVoiceButton")?.addEventListener("click",toggleVoiceMode);
  $("sidebarSearch")?.addEventListener("input",renderRecent);
