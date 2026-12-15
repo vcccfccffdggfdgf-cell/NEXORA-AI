@@ -1100,3 +1100,110 @@ html[dir="rtl"] .draft-modal-actions{justify-content:flex-start}
  .settings-reference-content{padding-inline:1px}
  .settings-reference-row{min-height:54px!important}
 }
+
+
+/* Qalam focused repair: one predictable composer layout and readable settings. */
+#chatForm.composer{
+  display:grid!important;
+  grid-template-columns:40px minmax(0,1fr) 40px!important;
+  grid-template-areas:"attach entry action"!important;
+  align-items:center!important;
+  gap:9px!important;
+  width:min(100%,820px)!important;
+  min-height:62px!important;
+  height:auto!important;
+  margin:0 auto!important;
+  padding:8px 10px!important;
+  border:1px solid #35445a!important;
+  border-radius:18px!important;
+  background:#17243a!important;
+  box-shadow:none!important;
+  direction:ltr!important;
+  flex-wrap:initial!important;
+}
+#chatForm #attachButton{
+  grid-area:attach!important;
+  order:initial!important;
+  width:38px!important;height:38px!important;min-width:38px!important;
+  margin:0!important;padding:0!important;
+  justify-self:center!important;
+  border:0!important;border-radius:50%!important;
+  background:#263752!important;color:#f2f5fa!important;
+  display:grid!important;place-items:center!important;
+}
+#chatForm #messageInput{
+  grid-area:entry!important;
+  order:initial!important;
+  display:block!important;
+  width:100%!important;min-width:0!important;
+  min-height:40px!important;max-height:132px!important;
+  margin:0!important;padding:8px 5px!important;
+  border:0!important;outline:0!important;box-shadow:none!important;
+  border-radius:0!important;background:transparent!important;
+  color:#f5f7fb!important;
+  font:14px/1.65 "Noto Sans Arabic","DM Sans",sans-serif!important;
+  text-align:start!important;resize:none!important;
+}
+html[dir="rtl"] #chatForm #messageInput{direction:rtl!important}
+html[dir="ltr"] #chatForm #messageInput{direction:ltr!important}
+#chatForm #messageInput::placeholder{color:#9ba9bd!important;opacity:1}
+#chatForm .send-button,#chatForm #stopButton{
+  grid-area:action!important;
+  order:initial!important;
+  width:40px!important;height:40px!important;min-width:40px!important;
+  margin:0!important;padding:0!important;
+  justify-self:center!important;align-self:center!important;
+  border:0!important;border-radius:50%!important;
+}
+#chatForm .send-button{
+  display:grid!important;place-items:center!important;
+  background:#f1f5fa!important;color:#111d30!important;
+  font-size:22px!important;line-height:1!important;
+}
+#chatForm:has(#stopButton:not([hidden])) .send-button{display:none!important}
+#chatForm #stopButton:not([hidden]){
+  display:grid!important;place-items:center!important;
+  background:#d8b15d!important;color:#17233a!important;
+}
+#chatForm #stopButton[hidden]{display:none!important}
+#composerWrap{width:100%!important;flex:0 0 auto!important;padding:8px 14px calc(10px + env(safe-area-inset-bottom))!important}
+.settings-reference-content{width:min(100%,680px)!important;margin:0 auto!important;padding:8px 0 24px!important}
+.settings-reference-card{
+  display:flex!important;flex-direction:column!important;
+  padding:0 12px!important;margin:0!important;
+  border:1px solid #2a3c58!important;border-radius:14px!important;
+  background:#14223a!important;overflow:hidden!important;
+}
+.settings-reference-row{
+  min-height:56px!important;display:flex!important;align-items:center!important;
+  gap:12px!important;padding:9px 3px!important;
+  border:0!important;border-bottom:1px solid #293b56!important;
+  background:transparent!important;color:#edf2fa!important;
+}
+.settings-reference-card .settings-reference-row:last-child{border-bottom:0!important}
+.settings-row-icon{
+  width:24px!important;height:24px!important;flex:0 0 24px!important;
+  display:grid!important;place-items:center!important;
+  color:#d8b15d!important;font-size:0!important;
+}
+.settings-row-icon svg{
+  display:block!important;width:19px!important;height:19px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.settings-reference-row b{font-size:12px!important;font-weight:500!important;line-height:1.5!important}
+.settings-reference-row select{
+  max-width:132px!important;margin-inline-start:auto!important;
+  padding:7px 9px!important;border:1px solid #344766!important;
+  border-radius:8px!important;background:#1b2d49!important;
+  color:#f0f3f8!important;font-size:12px!important;text-align:center!important;
+}
+.settings-value{margin-inline-start:auto!important;color:#aebbd0!important;font-size:11px!important}
+.settings-action-row .setting-chevron{margin-inline-start:auto!important}
+@media(max-width:600px){
+  #chatForm.composer{grid-template-columns:36px minmax(0,1fr) 38px!important;gap:7px!important;min-height:56px!important;padding:6px 8px!important}
+  #chatForm #attachButton{width:34px!important;height:34px!important;min-width:34px!important}
+  #chatForm .send-button,#chatForm #stopButton{width:36px!important;height:36px!important;min-width:36px!important}
+  #composerWrap{padding:7px 10px calc(9px + env(safe-area-inset-bottom))!important}
+  .settings-reference-row{min-height:54px!important}
+}
