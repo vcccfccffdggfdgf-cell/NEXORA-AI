@@ -66,7 +66,7 @@ function applyLanguage(lang){
  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  document.querySelectorAll("[data-i18n]").forEach(el=>{
   const key=el.dataset.i18n;
-  if(translations[lang][key])el.innerHTML=translations[lang][key];
+  if(t(key)!==key)el.textContent=t(key);
  });
  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
   const key=el.dataset.i18nPlaceholder;
@@ -81,7 +81,11 @@ function applyLanguage(lang){
 }
 
 let currentPage="home";
-const pageTitles={home:"",schedule:"جدول الأسبوع",files:"الملفات",profile:"الملف الشخصي",settings:"الإعدادات",reception:"موظف الاستقبال",calls:"المكالمات",messages:"البريد",conversation:"عيادة الأسنان",liveCall:"",tasks:"المهام",projects:"المشاريع",emailSummary:"تلخيص بريد اليوم",history:"السجل",discover:"استكشف",work:"مساحة العمل"};
+const pageTitles={home:"",schedule:"المواعيد",files:"الملفات",profile:"مساحة العمل",settings:"الإعدادات",reception:"خدمة العملاء · معاينة",calls:"المكالمات · معاينة",messages:"البريد",conversation:"محادثة تجريبية",liveCall:"",tasks:"المهام",projects:"المشاريع",emailSummary:"تفاصيل الرسالة",history:"سجل المحادثات",discover:"استكشف",work:"مركز العمل"};
+const pageTitlesByLanguage={
+ en:{schedule:"Schedule",files:"Files",profile:"Workspace",settings:"Settings",reception:"Customer service · Preview",calls:"Calls · Preview",messages:"Email",conversation:"Demo conversation",tasks:"Tasks",projects:"Projects",emailSummary:"Message details",history:"Conversation history",discover:"Explore",work:"Work center"},
+ fr:{schedule:"Agenda",files:"Fichiers",profile:"Espace de travail",settings:"Paramètres",reception:"Service client · Aperçu",calls:"Appels · Aperçu",messages:"E-mails",conversation:"Conversation de démonstration",tasks:"Tâches",projects:"Projets",emailSummary:"Détails du message",history:"Historique",discover:"Découvrir",work:"Espace de travail"}
+};
 const pageBack={schedule:"home",files:"home",profile:"settings",settings:"home",reception:"home",calls:"home",messages:"home",conversation:"messages",liveCall:"calls",tasks:"home",projects:"home",emailSummary:"home",history:"home",discover:"home",work:"home"};
 const leftActions={home:"search",schedule:"edit",files:"upload",profile:"edit",reception:"settings",messages:"compose",conversation:"phone",tasks:"add",projects:"add"};
 const composerPages=["home","schedule","files"];
@@ -102,7 +106,7 @@ function updateTopbar(page){
  if(header)header.hidden=page==="liveCall"||page==="conversation";
  if(left){left.hidden=!action;left.innerHTML=icons[action]||icons.search;left.setAttribute("aria-label",({search:"بحث",edit:"تعديل أو إضافة",upload:"رفع ملف",settings:"الإعدادات",compose:"كتابة رسالة",phone:"اتصال",add:"إضافة"})[action]||"");}
  if(right){right.hidden=false;right.innerHTML=page==="home"?icons.menu:icons.back;right.setAttribute("aria-label",page==="home"?"القائمة":"رجوع");}
- if(title)title.textContent=pageTitles[page]||"";
+ if(title)title.textContent=pageTitlesByLanguage[currentLang]?.[page]??pageTitles[page]??"";
  document.body.dataset.qalamPage=page;
 }
 function setPage(page){
@@ -372,14 +376,8 @@ function enterProfileEdit(){
  $("profileNameInput").focus();
 }
 function addProject(){
- const name=prompt("اسم المشروع الجديد");if(!name||!name.trim())return;
- const host=document.querySelector("#projectsPage .extra-page-content");if(!host)return;
- host.querySelector(".files-empty-state")?.remove();
- const card=document.createElement("button");card.className="project-reference-card";
- card.innerHTML='<span class="project-icon">◇</span><span><b></b><small>مشروع جديد</small><i><span style="width:0%"></span></i></span><em>0%</em>';
- card.querySelector("b").textContent=name.trim();host.appendChild(card);
- let saved=[];try{saved=JSON.parse(localStorage.getItem("qalam_extra_projects_v1")||"[]");}catch{}
- saved.unshift(name.trim());localStorage.setItem("qalam_extra_projects_v1",JSON.stringify(saved.slice(0,20)));
+ setPage("projects");
+ $("newProjectInput")?.focus();
 }
 function exportChats(){
  const data=JSON.stringify(chats,null,2);
@@ -445,7 +443,7 @@ $("overlay").addEventListener("click",()=>{
 $("topSearch").addEventListener("click",()=>{
  switch(currentPage){
   case "home": setPage("history"); $("historySearch")?.focus(); break;
-  case "schedule": $("addScheduleItem")?.click(); break;
+  case "schedule": $("scheduleTitle")?.focus(); break;
   case "files": $("knowledgeFile")?.click(); break;
   case "profile": enterProfileEdit(); break;
   case "reception": setPage("settings"); break;
@@ -517,36 +515,34 @@ $("stopButton").addEventListener("click",()=>{
 function loadLocalPreferences(){
  try{
   const saved=JSON.parse(localStorage.getItem("qalam_preferences")||"{}");
-  if($("notificationsToggle"))$("notificationsToggle").checked=saved.notifications!==false;
   if($("memoryToggle"))$("memoryToggle").checked=saved.memory!==false;
   if($("responseStyleSelect"))$("responseStyleSelect").value=saved.responseStyle||"balanced";
-  if($("profileNameInput"))$("profileNameInput").value=localStorage.getItem("qalam_profile_name")||"اسم المستخدم";
-  if($("profileEmailInput"))$("profileEmailInput").value=localStorage.getItem("qalam_profile_email")||"example@mail.com";
-  const name=$("profileNameInput")?.value||"اسم المستخدم",email=$("profileEmailInput")?.value||"example@mail.com";
+  const name=localStorage.getItem("qalam_profile_name")||"مساحة العمل";
+  if($("profileNameInput"))$("profileNameInput").value=name;
   if($("profileDisplayName"))$("profileDisplayName").textContent=name;
-  if($("profileDisplayEmail"))$("profileDisplayEmail").textContent=email;
   if($("settingsProfileName"))$("settingsProfileName").textContent=name;
-  if($("settingsProfileEmail"))$("settingsProfileEmail").textContent=email;
  }catch{}
 }
 function saveLocalPreferences(){
- const data={notifications:$("notificationsToggle")?.checked!==false,memory:$("memoryToggle")?.checked!==false,responseStyle:$("responseStyleSelect")?.value||"balanced"};
+ const data={memory:$("memoryToggle")?.checked!==false,responseStyle:$("responseStyleSelect")?.value||"balanced"};
  localStorage.setItem("qalam_preferences",JSON.stringify(data));
 }
 $("profileForm")?.addEventListener("submit",event=>{
  event.preventDefault();
- const name=$("profileNameInput").value.trim(),email=$("profileEmailInput").value.trim();
- if(!name||!email||!email.includes("@")){toast("تحقق من الاسم والبريد الإلكتروني.");return;}
- localStorage.setItem("qalam_profile_name",name);localStorage.setItem("qalam_profile_email",email);
+ const name=$("profileNameInput").value.trim();
+ if(!name){toast("اكتب اسم مساحة العمل.");return;}
+ localStorage.setItem("qalam_profile_name",name);
  if($("profileDisplayName"))$("profileDisplayName").textContent=name;
- if($("profileDisplayEmail"))$("profileDisplayEmail").textContent=email;
  if($("settingsProfileName"))$("settingsProfileName").textContent=name;
- if($("settingsProfileEmail"))$("settingsProfileEmail").textContent=email;
  $("profileForm").querySelectorAll("input").forEach(input=>input.disabled=true);
- $("profileEditActions").hidden=true;toast("حُفظت بيانات العرض على هذا الجهاز.");
+ $("profileEditActions").hidden=true;toast("تم حفظ الاسم على هذا الجهاز.");
 });
 $("cancelProfileEdit")?.addEventListener("click",()=>{
- 
+ loadLocalPreferences();
+ $("profileForm")?.querySelectorAll("input").forEach(input=>input.disabled=true);
+ $("profileEditActions").hidden=true;
+});
+
 // Patient contact demo: local-only records; never sends an external SMS or places a call.
 (()=>{
  const key="qalam_patient_demo_v1";
@@ -599,12 +595,10 @@ $("cancelProfileEdit")?.addEventListener("click",()=>{
  render();
 })();
 
-loadLocalPreferences();$("profileForm").querySelectorAll("input").forEach(input=>input.disabled=true);$("profileEditActions").hidden=true;
-});
+loadLocalPreferences();
+$("profileForm")?.querySelectorAll("input").forEach(input=>input.disabled=true);
+$("profileEditActions").hidden=true;
 ["notificationsToggle","memoryToggle","responseStyleSelect"].forEach(id=>$(id)?.addEventListener("change",saveLocalPreferences));
-$("upgradePlanButton")?.addEventListener("click",()=>toast("الاشتراكات غير مفعّلة في هذه النسخة."));
-$("profileLogout")?.addEventListener("click",()=>toast("لا توجد جلسة تسجيل دخول فعلية مرتبطة بهذا النموذج."));
-$("settingsLogout")?.addEventListener("click",()=>toast("لا توجد جلسة تسجيل دخول فعلية مرتبطة بهذا النموذج."));
 document.querySelectorAll("[data-settings-action]").forEach(button=>button.addEventListener("click",()=>{
  const action=button.dataset.settingsAction;
  if(action==="instructions"){
