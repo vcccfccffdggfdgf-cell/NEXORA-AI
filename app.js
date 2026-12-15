@@ -547,6 +547,7 @@ $("cancelProfileEdit")?.addEventListener("click",()=>{
  const key="qalam_patient_demo_v1";
  const read=()=>{try{const x=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(x)?x:[];}catch{return [];}};
  let patients=read(),active=null;
+ const count=$("patientDemoCount");if(count)count.textContent=String(patients.length);
  const $=id=>document.getElementById(id);
  const save=()=>localStorage.setItem(key,JSON.stringify(patients));
  const render=()=>{
