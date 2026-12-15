@@ -354,3 +354,24 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sidebar-search-field.show{display:block!important;max-width:100%;margin:7px 0 9px}.sidebar-search-field.show input{width:100%;height:38px;padding:0 11px;border:1px solid var(--q-border);border-radius:11px;background:#192d4e;color:var(--q-white);font-size:11px;outline:0}
 
 #stopButton[hidden]{display:none!important}#stopButton:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;opacity:1!important;pointer-events:auto!important;cursor:pointer}.files-empty-state{padding:28px 16px;text-align:center;border:1px dashed var(--q-border);border-radius:14px;margin:12px 0;color:var(--q-muted)}.files-empty-state b{display:block;color:var(--q-white);margin:8px}.files-empty-state p{font-size:12px;line-height:1.8}.sidebar-profile-button{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--q-muted);text-align:start;cursor:pointer}.sidebar-profile-button:hover{background:var(--q-panel);color:var(--q-white)}
+/* Patient communication demo panel */
+.patient-demo-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin:10px 0 16px}
+.patient-demo-form input,.patient-demo-compose input{min-width:0;background:#172b4c;border:1px solid #2a416b;border-radius:12px;padding:12px;color:#eef2fa;font-size:12px}
+.patient-demo-layout{display:grid;grid-template-columns:minmax(120px,.8fr) minmax(0,1.5fr);gap:10px;min-height:290px}
+.patient-demo-list,.patient-demo-chat{min-width:0;border:1px solid #263d63;border-radius:15px;background:#12213f;padding:9px}
+.patient-demo-list{display:flex;flex-direction:column;gap:6px;max-height:360px;overflow:auto}
+.patient-demo-row{display:flex;flex-direction:column;gap:4px;text-align:right;padding:10px;border:1px solid transparent;border-radius:10px;background:#192e50;color:#eef2fa}
+.patient-demo-row small,.patient-demo-chat-head small{color:#91a0b8;font-size:10px;overflow-wrap:anywhere}
+.patient-demo-row.selected{border-color:var(--q-gold);background:#21385d}
+.patient-demo-chat{display:flex;flex-direction:column;min-height:290px}
+.patient-demo-chat-head{display:flex;flex-direction:column;gap:4px;padding:5px 4px 10px;border-bottom:1px solid #263d63}
+.patient-demo-transcript{display:flex;flex:1;flex-direction:column;gap:8px;overflow:auto;padding:10px 2px;max-height:260px}
+.patient-demo-message{max-width:92%;padding:9px 11px;border-radius:12px;background:#1a3052;font-size:11px;line-height:1.7;overflow-wrap:anywhere}
+.patient-demo-message.patient{align-self:flex-start;background:#20375d}
+.patient-demo-message.assistant{align-self:flex-end;background:#27314a;border:1px solid #655b3c}
+.patient-demo-message p{margin:4px 0 0;white-space:pre-wrap}
+.patient-demo-compose{display:flex;gap:6px;padding-top:8px}
+.patient-demo-compose input{flex:1}
+.patient-demo-compose button{border:0;border-radius:12px;background:var(--q-gold);color:#15233d;padding:0 14px;font-weight:700}
+.patient-demo-compose button:disabled{opacity:.4}
+@media(max-width:600px){.patient-demo-form{grid-template-columns:1fr}.patient-demo-layout{grid-template-columns:1fr}.patient-demo-list{max-height:130px}.patient-demo-chat{min-height:280px}}
