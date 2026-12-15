@@ -23,7 +23,7 @@
  <div class="sidebar-divider"></div>
  <div class="recent-title" data-i18n="recent">Recents</div>
  <label class="sidebar-search-field" id="sidebarSearchField"><input id="sidebarSearch" type="search" placeholder="Search conversations..." aria-label="Search conversations"></label>
- <div class="recent-list" id="recentList"></div><div class="sidebar-history-shortcuts"><div class="recent-title">أدوات التشغيل</div><button data-page="reception">موظف الاستقبال</button><button data-page="calls">المكالمات</button></div>
+ <div class="recent-list" id="recentList"></div>
  <div class="sidebar-bottom"><button class="sidebar-profile-button" data-page="profile">♙ <span>الملف الشخصي</span></button><button class="sidebar-chat-button" id="newChat"><span>✎</span> <span data-i18n="newChat">محادثة جديدة</span></button><button class="sidebar-settings-button" data-page="settings" aria-label="الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
  </aside>
 <main class="main">
@@ -48,7 +48,7 @@
    <div class="manager-lower-grid">
     <section class="manager-panel manager-priority-panel">
      <div class="manager-panel-head"><div><span>ابدأ من هنا</span><h2>أولوياتك</h2></div><button data-page="tasks">عرض المهام <b>‹</b></button></div>
-     <div class="manager-empty-priority"><span class="manager-empty-icon">✓</span><div><b>لا توجد أولويات مسجّلة هنا بعد</b><p>أضف مهامك، وستجدها في مكان واحد لمتابعتها.</p></div></div>
+     <div class="manager-priority-content" id="managerPriorityContent"><div class="manager-empty-priority"><span class="manager-empty-icon">✓</span><div><b>لا توجد مهام مسجّلة بعد</b><p>أضف مهامك لتظهر أولوياتك هنا.</p></div></div></div>
      <button class="manager-primary-action" data-page="tasks">＋ إضافة مهمة</button>
     </section>
     <section class="manager-panel manager-assistant-panel">
@@ -82,25 +82,24 @@
  <section class="page content-page" id="discoverPage"><div class="page-heading"><div class="eyebrow">Explore</div><h1>Explore</h1><p>Learn something, create an image, or write and edit.</p></div><div class="reference-explore"><button class="reference-explore-item" data-prompt-ar="ساعدني على تعلّم موضوع جديد خطوة بخطوة." data-prompt-en="Help me learn something new step by step."><span>♧</span>Learn something</button><button class="reference-explore-item" data-prompt-ar="ساعدني في إنشاء فكرة لصورة." data-prompt-en="Help me create an image idea."><span>▧</span>Create an image</button><button class="reference-explore-item" data-prompt-ar="ساعدني في كتابة نص أو تحريره." data-prompt-en="Help me write or edit something."><span>✎</span>Write or edit</button></div></section>
  <section class="page content-page reference-page" id="settingsPage">
  <div class="settings-reference-content">
-  <button class="settings-profile-entry" data-page="profile"><span class="settings-profile-avatar">♙</span><span><b id="settingsProfileName">اسم المستخدم</b><small id="settingsProfileEmail">example@mail.com</small></span><span class="setting-chevron">‹</span></button>
+  <button class="settings-profile-entry" data-page="profile"><span class="settings-profile-avatar">Q</span><span><b id="settingsProfileName">مساحة العمل</b><small id="settingsProfileEmail">ملف محلي على هذا الجهاز</small></span><span class="setting-chevron">‹</span></button>
   <div class="reference-section-caption">عام</div>
   <div class="settings-reference-card">
    <label class="settings-reference-row"><span class="settings-row-icon">◎</span><b>اللغة</b><select id="languageSelect"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></label>
    <div class="settings-reference-row"><span class="settings-row-icon">☾</span><b>المظهر</b><span class="settings-value">داكن</span></div>
-   <label class="settings-reference-row"><span class="settings-row-icon">♧</span><b>الإشعارات</b><span class="settings-spacer"></span><input class="reference-switch" type="checkbox" id="notificationsToggle" checked></label>
+   <div class="settings-reference-row"><span class="settings-row-icon">ⓘ</span><b>حالة التطبيق</b><span class="settings-spacer"></span><span class="settings-value">نسخة محلية</span></div>
   </div>
   <div class="reference-section-caption">الذكاء الاصطناعي</div>
   <div class="settings-reference-card">
    <label class="settings-reference-row"><span class="settings-row-icon">☷</span><b>أسلوب الردود</b><select id="responseStyleSelect"><option value="balanced">متوازن</option><option value="professional">احترافي</option><option value="detailed">مفصل</option></select></label>
    <button class="settings-reference-row settings-action-row" data-settings-action="instructions"><span class="settings-row-icon">✎</span><b>التعليمات المخصصة</b><span class="setting-chevron">‹</span></button>
-   <label class="settings-reference-row"><span class="settings-row-icon">▣</span><b>الذاكرة</b><span class="settings-spacer"></span><input class="reference-switch" type="checkbox" id="memoryToggle" checked></label>
+   <label class="settings-reference-row"><span class="settings-row-icon">▣</span><b>استخدام سياق المحادثة</b><span class="settings-spacer"></span><input class="reference-switch" type="checkbox" id="memoryToggle" checked></label>
   </div>
   <div class="reference-section-caption">الأمان</div>
   <div class="settings-reference-card">
    <button class="settings-reference-row settings-action-row" data-settings-action="connections"><span class="settings-row-icon">↗</span><b>الحسابات المرتبطة</b><span class="setting-chevron">‹</span></button>
    <button class="settings-reference-row settings-action-row" data-settings-action="privacy"><span class="settings-row-icon">⬡</span><b>الخصوصية والبيانات</b><span class="setting-chevron">‹</span></button>
   </div>
-  <button class="logout-button" id="settingsLogout">↪ تسجيل الخروج</button>
   <p class="settings-footnote">هذه إعدادات نسخة المعاينة وتحفظ على هذا الجهاز.</p>
  </div>
 </section>
@@ -111,24 +110,24 @@
   <div class="reference-file-list task-list" id="taskList"><div class="files-empty-state"><b>لا توجد مهام بعد</b><p>أضف أول مهمة من الحقل أعلاه.</p></div>  </div></div>
 </section>
  <section class="page content-page reference-page" id="projectsPage"><div class="extra-page-content">
- <div class="reference-section-caption">مشاريعك</div><div class="files-empty-state"><b>لا توجد مشاريع بعد</b><p>أنشئ مشروعًا عندما تبدأ عملًا جديدًا.</p></div>
+ <div class="reference-section-caption">المشاريع</div>
+ <form class="add-item-form" id="projectForm"><input id="newProjectInput" type="text" maxlength="70" placeholder="اسم المشروع الجديد..." required><button type="submit" aria-label="إضافة مشروع">＋</button></form>
+ <div class="project-list" id="projectsList"><div class="files-empty-state"><b>لا توجد مشاريع بعد</b><p>أضف مشروعك الأول لمتابعة العمل عليه.</p></div></div>
  
  
  
  </div></section>
  <section class="page content-page reference-page" id="profilePage">
  <div class="profile-content">
-  <div class="profile-hero"><div class="profile-avatar">♙</div><h2 id="profileDisplayName">اسم المستخدم</h2><p id="profileDisplayEmail">example@mail.com</p><div class="profile-plan"><span>الخطة المجانية</span><button type="button" id="upgradePlanButton">ترقية</button></div></div>
-  <div class="reference-section-caption">معلومات الحساب</div>
+  <div class="profile-hero"><div class="profile-avatar">Q</div><h2 id="profileDisplayName">مساحة العمل</h2><p id="profileDisplayEmail">ملف محلي محفوظ على هذا الجهاز</p></div>
+  <div class="reference-section-caption">اسم مساحة العمل</div>
   <form class="profile-info-card" id="profileForm">
-   <label class="profile-info-row"><span>♙</span><b>الاسم</b><input id="profileNameInput" value="اسم المستخدم" maxlength="50" disabled><span class="profile-row-chevron">‹</span></label>
-   <label class="profile-info-row"><span>✉</span><b>البريد الإلكتروني</b><input id="profileEmailInput" value="example@mail.com" maxlength="100" disabled><span class="profile-row-chevron">‹</span></label>
-   <div class="profile-info-row"><span>♙</span><b>كلمة المرور</b><span class="profile-static-value">••••••••</span><span class="profile-row-chevron">‹</span></div>
-   <div class="profile-edit-actions" id="profileEditActions" hidden><button type="submit" class="gold-pill">حفظ التعديلات</button><button type="button" class="ghost-pill" id="cancelProfileEdit">إلغاء</button></div>
+   <label class="profile-info-row"><span>Q</span><b>الاسم</b><input id="profileNameInput" value="مساحة العمل" maxlength="50" disabled><span class="profile-row-chevron">‹</span></label>
+   <div class="profile-edit-actions" id="profileEditActions" hidden><button type="submit" class="gold-pill">حفظ</button><button type="button" class="ghost-pill" id="cancelProfileEdit">إلغاء</button></div>
   </form>
-  <div class="reference-section-caption">الحسابات المرتبطة</div>
-  <div class="profile-linked-card"><div class="profile-linked-row"><span>البريد</span><b class="connection-state">غير متصل</b></div><div class="profile-linked-row"><span>التقويم</span><b class="connection-state">غير متصل</b></div></div>
-  <button class="logout-button" id="profileLogout">↪ تسجيل الخروج</button>
+  <div class="reference-section-caption">حالة الخدمات</div>
+  <div class="profile-linked-card"><div class="profile-linked-row"><span>البريد الإلكتروني</span><b class="connection-state">غير متصل</b></div><div class="profile-linked-row"><span>التقويم</span><b class="connection-state">غير متصل</b></div></div>
+  <p class="settings-footnote">لا يوجد تسجيل دخول أو حساب سحابي في هذه النسخة. بيانات مساحة العمل محفوظة محليًا على هذا الجهاز.</p>
  </div>
 </section>
  <section class="page content-page reference-page" id="receptionPage"><div class="reception-reference-content">
@@ -162,9 +161,9 @@
  </div></section>
  <section class="page content-page reference-page" id="schedulePage">
  <div class="schedule-conversation">
-  <div class="reference-section-caption">مواعيدك المحفوظة على هذا الجهاز</div>
-  <p class="prototype-note">أضف مواعيدك هنا. لا توجد مزامنة مع تقويم خارجي أو تذكيرات تلقائية في هذه النسخة.</p>
-  <div class="schedule-add-row"><button type="button" class="outline-gold-button" id="addScheduleItem">＋ إضافة موعد</button></div>
+  <div class="reference-section-caption">المواعيد المحفوظة على هذا الجهاز</div>
+  <p class="prototype-note">تُحفظ المواعيد على هذا الجهاز فقط، دون مزامنة خارجية أو تنبيهات تلقائية.</p>
+  <form class="add-item-form schedule-add-form" id="scheduleForm"><input id="scheduleTitle" type="text" maxlength="80" placeholder="عنوان الموعد..." required><input id="scheduleTime" type="text" maxlength="50" placeholder="التاريخ أو الوقت (اختياري)"><button type="submit" aria-label="إضافة موعد">＋</button></form>
   <div class="schedule-extra-list" id="scheduleExtraList"></div>
  </div>
 </section>
