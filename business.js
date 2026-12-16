@@ -19,7 +19,23 @@
  const modal=$("referenceModal");let currentSummary="";
  function showModal(title,body,localizeBody=false){currentSummary=body||"";if($("referenceModalTitle"))$("referenceModalTitle").textContent=window.translateQalamText?.(title||"معاينة")||title||"معاينة";if($("referenceModalBody"))$("referenceModalBody").textContent=localizeBody?(window.translateQalamText?.(body)||body):(body||"");if(modal)modal.hidden=false;window.translateStaticInterface?.(document);}
  document.addEventListener("click",event=>{
-  const projectButton=event.target.closest(".project-reference-card");
+  const projectDelete=event.target.closest(".project-delete");
+  if(projectDelete){
+   event.preventDefault();event.stopPropagation();
+   const projects=(()=>{try{const value=JSON.parse(localStorage.getItem("qalam_extra_projects_v1")||"[]");return Array.isArray(value)?value:[];}catch{return [];}})();
+   const index=Number(projectDelete.dataset.projectIndex);
+   if(Number.isInteger(index)&&index>=0&&index<projects.length){projects.splice(index,1);localStorage.setItem("qalam_extra_projects_v1",JSON.stringify(projects));renderProjects();renderManagerOverview();toast("تم حذف المشروع من هذا الجهاز.");}
+   return;
+  }
+  const fileDelete=event.target.closest(".reference-file-delete");
+  if(fileDelete){
+   event.preventDefault();event.stopPropagation();
+   const files=(()=>{try{const value=JSON.parse(localStorage.getItem("qalam_uploaded_files")||"[]");return Array.isArray(value)?value:[];}catch{return [];}})();
+   const index=Number(fileDelete.dataset.fileIndex);
+   if(Number.isInteger(index)&&index>=0&&index<files.length){files.splice(index,1);localStorage.setItem("qalam_uploaded_files",JSON.stringify(files));window.renderUploadedFiles?.();window.renderQalamDashboard?.();toast("تمت إزالة الملف من القائمة المحلية.");}
+   return;
+  }
+  const projectButton=event.target.closest(".project-open");
   if(projectButton){const projectName=projectButton.querySelector("b")?.textContent||"مشروع جديد";showModal("مشروع: "+projectName,"ساعدني في تنظيم مشروع باسم: "+projectName+". أنشئ هدفًا واضحًا، ومراحل العمل، والمهام، والأولويات، والجدول الزمني، والمخرجات المطلوبة. اسألني عن التفاصيل الناقصة قبل افتراضها.");}
   const fileButton=event.target.closest(".reference-file-row");
   if(fileButton)showModal(fileButton.dataset.fileName||"معاينة الملف",fileButton.dataset.fileSummary||"لا يوجد ملخص متاح لهذا الملف.");
@@ -189,24 +205,30 @@
  }));
  // Local projects: create and restore actual user-entered project names.
  const projectHost=$("projectsList");
- function renderProject(name){
-  projectHost?.querySelector(".files-empty-state")?.remove();
+ function renderProject(name,index){
   if(!projectHost)return;
-  const card=document.createElement("button");card.type="button";card.className="project-reference-card";
-  card.innerHTML='<span class="project-icon">◇</span><span><b></b><small>مشروع محفوظ على هذا الجهاز</small></span><em>›</em>';
-  card.querySelector("b").textContent=name;projectHost.appendChild(card);window.translateStaticInterface?.(document);
+  const card=document.createElement("div");card.className="project-reference-card";
+  const open=document.createElement("button");open.type="button";open.className="project-open";open.dataset.projectIndex=String(index);
+  open.innerHTML='<span class="project-icon">◇</span><span><b></b><small>مشروع محفوظ على هذا الجهاز</small></span><em>›</em>';
+  open.querySelector("b").textContent=name;
+  const remove=document.createElement("button");remove.type="button";remove.className="project-delete";remove.dataset.projectIndex=String(index);remove.textContent="×";remove.setAttribute("aria-label","حذف المشروع");remove.title="حذف المشروع";
+  card.append(open,remove);projectHost.appendChild(card);window.translateStaticInterface?.(document);
  }
- if(projectHost){
+ function renderProjects(){
+  if(!projectHost)return;
+  projectHost.innerHTML="";
   let projects=[];try{projects=JSON.parse(localStorage.getItem("qalam_extra_projects_v1")||"[]");}catch{}
   if(!Array.isArray(projects))projects=[];
-  projects.forEach(renderProject);
+  if(!projects.length){const empty=document.createElement("div");empty.className="files-empty-state";empty.innerHTML="<b>لا توجد مشاريع بعد</b><p>أضف مشروعك الأول لمتابعة العمل عليه.</p>";projectHost.appendChild(empty);window.translateStaticInterface?.(document);return;}
+  projects.forEach((name,index)=>renderProject(String(name),index));
  }
+ renderProjects();
  $("projectForm")?.addEventListener("submit",event=>{
   event.preventDefault();const input=$("newProjectInput"),name=input?.value.trim();if(!name)return;
   let projects=[];try{projects=JSON.parse(localStorage.getItem("qalam_extra_projects_v1")||"[]");}catch{}
   if(!Array.isArray(projects))projects=[];
   projects.unshift(name);localStorage.setItem("qalam_extra_projects_v1",JSON.stringify(projects.slice(0,30)));
-  renderProject(name);event.target.reset();toast("تم حفظ المشروع على هذا الجهاز.");
+  renderProjects();event.target.reset();toast("تم حفظ المشروع على هذا الجهاز.");
  });
  function renderManagerOverview(){
   const host=$("managerPriorityContent");if(!host)return;host.innerHTML="";
