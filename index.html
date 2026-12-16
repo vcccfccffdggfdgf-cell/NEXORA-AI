@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1a33"><meta name="description" content="Qalam — مساعد ذكاء اصطناعي للمحادثة والتعلّم والبرمجة والإبداع.">
 <title>Qalam — مساعدك الذكي</title>
-<link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="business.css"><link rel="stylesheet" href="reference.css">
+<link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="business.css"><link rel="stylesheet" href="reference.css"><link rel="stylesheet" href="qalam-polish.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -14,6 +14,7 @@
  <div class="brand-row"><a class="brand" href="#" data-page="home"><img src="mark.svg" alt=""><span>Qalam</span></a><button class="icon-btn close-sidebar mobile-only" id="closeSidebar" aria-label="إغلاق">×</button></div>
  <div class="sidebar-tools"><button class="sidebar-search-icon" id="sidebarSearchToggle" aria-label="بحث"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button></div>
  <nav class="reference-nav product-nav">
+  <button class="reference-link" data-page="dashboard"><span class="reference-icon"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><span>نظرة عامة</span></button>
   <button class="reference-link" data-page="files"><span class="reference-icon"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h7l2 2H20v10.5H3.5z"/></svg></span><span>الملفات</span></button>
   <button class="reference-link" data-page="messages"><span class="reference-icon"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></span><span>البريد</span></button>
   <button class="reference-link" data-page="tasks"><span class="reference-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m7.5 12 3 3 6-6"/></svg></span><span>المهام</span></button>
@@ -36,6 +37,45 @@
    </div>
   </div>
   <div class="messages" id="messages"></div>
+ </section>
+ <section class="page content-page manager-page" id="dashboardPage">
+  <div class="manager-dashboard">
+   <header class="manager-welcome">
+    <div><div class="eyebrow">QALAM · مساحة الإدارة</div><h1>نظرة عامة</h1><p>تابع المهام والمشاريع والمواعيد والملفات من مكان واحد.</p></div>
+    <span class="manager-local-status"><i></i> بيانات هذا الجهاز</span>
+   </header>
+   <div class="manager-metrics">
+    <article class="manager-metric"><span class="manager-metric-icon">✓</span><div><small>مهام مفتوحة</small><strong id="managerTaskCount">0</strong><em>تحتاج إلى متابعة</em></div></article>
+    <article class="manager-metric"><span class="manager-metric-icon">◇</span><div><small>المشاريع</small><strong id="managerProjectCount">0</strong><em>مشاريع محفوظة</em></div></article>
+    <article class="manager-metric"><span class="manager-metric-icon">▦</span><div><small>المواعيد</small><strong id="managerScheduleCount">0</strong><em>مواعيد محفوظة</em></div></article>
+    <article class="manager-metric"><span class="manager-metric-icon">▤</span><div><small>الملفات</small><strong id="managerFileCount">0</strong><em>ملفات في المكتبة</em></div></article>
+   </div>
+   <div class="manager-dashboard-grid">
+    <section class="manager-panel manager-priority-panel">
+     <div class="manager-panel-head"><div><h2>أولوياتك</h2><p>المهام التي ما زالت قيد التنفيذ</p></div><button type="button" data-page="tasks">عرض المهام <span>←</span></button></div>
+     <div id="managerPriorityContent"><div class="manager-empty-priority"><span class="manager-empty-icon">✓</span><div><b>لا توجد مهام مفتوحة</b><p>أضف مهمة جديدة لتظهر هنا.</p></div></div></div>
+    </section>
+    <section class="manager-panel manager-actions-panel">
+     <div class="manager-panel-head"><div><h2>ابدأ بسرعة</h2><p>اختصارات إلى أكثر الإجراءات استخداماً</p></div></div>
+     <div class="manager-quick-actions">
+      <button type="button" data-dashboard-action="task"><span>＋</span><b>إضافة مهمة</b><small>سجّل خطوة جديدة</small></button>
+      <button type="button" data-dashboard-action="schedule"><span>▦</span><b>إضافة موعد</b><small>نظّم التزاماً قادماً</small></button>
+      <button type="button" data-dashboard-action="file"><span>↑</span><b>رفع ملف</b><small>أضف مستنداً للمكتبة</small></button>
+      <button type="button" data-dashboard-action="chat"><span>✦</span><b>محادثة جديدة</b><small>اطلب مساعدة قلم</small></button>
+     </div>
+    </section>
+    <section class="manager-panel manager-activity-panel">
+     <div class="manager-panel-head"><div><h2>مساحة العمل</h2><p>الأقسام المرتبطة بلوحة الإدارة</p></div></div>
+     <div class="manager-department-links">
+      <button type="button" data-page="projects"><span>◇</span><b>المشاريع</b><small>خطط ومراحل العمل</small><i>←</i></button>
+      <button type="button" data-page="schedule"><span>▦</span><b>المواعيد</b><small>الالتزامات المحفوظة</small><i>←</i></button>
+      <button type="button" data-page="files"><span>▤</span><b>الملفات</b><small>المستندات المضافة</small><i>←</i></button>
+      <button type="button" data-page="messages"><span>✉</span><b>البريد</b><small>مسودات محلية فقط</small><i>←</i></button>
+     </div>
+    </section>
+    <p class="manager-data-note">البيانات المعروضة محفوظة محلياً على هذا الجهاز. البريد والتقويم والمزامنة الخارجية غير متصلة حالياً.</p>
+   </div>
+  </div>
  </section>
  <section class="page content-page" id="workPage">
   <div class="page-heading work-heading"><div class="eyebrow" data-i18n="workEyebrow">مركز إنجاز الأعمال</div><h1 data-i18n="workTitle">ماذا تريد إنجاز اليوم؟</h1><p data-i18n="workCopy">اختر مهمة، واكتب المطلوب. قلم يساعدك في تجهيز العمل خطوة بخطوة.</p></div>
