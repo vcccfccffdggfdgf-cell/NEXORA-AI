@@ -3,7 +3,9 @@ const $=id=>document.getElementById(id);
 const sheet=$("qalamActionSheet"),backdrop=$("qalamSheetBackdrop"),plus=$("attachButton"),file=$("fileInput");
 function close(){sheet?.classList.remove("is-open");sheet?.setAttribute("aria-hidden","true");backdrop?.classList.remove("is-visible");plus?.setAttribute("aria-expanded","false");document.body.classList.remove("qalam-sheet-open");setTimeout(()=>{if(sheet&&!sheet.classList.contains("is-open"))backdrop.hidden=true;},240);}
 function open(){if(!sheet||!backdrop)return;backdrop.hidden=false;requestAnimationFrame(()=>{sheet.classList.add("is-open");backdrop.classList.add("is-visible");});sheet.setAttribute("aria-hidden","false");plus?.setAttribute("aria-expanded","true");document.body.classList.add("qalam-sheet-open");}
-plus?.setAttribute("aria-haspopup","dialog");plus?.setAttribute("aria-expanded","false");plus?.addEventListener("click",open);
+plus?.setAttribute("aria-haspopup","dialog");plus?.setAttribute("aria-expanded","false");
+/* Capture the plus click before the legacy file-picker listener so it opens this menu only. */
+document.addEventListener("click",event=>{if(event.target.closest("#attachButton")){event.preventDefault();event.stopImmediatePropagation();open();}},true);
 $("qalamSheetClose")?.addEventListener("click",close);backdrop?.addEventListener("click",close);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
 sheet?.querySelectorAll("[data-attach-action]").forEach(button=>button.addEventListener("click",()=>{
