@@ -1301,3 +1301,42 @@ html[dir="ltr"] #chatForm #messageInput{direction:ltr!important}
 #settingsPage .settings-reference-row{box-sizing:border-box!important}
 #settingsPage .reference-section-caption{width:100%!important}
 @media(max-width:600px){#settingsPage{padding:10px 13px 22px!important}#settingsPage .settings-reference-content{width:100%!important;max-width:none!important}}
+
+
+/* Final hard overrides: stop control must remain neutral while generating. */
+#composerWrap #chatForm #stopButton,
+#composerWrap #chatForm #stopButton:not([hidden]),
+#composerWrap #chatForm #stopButton:focus,
+#composerWrap #chatForm #stopButton:active{
+  background:#263752!important;
+  background-image:none!important;
+  color:#f4f6fa!important;
+  border:1px solid #405574!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+#composerWrap #chatForm #stopButton:hover{
+  background:#314665!important;background-image:none!important;color:#fff!important;
+}
+#composerWrap #chatForm #stopButton svg{
+  width:15px!important;height:15px!important;display:block!important;
+  fill:currentColor!important;stroke:none!important;
+}
+#settingsPage{
+  display:none!important;
+  width:100%!important;max-width:100%!important;
+  align-items:stretch!important;justify-content:flex-start!important;
+  flex-direction:column!important;text-align:start!important;
+}
+#settingsPage.active{display:flex!important}
+#settingsPage>.settings-reference-content{
+  display:block!important;
+  width:100%!important;max-width:100%!important;
+  flex:1 1 100%!important;min-width:0!important;
+  margin:0!important;padding:0 0 28px!important;
+  align-self:stretch!important;box-sizing:border-box!important;
+}
+#settingsPage>.settings-reference-content>.settings-reference-card,
+#settingsPage>.settings-reference-content>.reference-section-caption{
+  width:100%!important;max-width:100%!important;
+}
