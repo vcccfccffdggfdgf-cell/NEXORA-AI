@@ -1429,3 +1429,14 @@ html,body,.app{width:100%;max-width:100%;min-width:0}
   .main{width:100%;max-width:100%;flex:1 1 0%;min-width:0}
   .page,.page.active{width:100%!important;max-width:100%!important;min-width:0!important}
 }
+
+
+/* Functional row actions */
+.schedule-delete,.task-delete,.mail-delete-draft{
+ border:1px solid #3a5074;border-radius:18px;background:transparent;color:#aebbd0;
+ min-width:34px;min-height:32px;padding:0 9px;font-size:10px;cursor:pointer;flex:0 0 auto;
+}
+.task-delete,.mail-delete-draft{width:30px;min-width:30px;height:30px;padding:0;font-size:17px}
+.schedule-delete:active,.task-delete:active,.mail-delete-draft:active{background:#263b5d;color:#fff}
+.mail-open-draft{min-width:0;flex:1;display:flex;align-items:center;gap:11px;border:0;background:transparent;color:inherit;text-align:right;padding:0}
+.mail-reference-row{display:flex;align-items:center;gap:9px}
