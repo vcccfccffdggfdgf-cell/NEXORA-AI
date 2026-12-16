@@ -293,7 +293,7 @@ function readChats(){
   })).filter(c=>c.messages.length);
  }catch{return []}
  }
-function save(){localStorage.setItem(KEY,JSON.stringify(chats))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(chats));}catch{toast(currentLang==="ar"?"مساحة التخزين ممتلئة؛ صدّر محادثاتك قبل متابعة الاستخدام.":currentLang==="fr"?"Le stockage est plein ; exportez vos conversations avant de continuer.":"Storage is full; export your conversations before continuing.");}}
 function activeChat(){return chats.find(c=>c.id===activeId)}
 function sortChatsRecent(){chats.sort((a,b)=>(Number(b.updated)||Number(b.created)||0)-(Number(a.updated)||Number(a.created)||0));}
 function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
@@ -715,14 +715,16 @@ $("languageSelect").addEventListener("change",e=>applyLanguage(e.target.value));
 $("attachButton").addEventListener("click",()=>$("fileInput").click());
 
 $("fileInput").addEventListener("change",async e=>{
- const f=e.target.files?.[0];if(!f)return;attachedFile=f.name;attachedImage=null;
+ const f=e.target.files?.[0];if(!f)return;
+ localStorage.removeItem("qalam_last_uploaded_text");localStorage.removeItem("qalam_last_uploaded_name");
+ attachedFile=f.name;attachedImage=null;
  if(f.type.startsWith("image/")){
   if(f.size>5*1024*1024){attachedFile=null;attachedImage=null;$("attachmentLabel").textContent="";toast("الصورة أكبر من 5 MB.");e.target.value="";return;}
   try{const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(f);});attachedImage={mimeType:f.type,data:String(dataUrl).split(",")[1]};$("attachmentLabel").textContent="▧ "+f.name+" · صورة جاهزة";}
-  catch{toast("تعذرت قراءة الصورة.");}
+  catch{attachedFile=null;attachedImage=null;$("attachmentLabel").textContent="";toast("تعذرت قراءة الصورة.");}
  }else if(["txt","csv","json","md"].includes(f.name.split(".").pop().toLowerCase())){
   try{const content=(await f.text()).slice(0,12000);localStorage.setItem("qalam_last_uploaded_text",content);localStorage.setItem("qalam_last_uploaded_name",f.name);$("attachmentLabel").textContent="＋ "+f.name+" · نص جاهز";}
-  catch{toast("تعذرت قراءة الملف.");}
+  catch{attachedFile=null;localStorage.removeItem("qalam_last_uploaded_text");localStorage.removeItem("qalam_last_uploaded_name");$("attachmentLabel").textContent="";toast("تعذرت قراءة الملف.");}
  }else{attachedFile=null;$("attachmentLabel").textContent="";toast("هذا النوع لا يمكن تحليله داخل المحادثة بعد. أرفق صورة أو ملف TXT أو CSV أو JSON أو MD.");}
  e.target.value="";
 });
