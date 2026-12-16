@@ -239,6 +239,35 @@ const interfaceTranslations={
  "مسودات محلية فقط":["Local drafts only","Brouillons locaux uniquement"],
  "البيانات المعروضة محفوظة محلياً على هذا الجهاز. البريد والتقويم والمزامنة الخارجية غير متصلة حالياً.":["The data shown is saved locally on this device. Email, calendar and external sync are not connected.","Les données affichées sont enregistrées localement sur cet appareil. Les e-mails, le calendrier et la synchronisation externe ne sont pas connectés."]
 };
+
+// Complete translations for the visible settings and email workspace.
+Object.assign(interfaceTranslations,{
+ "عام":["General","Général"],
+ "اللغة":["Language","Langue"],
+ "المظهر":["Appearance","Apparence"],
+ "داكن":["Dark","Sombre"],
+ "حالة التطبيق":["Application status","État de l’application"],
+ "الذكاء الاصطناعي":["Artificial intelligence","Intelligence artificielle"],
+ "أسلوب الردود":["Response style","Style des réponses"],
+ "مفصّل":["Detailed","Détaillé"],
+ "البريد غير متصل":["Email is not connected","E-mail non connecté"],
+ "لا توجد خدمة بريد مرتبطة. يمكنك إنشاء مسودات محفوظة محليًا، ولن يتم إرسالها.":["No email service is connected. You can create drafts saved locally; nothing will be sent.","Aucun service e-mail n’est connecté. Vous pouvez créer des brouillons enregistrés localement ; aucun message ne sera envoyé."],
+ "مساحة الكتابة":["Compose","Rédaction"],
+ "المسودات المحلية":["Local drafts","Brouillons locaux"],
+ "＋ إنشاء مسودة":["＋ New draft","＋ Nouveau brouillon"],
+ "لا توجد مسودات بعد":["No drafts yet","Aucun brouillon pour le moment."],
+ "أنشئ مسودة لتجهيز رسالة ومراجعتها قبل إرسالها من بريدك لاحقًا.":["Create a draft to prepare and review a message before sending it from your email later.","Créez un brouillon pour préparer et relire un message avant de l’envoyer depuis votre messagerie."],
+ "نظرة عامة":["Overview","Vue d’ensemble"],
+ "الإعدادات":["Settings","Paramètres"],
+ "الملفات":["Files","Fichiers"],
+ "المواعيد":["Schedule","Agenda"],
+ "المشاريع":["Projects","Projets"],
+ "المهام":["Tasks","Tâches"],
+ "البريد":["Email","E-mails"],
+ "المحادثات":["Conversations","Discussions"],
+ "الحديثة":["Recent","Récents"]
+});
+
 function translateStaticInterface(lang=currentLang,root=document){
  // Accept both translateStaticInterface("en") and the legacy translateStaticInterface(document) call.
  if(lang&&typeof lang==="object"&&lang.nodeType){root=lang;lang=currentLang;}
