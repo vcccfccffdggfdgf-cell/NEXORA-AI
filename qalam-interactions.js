@@ -1,0 +1,23 @@
+(()=>{"use strict";
+const $=id=>document.getElementById(id);
+const sheet=$("qalamActionSheet"),backdrop=$("qalamSheetBackdrop"),plus=$("attachButton"),file=$("fileInput");
+function close(){sheet?.classList.remove("is-open");sheet?.setAttribute("aria-hidden","true");backdrop?.classList.remove("is-visible");plus?.setAttribute("aria-expanded","false");document.body.classList.remove("qalam-sheet-open");setTimeout(()=>{if(sheet&&!sheet.classList.contains("is-open"))backdrop.hidden=true;},240);}
+function open(){if(!sheet||!backdrop)return;backdrop.hidden=false;requestAnimationFrame(()=>{sheet.classList.add("is-open");backdrop.classList.add("is-visible");});sheet.setAttribute("aria-hidden","false");plus?.setAttribute("aria-expanded","true");document.body.classList.add("qalam-sheet-open");}
+plus?.setAttribute("aria-haspopup","dialog");plus?.setAttribute("aria-expanded","false");plus?.addEventListener("click",open);
+$("qalamSheetClose")?.addEventListener("click",close);backdrop?.addEventListener("click",close);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+sheet?.querySelectorAll("[data-attach-action]").forEach(button=>button.addEventListener("click",()=>{
+ const action=button.dataset.attachAction;close();
+ if(action==="file"||action==="image"||action==="camera"){
+  if(!file)return;file.value="";
+  file.accept=action==="image"||action==="camera"?"image/*":"image/*,.txt,.csv,.json,.md,.pdf,.doc,.docx,.xls,.xlsx";
+  if(action==="camera")file.setAttribute("capture","environment");else file.removeAttribute("capture");file.click();
+ }else{
+  const page={task:"tasks",schedule:"schedule",email:"messages"}[action];
+  const nav=page&&document.querySelector('.reference-link[data-page="'+page+'"]');if(nav)nav.click();
+  const field={task:"newTaskInput",schedule:"scheduleTitle"}[action];if(field)setTimeout(()=>$(field)?.focus(),180);
+  if(action==="email")setTimeout(()=>$("composeMailButton")?.click(),180);
+ }
+}));
+file?.addEventListener("change",()=>{file.removeAttribute("capture");file.accept="image/*,.txt,.csv,.json,.md,.pdf,.doc,.docx,.xls,.xlsx";});
+})();
