@@ -9,6 +9,7 @@
   let summary="تم اختيار "+file.name+". لا يدعم هذا الإصدار قراءة PDF وWord وExcel بعد.";
   if(["txt","csv","json","md"].includes(file.name.split(".").pop().toLowerCase())){try{const content=(await file.text()).slice(0,12000);localStorage.setItem("qalam_last_uploaded_text",content);localStorage.setItem("qalam_last_uploaded_name",file.name);summary="محتوى الملف:\n"+content;}catch{summary="تعذرت قراءة الملف النصي.";}}
   const items=(()=>{try{return JSON.parse(localStorage.getItem("qalam_uploaded_files")||"[]");}catch{return [];}})();
+  if(!Array.isArray(items))items=[];
   items.unshift({name:file.name,type:file.type||"ملف",size:(file.size/1024).toFixed(1)+" KB",summary});
   localStorage.setItem("qalam_uploaded_files",JSON.stringify(items.slice(0,40)));
   window.renderUploadedFiles?.();
@@ -54,6 +55,7 @@
   event.preventDefault();const title=$("scheduleTitle")?.value.trim();if(!title)return;
   const time=$("scheduleTime")?.value.trim()||"دون وقت محدد";
   let items=[];try{items=JSON.parse(localStorage.getItem(scheduleKey)||"[]");}catch{}
+  if(!Array.isArray(items))items=[];
   items.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title,time});localStorage.setItem(scheduleKey,JSON.stringify(items.slice(0,30)));
   $("scheduleForm").reset();renderScheduleExtras();toast("تم حفظ الموعد على هذا الجهاز.");
  });
@@ -108,6 +110,7 @@
   function renderMailDrafts(){
    if(!mailDraftList)return;mailDraftList.innerHTML="";
    let drafts=[];try{drafts=JSON.parse(localStorage.getItem(draftsKey)||"[]");}catch{}
+   if(!Array.isArray(drafts))drafts=[];
    if(!drafts.length){mailDraftList.innerHTML='<div class="files-empty-state"><b>لا توجد مسودات بعد</b><p>أنشئ مسودة لتجهيز رسالة ومراجعتها قبل إرسالها من بريدك لاحقًا.</p></div>';window.translateStaticInterface?.(document);return;}
    drafts.forEach(draft=>{
     const row=document.createElement("div");row.className="mail-reference-row";
@@ -126,6 +129,7 @@
     const remove=document.createElement("button");remove.type="button";remove.className="mail-delete-draft";remove.textContent="×";remove.setAttribute("aria-label","حذف المسودة");
     remove.addEventListener("click",()=>{
      let current=[];try{current=JSON.parse(localStorage.getItem(draftsKey)||"[]");}catch{}
+     if(!Array.isArray(current))current=[];
      current=current.filter(item=>item.id!==draft.id);localStorage.setItem(draftsKey,JSON.stringify(current));renderMailDrafts();toast("تم حذف المسودة.");
     });
     row.append(open,remove);mailDraftList.appendChild(row);
@@ -143,6 +147,7 @@
    event.preventDefault();const subject=$("draftSubject")?.value.trim(),body=$("draftBody")?.value.trim()||"";
    if(!subject)return;
    let drafts=[];try{drafts=JSON.parse(localStorage.getItem(draftsKey)||"[]");}catch{}
+   if(!Array.isArray(drafts))drafts=[];
    drafts.unshift({id:Date.now().toString(36),subject,body,updated:Date.now()});
    localStorage.setItem(draftsKey,JSON.stringify(drafts.slice(0,50)));
    closeDraftModal();renderMailDrafts();toast("تم حفظ المسودة على هذا الجهاز.");
@@ -193,11 +198,13 @@
  }
  if(projectHost){
   let projects=[];try{projects=JSON.parse(localStorage.getItem("qalam_extra_projects_v1")||"[]");}catch{}
+  if(!Array.isArray(projects))projects=[];
   projects.forEach(renderProject);
  }
  $("projectForm")?.addEventListener("submit",event=>{
   event.preventDefault();const input=$("newProjectInput"),name=input?.value.trim();if(!name)return;
   let projects=[];try{projects=JSON.parse(localStorage.getItem("qalam_extra_projects_v1")||"[]");}catch{}
+  if(!Array.isArray(projects))projects=[];
   projects.unshift(name);localStorage.setItem("qalam_extra_projects_v1",JSON.stringify(projects.slice(0,30)));
   renderProject(name);event.target.reset();toast("تم حفظ المشروع على هذا الجهاز.");
  });
