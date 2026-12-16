@@ -330,7 +330,7 @@ const pageTitlesByLanguage={
 };
 const pageBack={schedule:"home",files:"home",profile:"settings",settings:"home",reception:"home",calls:"home",messages:"home",conversation:"messages",liveCall:"calls",tasks:"home",projects:"home",emailSummary:"home",history:"home",discover:"home",work:"home"};
 const leftActions={home:"search",schedule:"edit",files:"upload",profile:"edit",reception:"settings",messages:"compose",conversation:"phone",tasks:"add",projects:"add"};
-const composerPages=["home","schedule","files"];
+const composerPages=["home"];
 function updateTopbar(page){
  const header=$("appTopbar"),left=$("topSearch"),right=$("menuBtn"),title=$("topbarTitle");
  const action=leftActions[page]||"";
@@ -504,7 +504,7 @@ async function sendMessage(text){
  const fileText=localStorage.getItem("qalam_last_uploaded_text");
  const fileName=localStorage.getItem("qalam_last_uploaded_name");
  let includedUploadedText=false;
- if(fileText&&/(ملف|الملف|مستند|المستند|حلل|حلّل|تقرير|document|file|spreadsheet)/i.test(value)){
+ if(fileText&&(attachedFile===fileName||/(ملف|الملف|مستند|المستند|حلل|حلّل|تقرير|document|file|spreadsheet)/i.test(value))){
   full+="\n\n"+t("uploadedFileContext")+" ("+(fileName||"")+"): \n"+fileText.slice(0,12000);
   includedUploadedText=true;
  }
@@ -593,7 +593,7 @@ function toggleVoiceMode(){
  if(voiceModeActive){stopVoiceMode();return;}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){toast(currentLang==="ar"?"المحادثة الصوتية غير مدعومة في هذا المتصفح":"Voice mode is unavailable");return;}
- voiceModeActive=true;$("voiceModeButton").classList.add("active");$("voiceModeButton").setAttribute("aria-pressed","true");
+ voiceModeActive=true;$("voiceModeButton")?.classList.add("active");$("voiceModeButton")?.setAttribute("aria-pressed","true");
  toast(currentLang==="ar"?"قلم يستمع إليك الآن. اضغط زر الصوت لإنهاء المحادثة.":"Qalam is listening. Tap voice again to end.");
  beginVoiceListening();
 }
@@ -652,7 +652,6 @@ document.querySelectorAll("[data-prompt-en], [data-prompt-ar]").forEach(b=>{
 
 $("newChat")?.addEventListener("click",newChat);
  $("sidebarSearchToggle")?.addEventListener("click",()=>{$("sidebarSearchField").classList.toggle("show");if($("sidebarSearchField").classList.contains("show"))$("sidebarSearch").focus();});
- $("imagesShortcut")?.addEventListener("click",()=>{$("attachButton").click();});
 
 $("chatForm").addEventListener("submit",e=>{
  e.preventDefault();
@@ -777,7 +776,7 @@ $("profileForm")?.addEventListener("submit",event=>{
  if($("profileDisplayName"))$("profileDisplayName").textContent=name;
  if($("settingsProfileName"))$("settingsProfileName").textContent=name;
  $("profileForm").querySelectorAll("input").forEach(input=>input.disabled=true);
- $("profileEditActions").hidden=true;toast("تم حفظ الاسم على هذا الجهاز.");
+ $("profileEditActions")?.setAttribute("hidden","hidden");toast("تم حفظ الاسم على هذا الجهاز.");
 });
 $("cancelProfileEdit")?.addEventListener("click",()=>{
  loadLocalPreferences();
