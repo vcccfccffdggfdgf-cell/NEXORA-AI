@@ -620,3 +620,146 @@ button:focus-visible{
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+
+/* Qalam visual upgrade v59 — interaction surfaces, depth, motion and mobile action sheet. */
+:root{
+ --qalam-gold:#dfc47f;--qalam-gold-soft:#f1dca5;--qalam-ink:#0b1220;
+ --qalam-panel:#111d31;--qalam-panel-raised:#182640;--qalam-line:#293b56;
+ --qalam-muted:#94a4bc;--qalam-ease:cubic-bezier(.2,.8,.2,1);
+}
+html{scroll-behavior:smooth}
+body{
+ font-family:"Tajawal","Noto Sans Arabic",system-ui,sans-serif!important;
+ background:
+  radial-gradient(ellipse at 82% 5%,#1d31501c 0,transparent 38%),
+  radial-gradient(ellipse at 10% 88%,#d8bd7808 0,transparent 32%),
+  #0b1220!important;
+ color:#f3f5fa;
+}
+button,input,textarea,select{font-family:inherit!important}
+button{ -webkit-tap-highlight-color:transparent; }
+button:not(:disabled){cursor:pointer}
+button:disabled{opacity:.48;cursor:not-allowed!important;transform:none!important;box-shadow:none!important}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+ outline:2px solid var(--qalam-gold)!important;outline-offset:3px!important;
+}
+.page.active{animation:qalamPageEnter .38s var(--qalam-ease) both}
+@keyframes qalamPageEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.topbar{
+ background:linear-gradient(115deg,#101b2dF5,#111e33F5)!important;
+ border-bottom:1px solid #d8bd781b!important;
+ backdrop-filter:blur(18px);
+}
+.topbar-title{font-weight:650!important;letter-spacing:-.02em}
+.brand,.welcome-brand{transition:transform .35s var(--qalam-ease),filter .35s ease}
+.brand:hover,.welcome-brand:hover{transform:translateY(-2px);filter:drop-shadow(0 5px 16px #d8bd7830)}
+.reference-link{
+ border:1px solid transparent!important;
+ border-radius:14px!important;
+ transition:background .22s ease,border-color .22s ease,transform .22s var(--qalam-ease)!important;
+}
+.reference-link:hover{background:#d8bd780d!important;border-color:#d8bd7825!important;transform:translateX(-2px)}
+.reference-link.active,.reference-link[aria-current="page"]{
+ background:linear-gradient(100deg,#d8bd781c,#d8bd7808)!important;
+ border-color:#d8bd7838!important;
+}
+.reference-icon{transition:transform .25s var(--qalam-ease),color .2s ease!important}
+.reference-link:hover .reference-icon{transform:scale(1.09)}
+.sidebar-chat-button,.sidebar-settings-button,.icon-btn,.subtle-button,.gold-pill,.ghost-pill,
+.add-item-form button,.send-button,.composer-icon,.voice-mode-button{
+ position:relative;isolation:isolate;overflow:hidden;
+ transition:transform .22s var(--qalam-ease),box-shadow .25s ease,background .25s ease,border-color .25s ease!important;
+}
+.sidebar-chat-button:hover,.sidebar-settings-button:hover,.icon-btn:hover,.subtle-button:hover,
+.gold-pill:hover,.ghost-pill:hover,.add-item-form button:hover{
+ transform:translateY(-2px)!important;box-shadow:0 9px 22px #0003!important;
+}
+.sidebar-chat-button:active,.sidebar-settings-button:active,.icon-btn:active,
+.subtle-button:active,.gold-pill:active,.ghost-pill:active,.add-item-form button:active{
+ transform:scale(.97)!important;
+}
+.work-card,.manager-panel,.manager-quick-actions>button,.manager-department-links>button,
+.settings-reference-card,.settings-reference-row,.task-reference-row,.project-reference-card{
+ border:1px solid #ffffff0b!important;
+ box-shadow:0 8px 26px #00000018!important;
+ transition:transform .26s var(--qalam-ease),border-color .25s ease,background .25s ease,box-shadow .25s ease!important;
+}
+.work-card:hover,.manager-quick-actions>button:hover,.manager-department-links>button:hover,
+.task-reference-row:hover,.project-reference-card:hover{
+ transform:translateY(-3px)!important;border-color:#d8bd7845!important;
+ box-shadow:0 14px 30px #0003!important;
+}
+.work-card:active,.manager-quick-actions>button:active,.manager-department-links>button:active{transform:scale(.985)!important}
+.work-card-icon,.manager-metric-icon,.settings-row-icon,.reference-icon{
+ transition:transform .24s var(--qalam-ease),background .24s ease!important;
+}
+.work-card:hover .work-card-icon,.manager-quick-actions>button:hover span:first-child{transform:scale(1.08) rotate(-4deg)}
+.settings-reference-row{border-color:#ffffff09!important}
+.settings-reference-row:hover{background:#d8bd7809!important}
+input,textarea,select{
+ transition:border-color .22s ease,box-shadow .22s ease,background .22s ease!important;
+}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px #d8bd7818!important}
+.toast{backdrop-filter:blur(14px);box-shadow:0 12px 35px #0005!important}
+
+/* The plus button opens a real action sheet instead of a misleading file-only picker. */
+.qalam-sheet-backdrop{
+ position:fixed;inset:0;z-index:9998;background:#0207119c;
+ opacity:0;backdrop-filter:blur(0);transition:opacity .24s ease,backdrop-filter .24s ease;
+}
+.qalam-sheet-backdrop.is-visible{opacity:1;backdrop-filter:blur(7px)}
+.qalam-action-sheet{
+ position:fixed;z-index:9999;left:50%;bottom:0;width:min(100%,560px);
+ padding:12px 20px calc(22px + env(safe-area-inset-bottom));
+ background:linear-gradient(155deg,#1a2a46 0%,#101b2e 75%);
+ border:1px solid #d8bd7830;border-bottom:0;border-radius:28px 28px 0 0;
+ box-shadow:0 -22px 65px #0008;
+ transform:translate(-50%,105%);opacity:.88;
+ transition:transform .38s var(--qalam-ease),opacity .3s ease;
+}
+.qalam-action-sheet.is-open{transform:translate(-50%,0);opacity:1}
+.qalam-sheet-handle{width:42px;height:4px;border-radius:8px;background:#62728d;margin:0 auto 18px}
+.qalam-sheet-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 20px}
+.qalam-sheet-kicker{display:block;color:var(--qalam-gold);font-size:9px;font-weight:750;letter-spacing:.18em;margin-bottom:5px}
+.qalam-sheet-heading h2{margin:0;color:#f6f7fb;font-size:17px;font-weight:700}
+.qalam-sheet-close{
+ width:36px;height:36px;border-radius:12px;border:1px solid #ffffff12;
+ color:#d7e0ef;background:#ffffff09;font-size:23px;display:grid;place-items:center;
+ transition:background .2s ease,transform .2s ease;
+}
+.qalam-sheet-close:hover{background:#ffffff18;transform:rotate(90deg)}
+.qalam-sheet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.qalam-sheet-action{
+ min-width:0;min-height:112px;padding:13px 7px 12px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+ color:#f2f4f8;background:linear-gradient(145deg,#203452,#182741);
+ border:1px solid #ffffff10;border-radius:19px;
+ transition:transform .24s var(--qalam-ease),border-color .22s ease,background .22s ease,box-shadow .22s ease;
+ animation:qalamSheetItemIn .42s var(--qalam-ease) both;
+}
+.qalam-sheet-action:nth-child(2){animation-delay:.035s}.qalam-sheet-action:nth-child(3){animation-delay:.07s}
+.qalam-sheet-action:nth-child(4){animation-delay:.105s}.qalam-sheet-action:nth-child(5){animation-delay:.14s}
+.qalam-sheet-action:nth-child(6){animation-delay:.175s}
+.qalam-sheet-action:hover{transform:translateY(-3px);border-color:#dfc47f80;background:linear-gradient(145deg,#2a405f,#1a2b46);box-shadow:0 10px 24px #0003}
+.qalam-sheet-action:active{transform:scale(.96)}
+.qalam-sheet-icon{
+ width:48px;height:48px;border-radius:16px;display:grid;place-items:center;
+ color:var(--qalam-gold-soft);background:linear-gradient(145deg,#d8bd7824,#d8bd780b);
+ border:1px solid #d8bd7830;
+}
+.qalam-sheet-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.qalam-sheet-action b{font-size:13px;font-weight:700}
+.qalam-sheet-action small{font-size:10px;color:#9eacc1;font-weight:400}
+body.qalam-sheet-open{overflow:hidden}
+@keyframes qalamSheetItemIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:390px){
+ .qalam-action-sheet{padding-left:14px;padding-right:14px;border-radius:24px 24px 0 0}
+ .qalam-sheet-grid{gap:8px}
+ .qalam-sheet-action{min-height:104px;border-radius:16px}
+ .qalam-sheet-icon{width:43px;height:43px;border-radius:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .page.active,.qalam-sheet-action{animation:none!important}
+ .qalam-action-sheet,.qalam-sheet-backdrop,button,*{transition-duration:.01ms!important}
+}
