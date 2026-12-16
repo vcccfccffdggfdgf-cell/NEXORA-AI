@@ -551,8 +551,8 @@ function stopVoiceMode(showNotice=true){
  try{voiceRecognition?.stop();}catch{}
  voiceRecognition=null;
  if("speechSynthesis" in window)window.speechSynthesis.cancel();
- $("voiceModeButton").classList.remove("active");
- $("voiceModeButton").setAttribute("aria-pressed","false");
+ $("voiceModeButton")?.classList.remove("active");
+ $("voiceModeButton")?.setAttribute("aria-pressed","false");
  if(showNotice)toast(currentLang==="ar"?"تم إنهاء المحادثة الصوتية":"Voice conversation ended");
 }
 function beginVoiceListening(){
