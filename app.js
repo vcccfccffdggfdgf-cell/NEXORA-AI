@@ -323,12 +323,12 @@ function applyLanguage(lang){
 }
 
 let currentPage="home";
-const pageTitles={home:"",schedule:"المواعيد",files:"الملفات",profile:"مساحة العمل",settings:"الإعدادات",reception:"خدمة العملاء · معاينة",calls:"المكالمات · معاينة",messages:"البريد",conversation:"محادثة تجريبية",liveCall:"",tasks:"المهام",projects:"المشاريع",emailSummary:"تفاصيل الرسالة",history:"سجل المحادثات",discover:"استكشف",work:"مركز العمل"};
+const pageTitles={home:"",dashboard:"نظرة عامة",schedule:"المواعيد",files:"الملفات",profile:"مساحة العمل",settings:"الإعدادات",reception:"خدمة العملاء · معاينة",calls:"المكالمات · معاينة",messages:"البريد",conversation:"محادثة تجريبية",liveCall:"",tasks:"المهام",projects:"المشاريع",emailSummary:"تفاصيل الرسالة",history:"سجل المحادثات",discover:"استكشف",work:"مركز العمل"};
 const pageTitlesByLanguage={
- en:{schedule:"Schedule",files:"Files",profile:"Workspace",settings:"Settings",reception:"Customer service · Preview",calls:"Calls · Preview",messages:"Email",conversation:"Demo conversation",tasks:"Tasks",projects:"Projects",emailSummary:"Message details",history:"Conversation history",discover:"Explore",work:"Work center"},
- fr:{schedule:"Agenda",files:"Fichiers",profile:"Espace de travail",settings:"Paramètres",reception:"Service client · Aperçu",calls:"Appels · Aperçu",messages:"E-mails",conversation:"Conversation de démonstration",tasks:"Tâches",projects:"Projets",emailSummary:"Détails du message",history:"Historique",discover:"Découvrir",work:"Espace de travail"}
+ en:{dashboard:"Overview",schedule:"Schedule",files:"Files",profile:"Workspace",settings:"Settings",reception:"Customer service · Preview",calls:"Calls · Preview",messages:"Email",conversation:"Demo conversation",tasks:"Tasks",projects:"Projects",emailSummary:"Message details",history:"Conversation history",discover:"Explore",work:"Work center"},
+ fr:{dashboard:"Vue d’ensemble",schedule:"Agenda",files:"Fichiers",profile:"Espace de travail",settings:"Paramètres",reception:"Service client · Aperçu",calls:"Appels · Aperçu",messages:"E-mails",conversation:"Conversation de démonstration",tasks:"Tâches",projects:"Projets",emailSummary:"Détails du message",history:"Historique",discover:"Découvrir",work:"Espace de travail"}
 };
-const pageBack={schedule:"home",files:"home",profile:"settings",settings:"home",reception:"home",calls:"home",messages:"home",conversation:"messages",liveCall:"calls",tasks:"home",projects:"home",emailSummary:"home",history:"home",discover:"home",work:"home"};
+const pageBack={dashboard:"home",schedule:"home",files:"home",profile:"settings",settings:"home",reception:"home",calls:"home",messages:"home",conversation:"messages",liveCall:"calls",tasks:"home",projects:"home",emailSummary:"home",history:"home",discover:"home",work:"home"};
 const leftActions={home:"search",schedule:"edit",files:"upload",profile:"edit",reception:"settings",messages:"compose",conversation:"phone",tasks:"add",projects:"add"};
 const composerPages=["home"];
 function updateTopbar(page){
@@ -360,6 +360,7 @@ function setPage(page){
  updateTopbar(page);
  $("composerWrap").style.display=composerPages.includes(page)?"flex":"none";
  if(page==="history")renderHistory();
+ if(page==="dashboard")window.renderQalamDashboard?.();
  $("sidebar").classList.remove("open");
  $("overlay").classList.remove("show");
 }
@@ -504,7 +505,7 @@ async function sendMessage(text){
  const fileText=localStorage.getItem("qalam_last_uploaded_text");
  const fileName=localStorage.getItem("qalam_last_uploaded_name");
  let includedUploadedText=false;
- if(fileText&&(attachedFile===fileName||/(ملف|الملف|مستند|المستند|حلل|حلّل|تقرير|document|file|spreadsheet)/i.test(value))){
+ if(fileText&&attachedFile&&attachedFile===fileName){
   full+="\n\n"+t("uploadedFileContext")+" ("+(fileName||"")+"): \n"+fileText.slice(0,12000);
   includedUploadedText=true;
  }
