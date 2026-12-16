@@ -19,7 +19,7 @@
  function showModal(title,body,localizeBody=false){currentSummary=body||"";if($("referenceModalTitle"))$("referenceModalTitle").textContent=window.translateQalamText?.(title||"معاينة")||title||"معاينة";if($("referenceModalBody"))$("referenceModalBody").textContent=localizeBody?(window.translateQalamText?.(body)||body):(body||"");if(modal)modal.hidden=false;window.translateStaticInterface?.(document);}
  document.addEventListener("click",event=>{
   const projectButton=event.target.closest(".project-reference-card");
-  if(projectButton){showModal(projectButton.querySelector("b")?.textContent||"تفاصيل المشروع","هذا مشروع محفوظ محليًا على هذا الجهاز. إدارة المهام والملفات داخل المشروع غير متاحة بعد.",true);}
+  if(projectButton){const projectName=projectButton.querySelector("b")?.textContent||"مشروع جديد";showModal("مشروع: "+projectName,"ساعدني في تنظيم مشروع باسم: "+projectName+". أنشئ هدفًا واضحًا، ومراحل العمل، والمهام، والأولويات، والجدول الزمني، والمخرجات المطلوبة. اسألني عن التفاصيل الناقصة قبل افتراضها.");}
   const fileButton=event.target.closest(".reference-file-row");
   if(fileButton)showModal(fileButton.dataset.fileName||"معاينة الملف",fileButton.dataset.fileSummary||"لا يوجد ملخص متاح لهذا الملف.");
   if(event.target.closest("#closeReferenceModal")||event.target===modal){if(modal)modal.hidden=true;}
@@ -56,7 +56,7 @@
  }
  function bindTaskRow(row){
   const cb=row.querySelector('input[type="checkbox"]');if(!cb)return;
-  const update=()=>row.classList.toggle("completed",cb.checked);
+  const update=()=>{row.classList.toggle("completed",cb.checked);const status=row.querySelector("em");if(status)status.textContent=cb.checked?(document.documentElement.lang==="en"?"Completed":document.documentElement.lang==="fr"?"Terminée":"مكتملة"):(document.documentElement.lang==="en"?"In progress":document.documentElement.lang==="fr"?"En cours":"قيد التنفيذ");};
   cb.addEventListener("change",()=>{update();saveTasks();renderManagerOverview();});
   update();
  }
