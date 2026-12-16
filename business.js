@@ -34,6 +34,7 @@
  function renderScheduleExtras(){
   const host=$("scheduleExtraList");if(!host)return;host.innerHTML="";
   let items=[];try{items=JSON.parse(localStorage.getItem(scheduleKey)||"[]");}catch{}
+  if(!Array.isArray(items))items=[];
   if(!items.length){const empty=document.createElement("div");empty.className="files-empty-state";empty.innerHTML="<b>لا توجد مواعيد بعد</b><p>أضف موعدك الأول من الحقول أعلاه.</p>";host.appendChild(empty);window.translateStaticInterface?.(document);return;}
   items.forEach((item,index)=>{
    const row=document.createElement("div");row.className="reference-record";
@@ -43,7 +44,7 @@
    const time=document.createElement("small");time.textContent=item.time||"دون وقت محدد";
    const remove=document.createElement("button");remove.type="button";remove.className="schedule-delete";remove.textContent="حذف";remove.setAttribute("aria-label","حذف الموعد");
    remove.addEventListener("click",()=>{
-    const current=(()=>{try{return JSON.parse(localStorage.getItem(scheduleKey)||"[]");}catch{return [];}})();
+    const current=(()=>{try{const value=JSON.parse(localStorage.getItem(scheduleKey)||"[]");return Array.isArray(value)?value:[];}catch{return [];}})();
     current.splice(index,1);localStorage.setItem(scheduleKey,JSON.stringify(current));renderScheduleExtras();toast("تم حذف الموعد.");
    });
    copy.append(title,time);row.append(icon,copy,remove);host.appendChild(row);
@@ -109,19 +110,25 @@
    let drafts=[];try{drafts=JSON.parse(localStorage.getItem(draftsKey)||"[]");}catch{}
    if(!drafts.length){mailDraftList.innerHTML='<div class="files-empty-state"><b>لا توجد مسودات بعد</b><p>أنشئ مسودة لتجهيز رسالة ومراجعتها قبل إرسالها من بريدك لاحقًا.</p></div>';window.translateStaticInterface?.(document);return;}
    drafts.forEach(draft=>{
-    const row=document.createElement("button");row.type="button";row.className="mail-reference-row";
-    row.innerHTML='<span class="mail-avatar">✉</span><span><b></b><small></small></span><time>مسودة</time>';
-    row.querySelector("b").textContent=draft.subject;
-    row.querySelector("small").textContent=(draft.body||"").slice(0,100)||(document.documentElement.lang==="en"?"No message text yet":document.documentElement.lang==="fr"?"Aucun texte dans le message":"لا يوجد نص للرسالة بعد");
-    row.querySelector("time").textContent=document.documentElement.lang==="fr"?"Brouillon":document.documentElement.lang==="en"?"Draft":"مسودة";
-    row.addEventListener("click",()=>{
+    const row=document.createElement("div");row.className="mail-reference-row";
+    const open=document.createElement("button");open.type="button";open.className="mail-open-draft";
+    open.innerHTML='<span class="mail-avatar">✉</span><span><b></b><small></small></span><time>مسودة</time>';
+    open.querySelector("b").textContent=draft.subject;
+    open.querySelector("small").textContent=(draft.body||"").slice(0,100)||(document.documentElement.lang==="en"?"No message text yet":document.documentElement.lang==="fr"?"Aucun texte dans le message":"لا يوجد نص للرسالة بعد");
+    open.querySelector("time").textContent=document.documentElement.lang==="fr"?"Brouillon":document.documentElement.lang==="en"?"Draft":"مسودة";
+    open.addEventListener("click",()=>{
      localStorage.setItem("qalam_selected_mail",JSON.stringify({title:draft.subject,from:"مسودة محفوظة محليًا",body:draft.body||""}));
      openPage("emailSummary");
      if($("mailDetailTitle"))$("mailDetailTitle").textContent=draft.subject;
      if($("mailDetailFrom"))$("mailDetailFrom").textContent=document.documentElement.lang==="fr"?"Brouillon enregistré localement":document.documentElement.lang==="en"?"Draft saved locally":"مسودة محفوظة محليًا";
      if($("mailDetailBody"))$("mailDetailBody").textContent=draft.body||"";
     });
-    mailDraftList.appendChild(row);
+    const remove=document.createElement("button");remove.type="button";remove.className="mail-delete-draft";remove.textContent="×";remove.setAttribute("aria-label","حذف المسودة");
+    remove.addEventListener("click",()=>{
+     let current=[];try{current=JSON.parse(localStorage.getItem(draftsKey)||"[]");}catch{}
+     current=current.filter(item=>item.id!==draft.id);localStorage.setItem(draftsKey,JSON.stringify(current));renderMailDrafts();toast("تم حذف المسودة.");
+    });
+    row.append(open,remove);mailDraftList.appendChild(row);
    });
    window.translateStaticInterface?.(document);
   }
