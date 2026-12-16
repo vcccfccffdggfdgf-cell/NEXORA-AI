@@ -1440,3 +1440,6 @@ html,body,.app{width:100%;max-width:100%;min-width:0}
 .schedule-delete:active,.task-delete:active,.mail-delete-draft:active{background:#263b5d;color:#fff}
 .mail-open-draft{min-width:0;flex:1;display:flex;align-items:center;gap:11px;border:0;background:transparent;color:inherit;text-align:right;padding:0}
 .mail-reference-row{display:flex;align-items:center;gap:9px}
+
+.mail-open-draft>span:nth-child(2){flex:1;min-width:0}
+.mail-open-draft{width:100%;min-height:48px}
