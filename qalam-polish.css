@@ -430,3 +430,43 @@ html,body,button,input,select,textarea{
    text-overflow:ellipsis!important;
  }
 }
+
+
+/* Unified Arabic typography and icon/avatar color system (v56). */
+html,body,button,input,select,textarea,
+.reference-link,.reference-link span,.settings-reference-row,
+.settings-reference-row b,.settings-value,.recent-chat,
+.manager-panel,.work-card,.task-reference-row,.project-reference-card{
+  font-family:Tahoma,Arial,"Noto Sans Arabic",sans-serif!important;
+  font-synthesis:none!important;
+  font-kerning:normal!important;
+  letter-spacing:normal!important;
+  text-rendering:auto!important;
+}
+body{font-size:14px}
+.reference-icon,
+.settings-row-icon,
+.work-card-icon,
+.manager-metric-icon,
+.manager-empty-icon,
+.reference-record-icon{
+  color:#d8bd78!important;
+  background:#263044!important;
+  border-color:#3a465b!important;
+}
+.reference-icon svg,
+.settings-row-icon svg,
+.work-card-icon svg,
+.manager-metric-icon svg,
+.manager-empty-icon svg,
+.reference-record-icon svg{
+  color:inherit!important;
+  stroke:currentColor!important;
+}
+.reference-link .reference-icon{color:#d8bd78!important}
+.settings-row-icon{
+  width:30px!important;height:30px!important;flex:0 0 30px!important;
+  display:grid!important;place-items:center!important;
+  border-radius:9px!important;
+}
+.settings-row-icon svg{width:18px!important;height:18px!important}
