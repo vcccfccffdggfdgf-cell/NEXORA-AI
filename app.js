@@ -601,6 +601,7 @@ function toggleVoiceMode(){
 function renderUploadedFiles(){
  const host=$("uploadedFileList"),empty=$("filesEmptyState");if(!host)return;
  let items=[];try{items=JSON.parse(localStorage.getItem("qalam_uploaded_files")||"[]");}catch{}
+ if(!Array.isArray(items))items=[];
  host.innerHTML="";
  items.forEach(item=>{
   const row=document.createElement("button");row.type="button";row.className="reference-file-row";
