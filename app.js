@@ -614,7 +614,7 @@ window.renderUploadedFiles=renderUploadedFiles;
 function enterProfileEdit(){
  const form=$("profileForm");if(!form)return;
  form.querySelectorAll("input").forEach(input=>input.disabled=false);
- $("profileEditActions").hidden=false;
+ $("profileEditActions")?.removeAttribute("hidden");
  $("profileNameInput").focus();
 }
 function addProject(){
@@ -717,7 +717,7 @@ $("attachButton").addEventListener("click",()=>$("fileInput").click());
 $("fileInput").addEventListener("change",async e=>{
  const f=e.target.files?.[0];if(!f)return;attachedFile=f.name;attachedImage=null;
  if(f.type.startsWith("image/")){
-  if(f.size>5*1024*1024){toast("الصورة أكبر من 5 MB.");e.target.value="";return;}
+  if(f.size>5*1024*1024){attachedFile=null;attachedImage=null;$("attachmentLabel").textContent="";toast("الصورة أكبر من 5 MB.");e.target.value="";return;}
   try{const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(f);});attachedImage={mimeType:f.type,data:String(dataUrl).split(",")[1]};$("attachmentLabel").textContent="▧ "+f.name+" · صورة جاهزة";}
   catch{toast("تعذرت قراءة الصورة.");}
  }else if(["txt","csv","json","md"].includes(f.name.split(".").pop().toLowerCase())){
@@ -781,7 +781,7 @@ $("profileForm")?.addEventListener("submit",event=>{
 $("cancelProfileEdit")?.addEventListener("click",()=>{
  loadLocalPreferences();
  $("profileForm")?.querySelectorAll("input").forEach(input=>input.disabled=true);
- $("profileEditActions").hidden=true;
+ $("profileEditActions")?.setAttribute("hidden","hidden");
 });
 
 // Patient contact demo: local-only records; never sends an external SMS or places a call.
