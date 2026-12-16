@@ -470,3 +470,28 @@ body{font-size:14px}
   border-radius:9px!important;
 }
 .settings-row-icon svg{width:18px!important;height:18px!important}
+
+
+/* Match settings icons to the gold sidebar icon system (v57). */
+.settings-reference-card .settings-row-icon,
+.settings-reference-row .settings-row-icon{
+  color:#d8bd78!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.settings-reference-card .settings-row-icon svg,
+.settings-reference-card .settings-row-icon svg *,
+.settings-reference-row .settings-row-icon svg,
+.settings-reference-row .settings-row-icon svg *{
+  color:#d8bd78!important;
+  stroke:#d8bd78!important;
+  fill:none!important;
+}
+.settings-reference-card .settings-row-icon{
+  width:24px!important;height:24px!important;flex:0 0 24px!important;
+  border-radius:0!important;
+}
+.settings-reference-card .settings-row-icon svg{
+  width:21px!important;height:21px!important;
+}
