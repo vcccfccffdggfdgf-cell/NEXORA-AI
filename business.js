@@ -35,19 +35,32 @@
   const host=$("scheduleExtraList");if(!host)return;host.innerHTML="";
   let items=[];try{items=JSON.parse(localStorage.getItem(scheduleKey)||"[]");}catch{}
   if(!items.length){const empty=document.createElement("div");empty.className="files-empty-state";empty.innerHTML="<b>لا توجد مواعيد بعد</b><p>أضف موعدك الأول من الحقول أعلاه.</p>";host.appendChild(empty);window.translateStaticInterface?.(document);return;}
-  items.forEach(item=>{const row=document.createElement("div");row.className="reference-record";row.innerHTML='<span class="reference-record-icon">▦</span><div class="reference-record-copy"><b></b><small></small></div>';row.querySelector("b").textContent=item.title;row.querySelector("small").textContent=item.time||"دون وقت محدد";host.appendChild(row);});window.translateStaticInterface?.(document);
+  items.forEach((item,index)=>{
+   const row=document.createElement("div");row.className="reference-record";
+   const icon=document.createElement("span");icon.className="reference-record-icon";icon.textContent="▦";
+   const copy=document.createElement("div");copy.className="reference-record-copy";
+   const title=document.createElement("b");title.textContent=item.title||"موعد";
+   const time=document.createElement("small");time.textContent=item.time||"دون وقت محدد";
+   const remove=document.createElement("button");remove.type="button";remove.className="schedule-delete";remove.textContent="حذف";remove.setAttribute("aria-label","حذف الموعد");
+   remove.addEventListener("click",()=>{
+    const current=(()=>{try{return JSON.parse(localStorage.getItem(scheduleKey)||"[]");}catch{return [];}})();
+    current.splice(index,1);localStorage.setItem(scheduleKey,JSON.stringify(current));renderScheduleExtras();toast("تم حذف الموعد.");
+   });
+   copy.append(title,time);row.append(icon,copy,remove);host.appendChild(row);
+  });window.translateStaticInterface?.(document);
  }
  $("scheduleForm")?.addEventListener("submit",event=>{
   event.preventDefault();const title=$("scheduleTitle")?.value.trim();if(!title)return;
   const time=$("scheduleTime")?.value.trim()||"دون وقت محدد";
   let items=[];try{items=JSON.parse(localStorage.getItem(scheduleKey)||"[]");}catch{}
-  items.unshift({title,time});localStorage.setItem(scheduleKey,JSON.stringify(items.slice(0,30)));
+  items.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title,time});localStorage.setItem(scheduleKey,JSON.stringify(items.slice(0,30)));
   $("scheduleForm").reset();renderScheduleExtras();toast("تم حفظ الموعد على هذا الجهاز.");
  });
  renderScheduleExtras();
  const taskKey="qalam_tasks_v1";
  function saveTasks(){
   const rows=[...document.querySelectorAll("#taskList .task-reference-row")].map(row=>({
+   id:row.dataset.taskId||Date.now().toString(36)+Math.random().toString(36).slice(2,6),
    title:row.querySelector("b")?.textContent||"",
    due:row.querySelector("small")?.textContent||"",
    done:row.querySelector('input[type="checkbox"]')?.checked||false
@@ -58,12 +71,19 @@
   const cb=row.querySelector('input[type="checkbox"]');if(!cb)return;
   const update=()=>{row.classList.toggle("completed",cb.checked);const status=row.querySelector("em");if(status)status.textContent=cb.checked?(document.documentElement.lang==="en"?"Completed":document.documentElement.lang==="fr"?"Terminée":"مكتملة"):(document.documentElement.lang==="en"?"In progress":document.documentElement.lang==="fr"?"En cours":"قيد التنفيذ");};
   cb.addEventListener("change",()=>{update();saveTasks();renderManagerOverview();});
+  row.querySelector(".task-delete")?.addEventListener("click",()=>{
+   row.remove();saveTasks();
+   if(!document.querySelector("#taskList .task-reference-row")){
+    const empty=document.createElement("div");empty.className="files-empty-state";empty.innerHTML="<b>لا توجد مهام بعد</b><p>أضف أول مهمة من الحقل أعلاه.</p>";$("taskList")?.appendChild(empty);
+   }
+   renderManagerOverview();toast("تم حذف المهمة.");
+  });
   update();
  }
  function renderTaskRow(item,host){
   host.querySelector(".files-empty-state")?.remove();
-  const row=document.createElement("label");row.className="task-reference-row";
-  row.innerHTML='<input type="checkbox"><span><b></b><small></small></span><em></em>';
+  const row=document.createElement("div");row.className="task-reference-row";row.dataset.taskId=item.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  row.innerHTML='<input type="checkbox"><span><b></b><small></small></span><em></em><button type="button" class="task-delete" aria-label="حذف المهمة">×</button>';
   row.querySelector("b").textContent=item.title||"مهمة";
   row.querySelector("small").textContent=item.due||"";
   row.querySelector("em").textContent=item.done?"مكتملة":"قيد التنفيذ";
@@ -78,7 +98,7 @@
  }
  $("newTaskForm")?.addEventListener("submit",event=>{
   event.preventDefault();const input=$("newTaskInput"),value=input.value.trim();if(!value)return;
-  const row={title:value,due:"أُضيفت الآن",done:false};
+  const row={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:value,due:"أُضيفت الآن",done:false};
   const host=$("taskList");if(host)renderTaskRow(row,host);
   saveTasks();input.value="";renderManagerOverview();toast("أُضيفت المهمة إلى قائمتك على هذا الجهاز.");
  });
