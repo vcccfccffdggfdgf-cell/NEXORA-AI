@@ -654,11 +654,14 @@ function renderUploadedFiles(){
  let items=[];try{items=JSON.parse(localStorage.getItem("qalam_uploaded_files")||"[]");}catch{}
  if(!Array.isArray(items))items=[];
  host.innerHTML="";
- items.forEach(item=>{
+ items.forEach((item,index)=>{
+  const entry=document.createElement("div");entry.className="reference-file-entry";
   const row=document.createElement("button");row.type="button";row.className="reference-file-row";
   row.innerHTML="<span class='file-preview-pill'>معاينة</span><span class='file-row-copy'><b></b><small></small></span><span class='reference-file-icon'>▤</span>";
-  row.querySelector("b").textContent=item.name;row.querySelector("small").textContent=item.type+" · "+item.size;
-  row.dataset.fileName=item.name;row.dataset.fileSummary=item.summary;host.appendChild(row);
+  row.querySelector("b").textContent=item.name||"ملف";row.querySelector("small").textContent=(item.type||"ملف")+" · "+(item.size||"");
+  row.dataset.fileName=item.name||"ملف";row.dataset.fileSummary=item.summary||"لا يوجد ملخص محفوظ لهذا الملف.";row.dataset.fileIndex=String(index);
+  const remove=document.createElement("button");remove.type="button";remove.className="reference-file-delete";remove.textContent="×";remove.setAttribute("aria-label","إزالة الملف من القائمة");remove.title="إزالة من القائمة";
+  remove.dataset.fileIndex=String(index);entry.append(row,remove);host.appendChild(entry);
  });
  if(empty)empty.hidden=items.length>0;
 }
