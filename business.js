@@ -224,6 +224,29 @@
   window.translateStaticInterface?.(document);
  }
  renderManagerOverview();
+ const readLocalList=key=>{try{const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value:[];}catch{return [];}};
+ window.renderQalamDashboard=()=>{
+  const tasks=readLocalList("qalam_tasks_v1");
+  const projects=readLocalList("qalam_extra_projects_v1");
+  const schedule=readLocalList("qalam_schedule_extra_v1");
+  const files=readLocalList("qalam_uploaded_files");
+  const values={
+   managerTaskCount:tasks.filter(item=>item&&!item.done).length,
+   managerProjectCount:projects.length,
+   managerScheduleCount:schedule.length,
+   managerFileCount:files.length
+  };
+  Object.entries(values).forEach(([id,value])=>{const node=$(id);if(node)node.textContent=String(value);});
+  renderManagerOverview();
+ };
+ document.querySelectorAll("[data-dashboard-action]").forEach(button=>button.addEventListener("click",()=>{
+  const action=button.dataset.dashboardAction;
+  if(action==="task"){openPage("tasks");$("newTaskInput")?.focus();}
+  else if(action==="schedule"){openPage("schedule");$("scheduleTitle")?.focus();}
+  else if(action==="file"){openPage("files");knowledgeFile?.click();}
+  else if(action==="chat"){$("newChat")?.click();}
+ }));
+ window.renderQalamDashboard();
  try{
   const savedMail=JSON.parse(localStorage.getItem("qalam_selected_mail")||"null");
   if(savedMail){
