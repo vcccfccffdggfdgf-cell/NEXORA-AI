@@ -214,6 +214,21 @@
   </form>
   <div class="composer-meta"><select class="model-select" id="modeSelect" aria-label="Mode" hidden><option value="balanced">Balanced</option><option value="fast">Fast</option><option value="deep">Deep</option></select><span id="attachmentLabel"></span></div>
  </div>
+
+  <div class="qalam-sheet-backdrop" id="qalamSheetBackdrop" hidden></div>
+  <section class="qalam-action-sheet" id="qalamActionSheet" aria-label="إضافة إلى المحادثة" aria-hidden="true">
+   <div class="qalam-sheet-handle"></div>
+   <div class="qalam-sheet-heading"><div><span class="qalam-sheet-kicker">QALAM TOOLS</span><h2>إضافة إلى المحادثة</h2></div><button type="button" class="qalam-sheet-close" id="qalamSheetClose" aria-label="إغلاق">×</button></div>
+   <div class="qalam-sheet-grid">
+    <button type="button" class="qalam-sheet-action" data-attach-action="file"><span class="qalam-sheet-icon"><svg viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10z"/><path d="M13 3v7h7M8 15h8M8 18h6"/></svg></span><b>ملف</b><small>مستند أو ملف</small></button>
+    <button type="button" class="qalam-sheet-action" data-attach-action="image"><span class="qalam-sheet-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span><b>صورة</b><small>من المعرض</small></button>
+    <button type="button" class="qalam-sheet-action" data-attach-action="camera"><span class="qalam-sheet-icon"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg></span><b>كاميرا</b><small>التقاط صورة</small></button>
+    <button type="button" class="qalam-sheet-action" data-attach-action="task"><span class="qalam-sheet-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><b>مهمة</b><small>إضافة مهمة</small></button>
+    <button type="button" class="qalam-sheet-action" data-attach-action="schedule"><span class="qalam-sheet-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></span><b>موعد</b><small>تنظيم موعد</small></button>
+    <button type="button" class="qalam-sheet-action" data-attach-action="email"><span class="qalam-sheet-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><b>بريد</b><small>كتابة مسودة</small></button>
+   </div>
+  </section>
+
  </main></div>
 <div class="draft-modal-backdrop" id="instructionsModal" hidden><form class="draft-modal" id="instructionsForm">
  <div class="draft-modal-heading"><div><span>إعدادات قلم</span><h2>التعليمات المخصصة</h2></div><button type="button" id="closeInstructionsModal" aria-label="إغلاق">×</button></div>
@@ -229,5 +244,5 @@
  <p>تُحفظ هذه المسودة على هذا الجهاز فقط. لا يتم إرسال أي بريد.</p>
  </form></div>
 <div class="reference-modal-backdrop" id="referenceModal" hidden><div class="reference-modal" role="dialog" aria-modal="true"><button type="button" class="reference-modal-close" id="closeReferenceModal" aria-label="إغلاق">×</button><h2 id="referenceModalTitle">معاينة</h2><p id="referenceModalBody"></p><div class="reference-modal-actions"><button type="button" class="gold-pill" id="sendModalToQalam">اسأل Qalam عن هذا</button></div></div></div>
-<div class="overlay" id="overlay"></div><div class="toast" id="toast" role="status"></div><script src="app.js"></script><script src="business.js"></script>
+<div class="overlay" id="overlay"></div><div class="toast" id="toast" role="status"></div><script src="app.js"></script><script src="business.js"></script><script src="qalam-interactions.js"></script>
 </body></html>
