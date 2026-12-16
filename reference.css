@@ -1340,3 +1340,40 @@ html[dir="ltr"] #chatForm #messageInput{direction:ltr!important}
 #settingsPage>.settings-reference-content>.reference-section-caption{
   width:100%!important;max-width:100%!important;
 }
+
+
+/* Full-width page layout: prevent tools opened from navigation appearing as half-screen panels. */
+.page,
+.page.active,
+.page.content-page,
+.page.reference-page{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  align-self:stretch!important;
+  box-sizing:border-box!important;
+}
+.page.content-page > .file-page-content,
+.page.content-page > .extra-page-content,
+.page.content-page > .mail-reference-content,
+.page.content-page > .reception-reference-content,
+.page.content-page > .calls-reference-content,
+.page.content-page > .settings-reference-content,
+.page.content-page > .profile-content,
+.page.content-page > .schedule-conversation{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin-inline:0!important;
+  align-self:stretch!important;
+  box-sizing:border-box!important;
+}
+#filesPage .file-page-content,
+#projectsPage .extra-page-content,
+#tasksPage .extra-page-content,
+#schedulePage .schedule-conversation,
+#settingsPage .settings-reference-content{
+  width:100%!important;
+  max-width:none!important;
+}
