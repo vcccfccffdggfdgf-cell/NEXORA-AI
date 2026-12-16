@@ -321,6 +321,14 @@ function readChats(){
  }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(chats));}catch{toast(currentLang==="ar"?"مساحة التخزين ممتلئة؛ صدّر محادثاتك قبل متابعة الاستخدام.":currentLang==="fr"?"Le stockage est plein ; exportez vos conversations avant de continuer.":"Storage is full; export your conversations before continuing.");}}
 function activeChat(){return chats.find(c=>c.id===activeId)}
+function cancelActiveRequest(){
+ activeRequestId++;
+ activeRequestController?.abort();
+ activeRequestController=null;
+ $("thinkingRow")?.remove();
+ const stop=$("stopButton");if(stop){stop.hidden=true;stop.style.display="none";}
+ const form=$("chatForm");if(form){form.classList.remove("is-generating");form.setAttribute("aria-busy","false");}
+}
 function sortChatsRecent(){chats.sort((a,b)=>(Number(b.updated)||Number(b.created)||0)-(Number(a.updated)||Number(a.created)||0));}
 function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function toast(msg){const el=$("toast");el.textContent=msg;translateStaticInterface(currentLang,el);el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
@@ -497,6 +505,7 @@ function renderHistory(){
 }
 
 function openChat(chatId){
+ cancelActiveRequest();
  activeId=chatId;
  const chat=activeChat();if(chat)chat.updated=Date.now();
  sortChatsRecent();save();renderRecent();
@@ -505,6 +514,7 @@ function openChat(chatId){
 }
 
 function newChat(){
+ cancelActiveRequest();
  setPage("home");
  activeId=null;
  attachedFile=null;
@@ -523,7 +533,7 @@ function newChat(){
 async function sendMessage(text){
  const value=(text??$("messageInput").value).trim();
  if(!value)return;
- if(activeRequestController)activeRequestController.abort();
+ if(activeRequestController){activeRequestController.abort();$("thinkingRow")?.remove();}
  const requestId=++activeRequestId;
  const controller=new AbortController();
  activeRequestController=controller;
@@ -555,6 +565,7 @@ async function sendMessage(text){
  for(let i=0;i<3;i++){const dot=document.createElement("i");dots.appendChild(dot);}
  bubble.appendChild(dots); thinking.appendChild(bubble); $("messages").appendChild(thinking);
  $("stopButton").hidden=false;$("stopButton").style.display="inline-flex";
+ $("chatForm").classList.add("is-generating");$("chatForm").setAttribute("aria-busy","true");
  try{
   const prefs=(()=>{try{return JSON.parse(localStorage.getItem("qalam_preferences")||"{}");}catch{return {};}})();
   const sourceHistory=prefs.memory===false?chat.messages.slice(-1):chat.messages.slice(-16);
@@ -571,9 +582,16 @@ async function sendMessage(text){
   if(voiceModeActive) speakVoiceAnswer(data.answer);
  }catch(error){
   if(requestId!==activeRequestId)return;
-  if(error.name!=="AbortError"){chat.messages.push({role:"assistant",text:"Connection error: "+error.message});save();renderMessages();}
+  if(error.name!=="AbortError"){
+   const detail=String(error.message||"");
+   const prefix=currentLang==="ar"?"تعذّر الحصول على رد من قلم: ":currentLang==="fr"?"Impossible d’obtenir une réponse de Qalam : ":"Qalam could not respond: ";
+   chat.messages.push({role:"assistant",text:prefix+detail});save();renderMessages();
+  }
  }finally{
-  if(requestId===activeRequestId){activeRequestController=null;$("stopButton").hidden=true;$("stopButton").style.display="none";$("thinkingRow")?.remove();}
+  if(requestId===activeRequestId){
+   activeRequestController=null;$("stopButton").hidden=true;$("stopButton").style.display="none";
+   $("thinkingRow")?.remove();$("chatForm").classList.remove("is-generating");$("chatForm").setAttribute("aria-busy","false");
+  }
  }
  renderRecent();
 }
@@ -781,11 +799,7 @@ $("topVoiceButton")?.addEventListener("click",toggleVoiceMode);
 $("stopButton").addEventListener("click",()=>{
  if(voiceModeActive)stopVoiceMode(false);
  if("speechSynthesis" in window)window.speechSynthesis.cancel();
- activeRequestId++;
- activeRequestController?.abort();
- activeRequestController=null;
- $("thinkingRow")?.remove();
- $("stopButton").hidden=true;$("stopButton").style.display="none";
+ cancelActiveRequest();
  toast(currentLang==="ar"?"تم إيقاف الرد":currentLang==="fr"?"Réponse arrêtée":"Response stopped");
 });
 
