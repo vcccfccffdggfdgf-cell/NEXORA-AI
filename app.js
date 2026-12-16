@@ -507,6 +507,12 @@ function openChat(chatId){
 function newChat(){
  setPage("home");
  activeId=null;
+ attachedFile=null;
+ attachedImage=null;
+ localStorage.removeItem("qalam_last_uploaded_text");
+ localStorage.removeItem("qalam_last_uploaded_name");
+ if($("attachmentLabel"))$("attachmentLabel").textContent="";
+ if($("fileInput"))$("fileInput").value="";
  $("messageInput").value="";
  $("messageInput").style.height="auto";
  renderMessages();
