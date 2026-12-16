@@ -72,6 +72,16 @@ export async function onRequest({ request, env }) {
     try { body = await request.json(); } catch { return Response.json({ error: "Invalid request body." }, { status: 400 }); }
     const message = typeof body.message === "string" ? body.message.trim() : "";
     if (!message) return Response.json({ error: "Please enter a message." }, { status: 400 });
+    if (message.length > 20000) return Response.json({ error: "Message is too long. Keep it under 20,000 characters." }, { status: 413 });
+    if (body.image != null) {
+      const allowedImageTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+      if (typeof body.image.data !== "string" || !allowedImageTypes.includes(body.image.mimeType)) {
+        return Response.json({ error: "Unsupported image format. Use JPEG, PNG, WebP, or GIF." }, { status: 400 });
+      }
+      if (body.image.data.length > 7 * 1024 * 1024 || !/^[A-Za-z0-9+/]+={0,2}$/.test(body.image.data)) {
+        return Response.json({ error: "Image is too large or invalid. Choose an image under 5 MB." }, { status: 413 });
+      }
+    }
     const available = await getModels(apiKey);
     const preferred = ["models/gemini-3.5-flash-lite", "models/gemini-flash-latest", "models/gemini-3-flash-preview"];
     const model = preferred.find(name => available.includes(name)) || available.find(name => /flash/i.test(name)) || available[0];
@@ -81,10 +91,11 @@ export async function onRequest({ request, env }) {
       .filter(x => x && (x.role === "user" || x.role === "model") && typeof x.text === "string" && x.text.trim())
       .slice(-16)
       .map(x => ({ role: x.role, parts: [{ text: x.text.slice(0, 12000) }] }));
-    if (!contents.length || contents[contents.length - 1].role !== "user") {
+    const lastContent = contents[contents.length - 1];
+    if (!lastContent || lastContent.role !== "user" || lastContent.parts?.[0]?.text !== message) {
       contents.push({ role: "user", parts: [{ text: message }] });
     }
-    if (body.image && typeof body.image.data === "string" && typeof body.image.mimeType === "string" && body.image.mimeType.startsWith("image/") && contents.length) {
+    if (body.image && contents.length) {
       const last = contents[contents.length - 1];
       if (last.role === "user") last.parts.push({ inlineData: { mimeType: body.image.mimeType, data: body.image.data.slice(0, 7 * 1024 * 1024) } });
     }
