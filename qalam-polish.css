@@ -199,3 +199,17 @@ input::placeholder,textarea::placeholder{color:#7f8da0}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Real local list actions: open and remove are separate, accessible controls. */
+.reference-file-entry{display:flex;align-items:stretch;gap:8px;min-width:0}
+.reference-file-entry .reference-file-row{flex:1;min-width:0}
+.reference-file-delete,.project-delete{flex:0 0 38px;width:38px;min-height:44px;display:grid;place-items:center;border:1px solid var(--q-border);border-radius:12px;background:var(--q-surface);color:var(--q-muted);font-size:20px;line-height:1}
+.reference-file-delete:hover,.project-delete:hover{color:#ffaaa6;border-color:#80504f;background:#291c20}
+.project-reference-card{display:flex;align-items:center;gap:8px}
+.project-open{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:0;border:0;background:transparent;color:inherit;text-align:inherit}
+.project-open>span:nth-child(2){flex:1;min-width:0}
+.project-open b,.project-open small{display:block}
+.project-open b{font-size:14px;color:var(--q-text)}
+.project-open small{font-size:12px;color:var(--q-muted);margin-top:4px}
+.project-open em{font-style:normal;color:var(--q-muted)}
