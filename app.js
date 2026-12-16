@@ -211,7 +211,33 @@ const interfaceTranslations={
  "Qalam يكتب الرد…":["Qalam is typing a reply…","Qalam rédige une réponse…"],
 
 
- "هذا النوع لا يمكن تحليله داخل المحادثة بعد. أرفق صورة أو ملف TXT أو CSV أو JSON أو MD.":["This file type cannot be analyzed in chat yet. Attach an image or a TXT, CSV, JSON, or MD file.","Ce type de fichier ne peut pas encore être analysé dans la conversation. Joignez une image ou un fichier TXT, CSV, JSON ou MD."]
+ "هذا النوع لا يمكن تحليله داخل المحادثة بعد. أرفق صورة أو ملف TXT أو CSV أو JSON أو MD.":["This file type cannot be analyzed in chat yet. Attach an image or a TXT, CSV, JSON, or MD file.","Ce type de fichier ne peut pas encore être analysé dans la conversation. Joignez une image ou un fichier TXT, CSV, JSON ou MD."],
+ "QALAM · مساحة الإدارة":["QALAM · MANAGEMENT","QALAM · GESTION"],
+ "نظرة عامة":["Overview","Vue d’ensemble"],
+ "تابع المهام والمشاريع والمواعيد والملفات من مكان واحد.":["Track tasks, projects, appointments and files in one place.","Suivez les tâches, projets, rendez-vous et fichiers au même endroit."],
+ "بيانات هذا الجهاز":["This device’s data","Données de cet appareil"],
+ "مهام مفتوحة":["Open tasks","Tâches ouvertes"],
+ "تحتاج إلى متابعة":["Needs follow-up","À suivre"],
+ "مشاريع محفوظة":["Saved projects","Projets enregistrés"],
+ "مواعيد محفوظة":["Saved appointments","Rendez-vous enregistrés"],
+ "ملفات في المكتبة":["Files in library","Fichiers dans la bibliothèque"],
+ "أولوياتك":["Your priorities","Vos priorités"],
+ "المهام التي ما زالت قيد التنفيذ":["Tasks that are still in progress","Tâches toujours en cours"],
+ "عرض المهام":["View tasks","Voir les tâches"],
+ "ابدأ بسرعة":["Quick actions","Actions rapides"],
+ "اختصارات إلى أكثر الإجراءات استخداماً":["Shortcuts to common actions","Raccourcis vers les actions courantes"],
+ "إضافة مهمة":["Add a task","Ajouter une tâche"],
+ "سجّل خطوة جديدة":["Add a new step","Ajouter une nouvelle étape"],
+ "إضافة موعد":["Add an appointment","Ajouter un rendez-vous"],
+ "نظّم التزاماً قادماً":["Schedule an upcoming commitment","Planifier un engagement à venir"],
+ "رفع ملف":["Upload a file","Importer un fichier"],
+ "أضف مستنداً للمكتبة":["Add a document to the library","Ajouter un document à la bibliothèque"],
+ "اطلب مساعدة قلم":["Ask Qalam for help","Demander de l’aide à Qalam"],
+ "خطط ومراحل العمل":["Plans and work stages","Plans et étapes de travail"],
+ "الالتزامات المحفوظة":["Saved commitments","Engagements enregistrés"],
+ "المستندات المضافة":["Added documents","Documents ajoutés"],
+ "مسودات محلية فقط":["Local drafts only","Brouillons locaux uniquement"],
+ "البيانات المعروضة محفوظة محلياً على هذا الجهاز. البريد والتقويم والمزامنة الخارجية غير متصلة حالياً.":["The data shown is saved locally on this device. Email, calendar and external sync are not connected.","Les données affichées sont enregistrées localement sur cet appareil. Les e-mails, le calendrier et la synchronisation externe ne sont pas connectés."]
 };
 function translateStaticInterface(lang=currentLang,root=document){
  // Accept both translateStaticInterface("en") and the legacy translateStaticInterface(document) call.
