@@ -382,3 +382,20 @@ html,body,button,input,select,textarea{
  }
  .sidebar .recent-empty{display:block!important;padding:12px 14px!important;font-size:13px!important;line-height:1.8!important}
 }
+
+
+/* Compact recent conversation rows: restore a slim sidebar rhythm (v54). */
+@media(max-width:740px){
+ .sidebar .recent-list{gap:2px!important;padding:3px 0 7px!important}
+ .sidebar .recent-chat{
+   min-height:36px!important;
+   height:36px!important;
+   padding:6px 10px!important;
+   margin:0!important;
+   border-radius:7px!important;
+   font-size:12px!important;
+   font-weight:500!important;
+   line-height:1.35!important;
+ }
+ .sidebar .recent-empty{padding:7px 10px!important;font-size:11px!important}
+}
