@@ -60,7 +60,7 @@ Working branch: `main`
 ### Stage 6 — D1-backed patient request and manager review APIs
 
 - Added a public request route for appointment/callback/message requests with strict validation, same-origin enforcement, AES-GCM field encryption, HMAC-hashed client IPs, and fail-closed `PATIENT_REQUEST_LIMITER` support.
-- Added a path-scoped private status cookie and patient status route that returns request status only. Added manager-only request listing/review with Access JWT verification, exact email allowlisting, audit entries, encrypted notes, conflict-checked appointment confirmation, and explicit reporting that no external contact was sent.
+- Added a path-scoped private status cookie and patient status route for request status and confirmed appointment time. Added manager-only request listing/review with Access JWT verification, exact email allowlisting, audit entries, encrypted notes, conflict-checked appointment confirmation, and explicit reporting that no external contact was sent.
 - Added migration `0002_request_tracking.sql` for status-token hashes and an appointment approval trigger. This migration has **not** been applied to the live D1 database; current production is documented as having `0001` only.
 - Tests: `node --test tests/*.test.mjs` (15 passed); `python3 -m unittest tests/test_migrations.py` (3 passed); syntax checks for all new Pages Functions and `git diff --check` passed.
 - Implementation commit after integrating concurrent GitHub updates: `6c16ae562f3f62814b67620223aea6bece315429`.
@@ -82,13 +82,23 @@ Working branch: `main`
 - Implementation commit: `6c92eef57c5b3794d52fa60786d8f13374bcbf9b`.
 - GitHub push: confirmed on `origin/main`; fetched remote SHA matched. No Cloudflare settings or deployment were changed.
 
+### Stage 9 — patient portal and connected manager inbox
+
+- Added Arabic/English/French patient request and status screens for appointment, callback, and clinic-message requests, with explicit consent, emergency/medical-safety guidance, private same-session tracking, and no local storage of patient details.
+- Added a manager inbox that calls the Access-protected API, filters requests, shows private request details only after authorization, and submits review/approval with an explicit appointment time and duration. Connected sidebar navigation, updated the service-worker cache, and refreshed README/setup/privacy notices.
+- Kept phone, live two-way chat, SMS, WhatsApp, email, and calendar integrations explicitly unavailable; no external message is claimed or sent. The browser test used only synthetic data and mocked API responses.
+- Tests: `node --test tests/*.test.mjs` (17 passed); `python3 -m unittest tests/test_migrations.py` (3 passed); syntax checks for app, workflow, service worker and API files; duplicate-ID/HTML asset check; `git diff --check` passed. Chromium/Playwright at 390×844 verified Arabic/English/French text, patient submission/status, manager authorization flow mock, concrete-time approval request, no patient request ID in localStorage, and zero runtime errors.
+- Implementation commit: `8688c8e9e78e391184778a26beed4f71eb04a4af`.
+- GitHub push: confirmed on `origin/main`; fetched remote SHA matched. No Cloudflare settings or deployment were changed.
+
 ## Remaining known gaps
 
-- D1 migration `0001` is applied and bound as `DB`; `0002` is still pending. Request API routes exist and fail closed until it is applied, but current patient and manager screens are not connected, and encryption/rate-limit/Access settings are not configured here.
+- D1 migration `0001` is reported as applied and bound as `DB`; `0002` is still pending. Patient/manager screens are connected to the APIs but fail closed until all migration/secrets/rate-limit/Access requirements are verified and configured by the infrastructure owner.
+- The patient portal currently supports appointment/callback/message requests plus status polling, not an interactive two-way patient/team thread or live AI chat. The manager inbox has no private in-app response channel yet.
 - Public endpoint rate limiting/authentication and live provider configuration need separate work and infrastructure-owner attention; do not claim they exist.
 - Real email, calendar, messaging, and telephony providers are not configured; WhatsApp/SMS/voice require a provider account, verified sender/number, webhook configuration, and private credentials.
 - Broader cross-device/device-level tests and Android installation tests remain undone.
 
 ## Exact next task
 
-Build and test the public patient request/status interface and a manager inbox connected to the existing APIs, preserving the Arabic/French/English experience and honest consent/contact states. Do not claim external messaging, voice, SMS, or email works without provider configuration. Commit/push each completed stage and update this record before continuing.
+Implement and test an encrypted, token-authorized in-app patient/team message thread using the existing D1 conversation/message schema, with manager replies behind Access, and no external delivery or unapproved AI health advice. Keep synthetic data only and commit/push each completed stage before proceeding; no Cloudflare configuration changes.
