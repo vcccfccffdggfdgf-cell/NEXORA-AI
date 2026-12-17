@@ -30,8 +30,11 @@ export async function onRequest({ request, env, params }) {
     if (!token || token.length > 100) throw new HttpError(404, "Request not found.");
     const tokenHash = await hashToken(token);
     const row = await env.DB.prepare(`
-      SELECT id, request_type, status, preferred_at_utc, created_at, reviewed_at
-      FROM patient_requests WHERE id = ? AND access_token_hash = ?
+      SELECT patient_requests.id, request_type, patient_requests.status, preferred_at_utc, created_at, reviewed_at,
+             appointments.starts_at_utc AS appointment_at_utc
+      FROM patient_requests LEFT JOIN appointments
+        ON appointments.request_id = patient_requests.id AND appointments.status = 'confirmed'
+      WHERE patient_requests.id = ? AND access_token_hash = ?
     `).bind(id, tokenHash).first();
     if (!row) throw new HttpError(404, "Request not found.");
     return jsonResponse({
@@ -39,6 +42,7 @@ export async function onRequest({ request, env, params }) {
       requestType: row.request_type,
       status: row.status,
       preferredAtUtc: row.preferred_at_utc,
+      appointmentAtUtc: row.appointment_at_utc || null,
       createdAt: row.created_at,
       reviewedAt: row.reviewed_at
     });

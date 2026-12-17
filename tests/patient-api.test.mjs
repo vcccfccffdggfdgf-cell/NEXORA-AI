@@ -169,7 +169,7 @@ test("patient status endpoint requires the path-scoped secret cookie and returns
   const id = "123e4567-e89b-42d3-a456-426614174000";
   const token = "synthetic-private-token";
   const tokenHash = Buffer.from(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token))).toString("base64url");
-  const db = mockDb({ first: { id, request_type: "appointment", status: "pending", preferred_at_utc: futureIso, created_at: nowIso, reviewed_at: null } });
+  const db = mockDb({ first: { id, request_type: "appointment", status: "pending", preferred_at_utc: futureIso, appointment_at_utc: null, created_at: nowIso, reviewed_at: null } });
   const response = await patientStatus.onRequest({
     request: new Request(`https://clinic.example/api/patient/requests/${id}`, { headers: { cookie: `qalam_request_${id}=${token}` } }),
     env: { DB: db }, params: { id }
@@ -177,9 +177,23 @@ test("patient status endpoint requires the path-scoped secret cookie and returns
   assert.equal(response.status, 200);
   assert.equal(db.calls[0].values[1], tokenHash);
   const body = await response.json();
-  assert.deepEqual(body, { requestId: id, requestType: "appointment", status: "pending", preferredAtUtc: futureIso, createdAt: nowIso, reviewedAt: null });
+  assert.deepEqual(body, { requestId: id, requestType: "appointment", status: "pending", preferredAtUtc: futureIso, appointmentAtUtc: null, createdAt: nowIso, reviewedAt: null });
   const noCookie = await patientStatus.onRequest({ request: new Request(`https://clinic.example/api/patient/requests/${id}`), env: { DB: db }, params: { id } });
   assert.equal(noCookie.status, 404);
+});
+
+test("patient status returns the confirmed appointment time separately from the preference", async () => {
+  const id = "123e4567-e89b-42d3-a456-426614174003";
+  const confirmedAt = new Date(Date.now() + 86400000).toISOString().replace(".000Z", "Z");
+  const db = mockDb({ first: { id, request_type: "appointment", status: "approved", preferred_at_utc: futureIso, appointment_at_utc: confirmedAt, created_at: nowIso, reviewed_at: nowIso } });
+  const response = await patientStatus.onRequest({
+    request: new Request(`https://clinic.example/api/patient/requests/${id}`, { headers: { cookie: `qalam_request_${id}=synthetic-private-token` } }),
+    env: { DB: db }, params: { id }
+  });
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.preferredAtUtc, futureIso);
+  assert.equal(body.appointmentAtUtc, confirmedAt);
 });
 
 test("manager inbox decrypts records only after verified Access authorization", async () => {
