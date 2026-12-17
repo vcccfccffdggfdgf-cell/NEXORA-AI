@@ -1,4 +1,4 @@
-import { errorResponse, HttpError, jsonResponse } from "../../../_shared/security.js";
+import { errorResponse, HttpError, jsonResponse, requirePatientWorkflowSchema } from "../../../_shared/security.js";
 
 function base64url(bytes) {
   let binary = "";
@@ -21,6 +21,7 @@ export async function onRequest({ request, env, params }) {
   try {
     if (request.method !== "GET") return jsonResponse({ error: "Method not allowed." }, 405, { Allow: "GET" });
     if (!env?.DB || typeof env.DB.prepare !== "function") throw new HttpError(503, "Patient request status is not configured yet.");
+    await requirePatientWorkflowSchema(env.DB);
     const id = String(params?.id || "");
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
       throw new HttpError(404, "Request not found.");

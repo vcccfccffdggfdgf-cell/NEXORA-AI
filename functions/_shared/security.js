@@ -163,6 +163,15 @@ export function errorResponse(error) {
   return jsonResponse({ error: "The request could not be completed." }, 500);
 }
 
+export async function requirePatientWorkflowSchema(db) {
+  if (!db || typeof db.prepare !== "function") throw new HttpError(503, "Patient request storage is not configured.");
+  try {
+    await db.prepare("SELECT access_token_hash FROM patient_requests LIMIT 0").all();
+  } catch {
+    throw new HttpError(503, "Patient request storage is not ready. Apply migrations 0001 and 0002 before enabling this workflow.");
+  }
+}
+
 export async function enforcePatientRateLimit(request, env) {
   if (!env?.PATIENT_REQUEST_LIMITER || typeof env.PATIENT_REQUEST_LIMITER.limit !== "function") {
     throw new HttpError(503, "Patient request protection is not configured.");

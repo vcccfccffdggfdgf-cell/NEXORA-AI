@@ -1,4 +1,4 @@
-import { decryptPatientValue, encryptPatientValue, errorResponse, HttpError, jsonResponse, requireManager } from "../../_shared/security.js";
+import { decryptPatientValue, encryptPatientValue, errorResponse, HttpError, jsonResponse, requireManager, requirePatientWorkflowSchema } from "../../_shared/security.js";
 
 const MAX_BODY_BYTES = 4096;
 const encoder = new TextEncoder();
@@ -56,6 +56,7 @@ export async function onRequest({ request, env }) {
   try {
     const manager = await requireManager(request, env);
     if (!env?.DB || typeof env.DB.prepare !== "function") throw new HttpError(503, "Manager requests are not configured yet.");
+    await requirePatientWorkflowSchema(env.DB);
 
     if (request.method === "GET") {
       const url = new URL(request.url);

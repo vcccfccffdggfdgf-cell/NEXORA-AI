@@ -1,4 +1,4 @@
-import { encryptPatientValue, enforcePatientRateLimit, errorResponse, HttpError, jsonResponse } from "../../_shared/security.js";
+import { encryptPatientValue, enforcePatientRateLimit, errorResponse, HttpError, jsonResponse, requirePatientWorkflowSchema } from "../../_shared/security.js";
 
 const MAX_BODY_BYTES = 4096;
 const MAX_REQUEST_DAYS = 180;
@@ -46,6 +46,7 @@ export async function onRequest({ request, env }) {
       throw new HttpError(415, "Send the request as JSON.");
     }
     if (!env?.DB || typeof env.DB.prepare !== "function") throw new HttpError(503, "Patient requests are not configured yet.");
+    await requirePatientWorkflowSchema(env.DB);
     const declaredLength = Number(request.headers.get("content-length") || 0);
     if (declaredLength > MAX_BODY_BYTES) throw new HttpError(413, "Request is too large.");
     const raw = await request.text();

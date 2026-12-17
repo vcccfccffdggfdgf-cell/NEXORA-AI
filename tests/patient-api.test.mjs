@@ -38,12 +38,16 @@ function dataUrl(source) { return `data:text/javascript;base64,${Buffer.from(sou
 function mockRateLimiter(success = true, onLimit = () => {}) {
   return { async limit({ key }) { onLimit(key); return { success }; } };
 }
-function mockDb({ run = { success: true }, first = null, all = [], batch = null } = {}) {
+function mockDb({ run = { success: true }, first = null, all = [], batch = null, schemaError = null } = {}) {
   const calls = [];
   return {
     calls,
     prepare(sql) {
       return {
+        async all() {
+          if (schemaError) throw schemaError;
+          return { results: [] };
+        },
         bind(...values) {
           const statement = { sql, values };
           calls.push(statement);
@@ -137,6 +141,17 @@ test("public endpoint fails closed for cross-origin, unconfigured, or rate-limit
   assert.equal(missingRateLimit.status, 503);
   const blocked = await patientRequests.onRequest({ request: publicRequest(patientPayload()), env: { ...accessEnv, DB: db, PATIENT_REQUEST_LIMITER: mockRateLimiter(false) } });
   assert.equal(blocked.status, 429);
+  assert.equal(db.calls.length, 0);
+});
+
+test("patient request route returns a clear 503 until migration 0002 adds access_token_hash", async () => {
+  const db = mockDb({ schemaError: new Error("no such column: access_token_hash") });
+  const response = await patientRequests.onRequest({
+    request: publicRequest(patientPayload()),
+    env: { ...accessEnv, DB: db, PATIENT_REQUEST_LIMITER: mockRateLimiter() }
+  });
+  assert.equal(response.status, 503);
+  assert.match((await response.json()).error, /Apply migrations 0001 and 0002/);
   assert.equal(db.calls.length, 0);
 });
 
