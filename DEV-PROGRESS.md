@@ -50,11 +50,18 @@ Working branch: `main`
 - Implementation commit: `f541dc26e466f9e26b25bb97227721a9359a2191`.
 - GitHub push: confirmed on `origin/main`; fetched remote SHA matched the local SHA.
 
+### Stage 5 — apply patient workflow schema and bind D1 to Pages
+
+- Applied `migrations/0001_patient_workflow.sql` to the existing Cloudflare D1 database `qalam-main-db`; verified all five application tables, indexes, and appointment-overlap triggers in the live database. No patient records were inserted or modified.
+- Bound the existing D1 database to the `qalam-ai` Pages project as `DB` in both preview and production deployment configurations.
+- Cloudflare configuration update succeeded. A fresh deployment is required before Pages Functions can consume the new binding; the latest GitHub commit deployment predates this binding change.
+- No patient or manager API routes have been implemented yet, so the schema is infrastructure only and does not mean patient workflows are live.
+
 ## Remaining known gaps
 
-- The schema, encryption helpers, and manager token verification are prepared, but the migration is not applied and no patient/manager API routes, real staff access configuration, D1-backed request flow, or manager inbox are implemented yet.
+- The schema is now applied and D1 is bound as `DB`, but a fresh deployment and D1-backed patient/manager API routes, real staff access configuration, request flow, and manager inbox are still pending.
 - Public endpoint rate limiting/authentication and live provider configuration need separate work and infrastructure-owner attention; do not claim they exist.
-- Real email, calendar, messaging, and telephony providers are not configured according to the repository documentation.
+- Real email, calendar, messaging, and telephony providers are not configured; WhatsApp/SMS/voice require a provider account, verified sender/number, webhook configuration, and private credentials.
 - Broader cross-device/device-level tests and Android installation tests remain undone.
 
 ## Exact next task
