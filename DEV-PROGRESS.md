@@ -25,6 +25,15 @@ Working branch: `main`
 - GitHub push: confirmed on `origin/main`; fetched remote SHA matched the local SHA.
 - Live Gemini/provider behavior was not tested; the automated test uses mocked network responses.
 
+### Stage 2 — exclude failed assistant replies from model context
+
+- Added `chat-history.js` to construct valid Gemini conversation context and omit stored assistant messages marked `failed` or `disconnected`.
+- Preserved the memory-off behavior (only the latest valid turn is sent), loaded the helper before `app.js`, and included it in the service-worker shell cache with cache version `qalam-shell-v64`.
+- Added tests for failed-response filtering and memory-off behavior.
+- Tests: `node --test tests/*.test.mjs` (3 passed); syntax checks for `chat-history.js`, `app.js`, `service-worker.js`, and `functions/api/chat.js` passed; `git diff --check` passed.
+- Implementation commit: `d693700a20c082650d1d8408861e38bbbf96e970`.
+- GitHub push: confirmed on `origin/main`; fetched remote SHA matched the local SHA.
+
 ## Remaining known gaps
 
 - No real staff authentication, backend authorization, D1-backed records, manager inbox, or server-persisted conversation history was found in the repository during the initial scan.
@@ -34,4 +43,4 @@ Working branch: `main`
 
 ## Exact next task
 
-Inspect the frontend chat lifecycle in `app.js` (request construction, history persistence, stop/retry behavior, and error reporting), compare it against `functions/api/chat.js`, and implement one narrowly scoped reliability fix with a regression test. Run the test and static checks, then commit and push before beginning another stage.
+Audit the repository's client-side manager/patient data screens for unsafe real-data use and misleading claims, then improve the data-handling warning and empty-state behavior without adding fake records. Add a regression test if practical, run all checks, commit and push, and update this progress record before starting another stage.
