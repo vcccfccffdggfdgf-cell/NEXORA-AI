@@ -42,13 +42,21 @@ Working branch: `main`
 - Implementation commit: `54d60194ac2be365a10374b3e619ed9d4d4f45e4`.
 - GitHub push: confirmed on `origin/main`; fetched remote SHA matched the local SHA. No Cloudflare database was accessed.
 
+### Stage 4 — encryption and manager authentication primitives
+
+- Added `functions/_shared/security.js`: AES-256-GCM encrypt/decrypt helpers for personal fields, strict Cloudflare Access RS256 JWT signature/issuer/audience/expiry validation and exact manager email allowlisting, plus no-store JSON/error responses.
+- Updated `PATIENT-WORKFLOW-SETUP.md` with exact server-side configuration names and the security contract. These helpers are not yet connected to public or manager routes.
+- Tests: `node --test tests/*.test.mjs` (8 passed, including synthetic RSA JWT, allowlist, expiry, encryption/tamper and no-store tests); `node --check functions/_shared/security.js` and `git diff --check` passed.
+- Implementation commit: `f541dc26e466f9e26b25bb97227721a9359a2191`.
+- GitHub push: confirmed on `origin/main`; fetched remote SHA matched the local SHA.
+
 ## Remaining known gaps
 
-- No real staff authentication, backend authorization, D1-backed records, manager inbox, or server-persisted conversation history was found in the repository during the initial scan.
+- The schema, encryption helpers, and manager token verification are prepared, but the migration is not applied and no patient/manager API routes, real staff access configuration, D1-backed request flow, or manager inbox are implemented yet.
 - Public endpoint rate limiting/authentication and live provider configuration need separate work and infrastructure-owner attention; do not claim they exist.
 - Real email, calendar, messaging, and telephony providers are not configured according to the repository documentation.
 - Broader cross-device/device-level tests and Android installation tests remain undone.
 
 ## Exact next task
 
-Implement the server-side security foundation required by the new schema: AES-256-GCM field encryption, strict Cloudflare Access JWT verification plus manager email authorization, and no-store response helpers. Add focused tests using synthetic data, run syntax/tests, commit and push that stage, and update this progress record before adding public request or manager UI routes.
+Add the first D1-backed patient request endpoint with strict validation, application encryption, no-store responses, an explicit configured rate-limit binding, one-time request-status cookie, and manager-only list/review endpoints using the verified Access helper. Test with synthetic D1/provider mocks, commit and push this API stage, then update this record before connecting patient and manager pages.
