@@ -395,12 +395,12 @@ function applyLanguage(lang){
 }
 
 let currentPage="home";
-const pageTitles={home:"",dashboard:"نظرة عامة",schedule:"المواعيد",files:"الملفات",profile:"مساحة العمل",settings:"الإعدادات",reception:"خدمة العملاء · معاينة",calls:"المكالمات · معاينة",messages:"البريد",conversation:"محادثة تجريبية",liveCall:"",tasks:"المهام",projects:"المشاريع",emailSummary:"تفاصيل الرسالة",history:"سجل المحادثات",discover:"استكشف",work:"مركز العمل"};
+const pageTitles={home:"",dashboard:"نظرة عامة",clinic:"بوابة المريض",clinicRequests:"طلبات المرضى",schedule:"المواعيد",files:"الملفات",profile:"مساحة العمل",settings:"الإعدادات",reception:"خدمة العملاء · معاينة",calls:"المكالمات · معاينة",messages:"البريد",conversation:"محادثة تجريبية",liveCall:"",tasks:"المهام",projects:"المشاريع",emailSummary:"تفاصيل الرسالة",history:"سجل المحادثات",discover:"استكشف",work:"مركز العمل"};
 const pageTitlesByLanguage={
- en:{dashboard:"Overview",schedule:"Schedule",files:"Files",profile:"Workspace",settings:"Settings",reception:"Customer service · Preview",calls:"Calls · Preview",messages:"Email",conversation:"Demo conversation",tasks:"Tasks",projects:"Projects",emailSummary:"Message details",history:"Conversation history",discover:"Explore",work:"Work center"},
- fr:{dashboard:"Vue d’ensemble",schedule:"Agenda",files:"Fichiers",profile:"Espace de travail",settings:"Paramètres",reception:"Service client · Aperçu",calls:"Appels · Aperçu",messages:"E-mails",conversation:"Conversation de démonstration",tasks:"Tâches",projects:"Projets",emailSummary:"Détails du message",history:"Historique",discover:"Découvrir",work:"Espace de travail"}
+ en:{dashboard:"Overview",clinic:"Patient portal",clinicRequests:"Patient requests",schedule:"Schedule",files:"Files",profile:"Workspace",settings:"Settings",reception:"Customer service · Preview",calls:"Calls · Preview",messages:"Email",conversation:"Demo conversation",tasks:"Tasks",projects:"Projects",emailSummary:"Message details",history:"Conversation history",discover:"Explore",work:"Work center"},
+ fr:{dashboard:"Vue d’ensemble",clinic:"Espace patient",clinicRequests:"Demandes des patients",schedule:"Agenda",files:"Fichiers",profile:"Espace de travail",settings:"Paramètres",reception:"Service client · Aperçu",calls:"Appels · Aperçu",messages:"E-mails",conversation:"Conversation de démonstration",tasks:"Tâches",projects:"Projets",emailSummary:"Détails du message",history:"Historique",discover:"Découvrir",work:"Espace de travail"}
 };
-const pageBack={dashboard:"home",schedule:"home",files:"home",profile:"settings",settings:"home",reception:"home",calls:"home",messages:"home",conversation:"messages",liveCall:"calls",tasks:"home",projects:"home",emailSummary:"home",history:"home",discover:"home",work:"home"};
+const pageBack={dashboard:"home",clinic:"home",clinicRequests:"dashboard",schedule:"home",files:"home",profile:"settings",settings:"home",reception:"home",calls:"home",messages:"home",conversation:"messages",liveCall:"calls",tasks:"home",projects:"home",emailSummary:"home",history:"home",discover:"home",work:"home"};
 const leftActions={home:"search",schedule:"edit",files:"upload",profile:"edit",reception:"settings",messages:"compose",conversation:"phone",tasks:"add",projects:"add"};
 const composerPages=["home"];
 function updateTopbar(page){

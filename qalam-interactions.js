@@ -45,8 +45,9 @@ document.addEventListener("click",event=>{
  event.preventDefault();
  event.stopImmediatePropagation();
  const page=link.dataset.page;
- if(typeof window.setPage==="function")window.setPage(page);
- else document.getElementById(page+"Page")?.classList.add("active");
- document.getElementById("sidebar")?.classList.remove("open");
+	if(typeof window.setPage==="function")window.setPage(page);
+	else document.getElementById(page+"Page")?.classList.add("active");
+	if(page==="clinicRequests")window.loadQalamClinicManagerRequests?.();
+	document.getElementById("sidebar")?.classList.remove("open");
  document.getElementById("overlay")?.classList.remove("show");
 },true);

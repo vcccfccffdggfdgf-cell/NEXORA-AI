@@ -21,13 +21,17 @@
     <a class="brand" href="./"><img src="mark.svg" alt="">Qalam</a>
     <h1>Privacy & data</h1>
     <p class="muted">Preview version · Last updated: December 17, 2026</p>
-    <p>This page describes the current Qalam website implementation. Qalam does not currently provide user accounts, cloud synchronization, or connected email, calendar, phone, or messaging services.</p>
+    <p>This page describes the current Qalam website implementation. Qalam does not currently provide user accounts, general cloud synchronization, or connected email, calendar, phone, or messaging services. The patient request interface is present, but live patient workflow readiness has not been verified.</p>
 
     <h2>Information stored on this device</h2>
     <p>Conversations, tasks, project names, appointment notes, draft emails, preferences, and selected file metadata are stored in this browser's local storage. Text files selected for chat and custom instructions may also be stored locally until used or cleared. This information is not synchronized across devices. Clearing browser storage or using a different browser can remove or make it unavailable.</p>
 
     <h2>AI requests</h2>
     <p>When you send a chat request, Qalam sends the message, the conversation context selected by your settings, custom instructions, and any supported attached image to the Qalam Cloudflare Pages Function. That function sends the request to Google's Gemini API using a server-side API key. The key is not intended to be exposed to the browser. Do not submit passwords, payment details, confidential information, or real patient information. Review <a href="https://ai.google.dev/gemini-api/terms" rel="noreferrer">Google's Gemini API terms</a> for information about provider processing.</p>
+
+    <h2>Dental-clinic requests (not yet ready for real records)</h2>
+    <p>The clinic portal can submit an appointment, callback, or message request to the Qalam API and can display the request status in the same browser session. The form sends the patient's name, chosen contact detail, request type, an optional short message, and (for appointments) a preferred time. The request identifier is kept in session storage; the private status token is held in a path-scoped, HttpOnly, Secure, SameSite cookie. The form does not save these personal fields to local storage.</p>
+    <p>The intended API stores these personal fields encrypted in the database and permits review only to an authorized clinic manager. However, required server secrets/rate limiting/manager access and the tracking database migration are not confirmed as configured here. Until the project owner completes and verifies the setup in <a href="PATIENT-WORKFLOW-SETUP.md">PATIENT-WORKFLOW-SETUP.md</a>, submissions may fail and this portal must not be used with real patient information. No interactive patient chat or external phone, SMS, WhatsApp, or email delivery is enabled. An appointment is not confirmed until the manager chooses a specific time and the API/database accepts it.</p>
 
     <h2>Files and other services</h2>
     <p>Text files (TXT, CSV, JSON, and Markdown) can be read by the browser for an AI request. Images can be attached to chat. Other listed file types are currently metadata-only and are not parsed or uploaded as file contents. Email drafts and schedule entries are local notes; Qalam does not send email, create calendar events, make calls, or send messages to external services.</p>
