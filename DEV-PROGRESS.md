@@ -74,6 +74,14 @@ Working branch: `main`
 - Implementation commit: `3e2fb3112479e1e602ee32df00e07fdc58b02680`.
 - GitHub push: confirmed on `origin/main`; fetched remote SHA matched. No Cloudflare settings or deployment were changed.
 
+### Stage 8 — patient-visible confirmed appointment time
+
+- Updated the private patient status route to return a confirmed appointment start time through a `LEFT JOIN` to confirmed appointments, keeping it distinct from the patient's preferred time.
+- Added a regression test for pending status and a separate synthetic approved-status test proving the exact manager-confirmed time is returned.
+- Tests: `node --test tests/*.test.mjs` (17 passed); `python3 -m unittest tests/test_migrations.py` (3 passed); route syntax and `git diff --check` passed.
+- Implementation commit: `6c92eef57c5b3794d52fa60786d8f13374bcbf9b`.
+- GitHub push: confirmed on `origin/main`; fetched remote SHA matched. No Cloudflare settings or deployment were changed.
+
 ## Remaining known gaps
 
 - D1 migration `0001` is applied and bound as `DB`; `0002` is still pending. Request API routes exist and fail closed until it is applied, but current patient and manager screens are not connected, and encryption/rate-limit/Access settings are not configured here.
