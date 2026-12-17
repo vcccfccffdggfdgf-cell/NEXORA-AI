@@ -57,13 +57,22 @@ Working branch: `main`
 - Cloudflare configuration update succeeded and the production deployment for commit `7b58e88575a2449db19e7fd3c9410dde3f979bfc` completed successfully with the `DB` binding visible in the deployment configuration.
 - No patient or manager API routes have been implemented yet, so the schema is infrastructure only and does not mean patient workflows are live.
 
+### Stage 6 — D1-backed patient request and manager review APIs
+
+- Added a public request route for appointment/callback/message requests with strict validation, same-origin enforcement, AES-GCM field encryption, HMAC-hashed client IPs, and fail-closed `PATIENT_REQUEST_LIMITER` support.
+- Added a path-scoped private status cookie and patient status route that returns request status only. Added manager-only request listing/review with Access JWT verification, exact email allowlisting, audit entries, encrypted notes, conflict-checked appointment confirmation, and explicit reporting that no external contact was sent.
+- Added migration `0002_request_tracking.sql` for status-token hashes and an appointment approval trigger. This migration has **not** been applied to the live D1 database; current production is documented as having `0001` only.
+- Tests: `node --test tests/*.test.mjs` (15 passed); `python3 -m unittest tests/test_migrations.py` (3 passed); syntax checks for all new Pages Functions and `git diff --check` passed.
+- Implementation commit after integrating concurrent GitHub updates: `6c16ae562f3f62814b67620223aea6bece315429`.
+- GitHub push: confirmed on `origin/main`; fetched remote SHA matched. No Cloudflare settings or deployment were changed by this session.
+
 ## Remaining known gaps
 
-- The schema is now applied and D1 is bound as `DB`, but a fresh deployment and D1-backed patient/manager API routes, real staff access configuration, request flow, and manager inbox are still pending.
+- D1 migration `0001` is applied and bound as `DB`; `0002` is still pending. Request API routes exist, but current patient and manager screens are not connected, and encryption/rate-limit/Access settings are not configured here.
 - Public endpoint rate limiting/authentication and live provider configuration need separate work and infrastructure-owner attention; do not claim they exist.
 - Real email, calendar, messaging, and telephony providers are not configured; WhatsApp/SMS/voice require a provider account, verified sender/number, webhook configuration, and private credentials.
 - Broader cross-device/device-level tests and Android installation tests remain undone.
 
 ## Exact next task
 
-Add the first D1-backed patient request endpoint with strict validation, application encryption, no-store responses, an explicit configured rate-limit binding, one-time request-status cookie, and manager-only list/review endpoints using the verified Access helper. Test with synthetic D1/provider mocks, commit and push this API stage, then update this record before connecting patient and manager pages.
+Add a schema-readiness guard so routes return a clear `503` (not a generic database error) until migration `0002` is applied, then build and test the public patient request page and manager inbox against the new APIs. Keep messages, approvals, and appointment confirmations honest; connect no external phone/SMS/email provider without credentials. Commit/push each completed stage and update this record before continuing.
