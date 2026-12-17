@@ -54,7 +54,7 @@ Working branch: `main`
 
 - Applied `migrations/0001_patient_workflow.sql` to the existing Cloudflare D1 database `qalam-main-db`; verified all five application tables, indexes, and appointment-overlap triggers in the live database. No patient records were inserted or modified.
 - Bound the existing D1 database to the `qalam-ai` Pages project as `DB` in both preview and production deployment configurations.
-- Cloudflare configuration update succeeded. A fresh deployment is required before Pages Functions can consume the new binding; the latest GitHub commit deployment predates this binding change.
+- Cloudflare configuration update succeeded and the production deployment for commit `7b58e88575a2449db19e7fd3c9410dde3f979bfc` completed successfully with the `DB` binding visible in the deployment configuration.
 - No patient or manager API routes have been implemented yet, so the schema is infrastructure only and does not mean patient workflows are live.
 
 ## Remaining known gaps
