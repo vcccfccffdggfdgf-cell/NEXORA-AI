@@ -66,13 +66,21 @@ Working branch: `main`
 - Implementation commit after integrating concurrent GitHub updates: `6c16ae562f3f62814b67620223aea6bece315429`.
 - GitHub push: confirmed on `origin/main`; fetched remote SHA matched. No Cloudflare settings or deployment were changed by this session.
 
+### Stage 7 — fail-closed schema readiness guard
+
+- Connected `requirePatientWorkflowSchema` to patient request creation, patient status lookup, and manager request routes. These routes now return a clear `503` until `access_token_hash` from migration `0002` is present.
+- Added a synthetic API regression test that simulates the missing column and verifies no request is written and the migration guidance is returned.
+- Tests: `node --test tests/*.test.mjs` (16 passed); `python3 -m unittest tests/test_migrations.py` (3 passed); syntax checks for all affected Pages Functions and `git diff --check` passed.
+- Implementation commit: `3e2fb3112479e1e602ee32df00e07fdc58b02680`.
+- GitHub push: confirmed on `origin/main`; fetched remote SHA matched. No Cloudflare settings or deployment were changed.
+
 ## Remaining known gaps
 
-- D1 migration `0001` is applied and bound as `DB`; `0002` is still pending. Request API routes exist, but current patient and manager screens are not connected, and encryption/rate-limit/Access settings are not configured here.
+- D1 migration `0001` is applied and bound as `DB`; `0002` is still pending. Request API routes exist and fail closed until it is applied, but current patient and manager screens are not connected, and encryption/rate-limit/Access settings are not configured here.
 - Public endpoint rate limiting/authentication and live provider configuration need separate work and infrastructure-owner attention; do not claim they exist.
 - Real email, calendar, messaging, and telephony providers are not configured; WhatsApp/SMS/voice require a provider account, verified sender/number, webhook configuration, and private credentials.
 - Broader cross-device/device-level tests and Android installation tests remain undone.
 
 ## Exact next task
 
-Add a schema-readiness guard so routes return a clear `503` (not a generic database error) until migration `0002` is applied, then build and test the public patient request page and manager inbox against the new APIs. Keep messages, approvals, and appointment confirmations honest; connect no external phone/SMS/email provider without credentials. Commit/push each completed stage and update this record before continuing.
+Build and test the public patient request/status interface and a manager inbox connected to the existing APIs, preserving the Arabic/French/English experience and honest consent/contact states. Do not claim external messaging, voice, SMS, or email works without provider configuration. Commit/push each completed stage and update this record before continuing.
