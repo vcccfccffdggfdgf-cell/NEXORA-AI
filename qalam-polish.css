@@ -621,6 +621,50 @@ button:focus-visible{
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
 
+/* Qalam identity: deep navy, warm white and restrained champagne gold. */
+:root{
+ --q-bg:#0b1220;--q-sidebar:#101827;--q-surface:#131e2d;--q-surface-2:#1a283a;
+ --q-border:#2a3748;--q-text:#f2f3f5;--q-muted:#a0a8b4;--q-blue:#dfc47f;
+ --q-blue-bg:#29271f;--qalam-gold:#dfc47f;--qalam-gold-soft:#f1dca5;
+ --qalam-panel:#131e2d;--qalam-panel-raised:#1a283a;--qalam-line:#2a3748;
+}
+html,body,.app,.main,.page{background-color:var(--q-bg)!important;color:var(--q-text)!important}
+body{background:radial-gradient(ellipse at 82% 5%,#d8bd7808 0,transparent 38%),var(--q-bg)!important}
+.sidebar{background:var(--q-sidebar)!important;border-color:#263142!important}
+.topbar{background:#0e1623!important;border-color:#252f3d!important}
+.reference-link:hover,.reference-link.active,.reference-link[aria-current="page"]{background:#d8bd7814!important;border-color:#d8bd7830!important;color:#fff!important}
+.reference-link.active{box-shadow:inset -2px 0 #dfc47f!important}
+.reference-icon,.reference-link .reference-icon,.work-card-icon,.manager-metric-icon,.manager-empty-icon{color:#dfc47f!important}
+.sidebar-chat-button{background:#dfc47f!important;color:#171a20!important}
+.sidebar-chat-button:hover{background:#f0d995!important}
+.icon-btn:hover,.sidebar-search-icon:hover{border-color:#a78d50!important;color:#f1dca5!important}
+.eyebrow,.manager-panel-head>button,.manager-quick-actions button>span,.manager-department-links button>span{color:#dfc47f!important}
+.work-card:hover,.history-entry:hover,.reference-explore-item:hover,.project-reference-card:hover,.reference-file-row:hover{border-color:#a78d50!important}
+.work-card-icon,.manager-metric-icon,.manager-quick-actions button>span,.manager-department-links button>span{background:#29271f!important}
+.work-note b,.work-note strong{color:#f1dca5!important}
+.composer:focus-within{border-color:#dfc47f!important;box-shadow:0 0 0 3px #dfc47f20!important}
+.composer-icon{color:#dfc47f!important}
+.send-button{background:#dfc47f!important;color:#151922!important;border-color:#ead69f!important}
+.send-button:hover{background:#f0d995!important}
+.voice-mode-button{background:#29271f!important;color:#dfc47f!important;border-color:#51472d!important}
+.voice-mode-button svg{stroke:currentColor!important}
+.voice-mode-button.active{background:#dfc47f!important;color:#151922!important;border-color:#ead69f!important}
+.voice-mode-button.active svg{stroke:currentColor!important}
+.qalam-sheet-icon{color:#f1dca5!important}
+.gold-pill,.mail-draft-heading button,.add-item-form button{border-color:#8e7b4c!important;background:#dfc47f!important;color:#171a20!important}
+.gold-pill:hover,.mail-draft-heading button:hover,.add-item-form button:hover{background:#f0d995!important}
+.settings-reference-card a.settings-reference-row{color:inherit;text-decoration:none}
+.settings-reference-card a.settings-reference-row:hover{background:#d8bd7809!important}
+.settings-reference-card a.settings-reference-row:focus-visible{outline-color:#dfc47f!important}
+.message-state{flex:0 0 100%;width:max-content;max-width:100%;margin:0 4px;color:#a8b1bf;font-size:10px;line-height:1.5}
+.message[data-status="complete"] .message-state{color:#c7b77f}
+.message[data-status="failed"] .message-state,.message[data-status="disconnected"] .message-state{color:#e9a19a}
+.message[data-status="stopped"] .message-state{color:#b4bdca}
+.thinking .bubble:after{content:""}
+.customer-conversation-page .client-bubble{background:#d8bd78!important;color:#171a20!important}
+.customer-chat-compose button{background:#dfc47f!important;color:#171a20!important}
+.customer-phone-button,.customer-back-button{background:#232c39!important;color:#e6d39c!important}
+
 
 /* Qalam visual upgrade v59 — interaction surfaces, depth, motion and mobile action sheet. */
 :root{
@@ -763,3 +807,5 @@ body.qalam-sheet-open{overflow:hidden}
  .page.active,.qalam-sheet-action{animation:none!important}
  .qalam-action-sheet,.qalam-sheet-backdrop,button,*{transition-duration:.01ms!important}
 }
+#chatForm .send-button{background:#dfc47f!important;color:#151922!important;border:1px solid #ead69f!important}
+#chatForm .send-button:hover{background:#f0d995!important}

@@ -1,1 +1,21 @@
-{"name":"Qalam — AI Assistant","short_name":"Qalam","start_url":"./","display":"standalone","background_color":"#0d1a33","theme_color":"#0d1a33","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "id": "./",
+  "name": "Qalam — AI Assistant",
+  "short_name": "Qalam",
+  "description": "A private, device-local AI workspace for conversations and everyday work.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 let modelCache = { models: [], expiresAt: 0 };
 
+const MAX_BODY_BYTES = 8 * 1024 * 1024;
+const MAX_CONTEXT_CHARS = 40000;
+
 async function getModels(apiKey) {
   if (Date.now() < modelCache.expiresAt && modelCache.models.length) return modelCache.models;
   const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models", {
@@ -62,14 +65,35 @@ Use Markdown only when it improves readability. Be accurate, honest, and direct.
   }
 }
 
+async function askGeminiWithRetry(apiKey, model, contents, mode, preferences) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await askGemini(apiKey, model, contents, mode, preferences);
+    } catch (error) {
+      const transient = [429, 500, 502, 503, 504].includes(error.status);
+      if (!transient || attempt >= 1) throw error;
+      await new Promise(resolve => setTimeout(resolve, 400));
+    }
+  }
+}
+
 export async function onRequest({ request, env }) {
   try {
+    const origin = request.headers.get("origin");
+    if (origin && origin !== new URL(request.url).origin) {
+      return Response.json({ error: "Cross-origin requests are not allowed." }, { status: 403, headers: { "Cache-Control": "no-store" } });
+    }
     const apiKey = env.GEMINI_API_KEY;
     if (!apiKey) return Response.json({ error: "GEMINI_API_KEY is missing in Cloudflare Pages settings." }, { status: 500 });
     if (request.method === "GET") return Response.json({ models: await getModels(apiKey) });
     if (request.method !== "POST") return Response.json({ error: "Method not allowed." }, { status: 405 });
+    const contentLength = Number(request.headers.get("content-length") || 0);
+    if (contentLength > MAX_BODY_BYTES) return Response.json({ error: "Request is too large." }, { status: 413 });
+    const rawBody = await request.text();
+    if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_BYTES) return Response.json({ error: "Request is too large." }, { status: 413 });
     let body;
-    try { body = await request.json(); } catch { return Response.json({ error: "Invalid request body." }, { status: 400 }); }
+    try { body = JSON.parse(rawBody); } catch { return Response.json({ error: "Invalid request body." }, { status: 400 }); }
+    if (!body || typeof body !== "object" || Array.isArray(body)) return Response.json({ error: "Invalid request body." }, { status: 400 });
     const message = typeof body.message === "string" ? body.message.trim() : "";
     if (!message) return Response.json({ error: "Please enter a message." }, { status: 400 });
     if (message.length > 20000) return Response.json({ error: "Message is too long. Keep it under 20,000 characters." }, { status: 413 });
@@ -78,7 +102,7 @@ export async function onRequest({ request, env }) {
       if (typeof body.image.data !== "string" || !allowedImageTypes.includes(body.image.mimeType)) {
         return Response.json({ error: "Unsupported image format. Use JPEG, PNG, WebP, or GIF." }, { status: 400 });
       }
-      if (body.image.data.length > 7 * 1024 * 1024 || !/^[A-Za-z0-9+/]+={0,2}$/.test(body.image.data)) {
+      if (body.image.data.length > 6990508 || !/^[A-Za-z0-9+/]+={0,2}$/.test(body.image.data)) {
         return Response.json({ error: "Image is too large or invalid. Choose an image under 5 MB." }, { status: 413 });
       }
     }
@@ -86,11 +110,16 @@ export async function onRequest({ request, env }) {
     const preferred = ["models/gemini-3.5-flash-lite", "models/gemini-flash-latest", "models/gemini-3-flash-preview"];
     const model = preferred.find(name => available.includes(name)) || available.find(name => /flash/i.test(name)) || available[0];
     if (!model) throw new Error("No Gemini model supporting generateContent is available.");
-    const history = Array.isArray(body.messages) ? body.messages : [];
-    const contents = history
-      .filter(x => x && (x.role === "user" || x.role === "model") && typeof x.text === "string" && x.text.trim())
-      .slice(-16)
-      .map(x => ({ role: x.role, parts: [{ text: x.text.slice(0, 12000) }] }));
+    const history = Array.isArray(body.messages) ? body.messages.slice(-16) : [];
+    let contextChars = 0;
+    const contents = [];
+    for (const item of history) {
+      if (!item || !["user", "model"].includes(item.role) || typeof item.text !== "string") continue;
+      const text = item.text.trim().slice(0, 12000);
+      if (!text || contextChars + text.length > MAX_CONTEXT_CHARS) continue;
+      contextChars += text.length;
+      contents.push({ role: item.role, parts: [{ text }] });
+    }
     const lastContent = contents[contents.length - 1];
     if (!lastContent || lastContent.role !== "user" || lastContent.parts?.[0]?.text !== message) {
       contents.push({ role: "user", parts: [{ text: message }] });
@@ -99,7 +128,10 @@ export async function onRequest({ request, env }) {
       const last = contents[contents.length - 1];
       if (last.role === "user") last.parts.push({ inlineData: { mimeType: body.image.mimeType, data: body.image.data.slice(0, 7 * 1024 * 1024) } });
     }
-    const answer = await askGemini(apiKey, model, contents, body.mode, {responseStyle:body.responseStyle,customInstructions:body.customInstructions});
+    const mode = ["fast", "balanced", "deep"].includes(body.mode) ? body.mode : "balanced";
+    const responseStyle = ["balanced", "professional", "detailed"].includes(body.responseStyle) ? body.responseStyle : "balanced";
+    const customInstructions = typeof body.customInstructions === "string" ? body.customInstructions.slice(0, 2000) : "";
+    const answer = await askGeminiWithRetry(apiKey, model, contents, mode, { responseStyle, customInstructions });
     return Response.json({ answer, model });
   } catch (error) {
     const status = error.status || (error.message?.includes("too long") ? 504 : 500);

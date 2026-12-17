@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="How Qalam stores and processes information in this preview version.">
+  <title>Privacy & data — Qalam</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="qalam-polish.css">
+  <style>
+    body{min-height:100dvh;overflow:auto;padding:clamp(20px,5vw,64px);background:#0b1220!important;color:#eef3fa}
+    main{box-sizing:border-box;width:min(100%,780px);margin:0 auto;padding:clamp(22px,5vw,48px);border:1px solid #293b56;border-radius:22px;background:#111d31}
+    a{color:#dfc47f}h1{font-size:clamp(27px,5vw,38px);margin:0 0 8px}h2{font-size:18px;margin:28px 0 8px;color:#f3dfaa}
+    p,li{font-size:15px;line-height:1.85;color:#c3cedc}ul{padding-inline-start:24px}.muted{font-size:12px;color:#94a4bc}
+    .brand{display:inline-flex;gap:10px;align-items:center;color:#fff;text-decoration:none;font-weight:700;margin-bottom:28px}.brand img{width:30px;height:30px}
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="./"><img src="mark.svg" alt="">Qalam</a>
+    <h1>Privacy & data</h1>
+    <p class="muted">Preview version · Last updated: December 17, 2026</p>
+    <p>This page describes the current Qalam website implementation. Qalam does not currently provide user accounts, cloud synchronization, or connected email, calendar, phone, or messaging services.</p>
+
+    <h2>Information stored on this device</h2>
+    <p>Conversations, tasks, project names, appointment notes, draft emails, preferences, and selected file metadata are stored in this browser's local storage. Text files selected for chat and custom instructions may also be stored locally until used or cleared. This information is not synchronized across devices. Clearing browser storage or using a different browser can remove or make it unavailable.</p>
+
+    <h2>AI requests</h2>
+    <p>When you send a chat request, Qalam sends the message, the conversation context selected by your settings, custom instructions, and any supported attached image to the Qalam Cloudflare Pages Function. That function sends the request to Google's Gemini API using a server-side API key. The key is not intended to be exposed to the browser. Do not submit passwords, payment details, confidential information, or real patient information. Review <a href="https://ai.google.dev/gemini-api/terms" rel="noreferrer">Google's Gemini API terms</a> for information about provider processing.</p>
+
+    <h2>Files and other services</h2>
+    <p>Text files (TXT, CSV, JSON, and Markdown) can be read by the browser for an AI request. Images can be attached to chat. Other listed file types are currently metadata-only and are not parsed or uploaded as file contents. Email drafts and schedule entries are local notes; Qalam does not send email, create calendar events, make calls, or send messages to external services.</p>
+
+    <h2>Your controls</h2>
+    <p>You can delete conversations from Qalam's conversation-history controls. Other local records can be removed within their respective sections. You can also clear this site's browser storage through your browser settings; doing so removes locally saved information.</p>
+
+    <h2>Changes and contact</h2>
+    <p>This notice reflects the current preview implementation and may change when services are added. No account or support contact channel is configured in this version. For a public release, the publisher should provide a verified contact method and review this notice against actual provider settings, retention, and applicable law.</p>
+    <p><a href="./">Return to Qalam</a></p>
+  </main>
+</body>
+</html>

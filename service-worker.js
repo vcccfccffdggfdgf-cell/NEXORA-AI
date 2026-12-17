@@ -1,5 +1,51 @@
-const CACHE="qalam-reference-v60";
-const ASSETS=["./","./index.html","./styles.css","./reference.css","./business.css","./qalam-polish.css","./qalam-interactions.js","./app.js","./business.js","./icon.svg","./mark.svg","./manifest.webmanifest"];
-self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
-self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
-self.addEventListener("fetch",event=>{if(event.request.method!=="GET")return;const url=new URL(event.request.url);if(url.origin!==self.location.origin)return;event.respondWith(fetch(event.request).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));}return response;}).catch(()=>caches.match(event.request)));});
+const CACHE = "qalam-shell-v61";
+const APP_SHELL = [
+  "./",
+  "./index.html",
+  "./styles.css",
+  "./reference.css",
+  "./business.css",
+  "./qalam-polish.css",
+  "./qalam-interactions.js",
+  "./app.js",
+  "./business.js",
+  "./icon.svg",
+  "./mark.svg",
+  "./manifest.webmanifest",
+  "./privacy.html"
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(key => /^(qalam-shell-|qalam-reference-)/.test(key) && key !== CACHE).map(key => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin || url.pathname.includes("/api/")) return;
+
+  event.respondWith((async () => {
+    try {
+      const response = await fetch(request);
+      if (response.ok && request.destination !== "document" && !url.search) {
+        const cache = await caches.open(CACHE);
+        await cache.put(request, response.clone());
+      }
+      return response;
+    } catch {
+      const cached = await caches.match(request);
+      if (cached) return cached;
+      if (request.mode === "navigate") return (await caches.match("./index.html")) || Response.error();
+      return Response.error();
+    }
+  })());
+});

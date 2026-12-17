@@ -286,9 +286,10 @@ function translateStaticInterface(lang=currentLang,root=document){
  const attrMap=["placeholder","aria-label","title"];
  (root.querySelectorAll?root:document).querySelectorAll("[placeholder],[aria-label],[title]").forEach(el=>{
   attrMap.forEach(attr=>{
-   const value=el.getAttribute(attr);if(!value)return;
-   if(el.dataset["qalamOriginal"+attr]===undefined)el.dataset["qalamOriginal"+attr]=value;
-   const original=el.dataset["qalamOriginal"+attr],entry=interfaceTranslations[original.trim()];
+	 const value=el.getAttribute(attr);if(!value)return;
+	   const storageKey="data-qalam-original-"+attr;
+	   if(el.getAttribute(storageKey)===null)el.setAttribute(storageKey,value);
+	   const original=el.getAttribute(storageKey),entry=interfaceTranslations[original.trim()];
    if(entry)el.setAttribute(attr,lang==="ar"?(entry[2]||original):entry[lang==="fr"?1:0]||original);
   });
  });
@@ -336,18 +337,26 @@ function formatAssistantText(value){
 
 function t(k){return translations[currentLang]?.[k]|| (currentLang==="fr"?frenchWorkTranslations[k]:null) || translations.en[k]||k}
 function readChats(){
- try{
-  const raw=JSON.parse(localStorage.getItem(KEY)||"[]");
-  if(!Array.isArray(raw))return [];
-  return raw.filter(c=>c&&typeof c==="object").map((c,i)=>({
-   id:String(c.id||("restored-"+i)),
-   title:String(c.title||c.name||"محادثة سابقة"),
-   created:Number(c.created)||Number(c.updated)||Date.now(),
-   updated:Number(c.updated)||Number(c.created)||Date.now(),
-   messages:Array.isArray(c.messages)?c.messages.filter(m=>m&&typeof m==="object"&&typeof m.text==="string"&&(m.role==="user"||m.role==="assistant")).map(m=>({role:m.role,text:m.text,mode:m.mode||"balanced"})):[]
-  })).filter(c=>c.messages.length);
- }catch{return []}
- }
+	let raw="";
+	try{
+	  const stored=localStorage.getItem(KEY);
+	  if(!stored)return [];
+	  raw=stored;
+	  const parsed=JSON.parse(stored);
+	  if(!Array.isArray(parsed))throw new Error("Conversation storage is not a list.");
+	  return parsed.filter(c=>c&&typeof c==="object").map((c,i)=>({
+	   id:String(c.id||("restored-"+i)),
+	   title:String(c.title||c.name||"محادثة سابقة"),
+	   created:Number(c.created)||Number(c.updated)||Date.now(),
+	   updated:Number(c.updated)||Number(c.created)||Date.now(),
+	   messages:Array.isArray(c.messages)?c.messages.filter(m=>m&&typeof m==="object"&&typeof m.text==="string"&&(m.role==="user"||m.role==="assistant")).map(m=>({role:m.role,text:m.text,mode:m.mode||"balanced",status:["complete","failed","stopped","disconnected"].includes(m.status)?m.status:undefined})):[],
+	  })).filter(c=>c.messages.length);
+	}catch(error){
+	  try{if(raw&&!localStorage.getItem("qalam_chat_recovery_backup_v1"))localStorage.setItem("qalam_chat_recovery_backup_v1",raw.slice(0,2*1024*1024));}catch{}
+	  console.warn("Qalam could not parse saved conversations; a recovery copy was retained when storage allowed.",error);
+	  return [];
+	}
+}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(chats));}catch{toast(currentLang==="ar"?"مساحة التخزين ممتلئة؛ صدّر محادثاتك قبل متابعة الاستخدام.":currentLang==="fr"?"Le stockage est plein ; exportez vos conversations avant de continuer.":"Storage is full; export your conversations before continuing.");}}
 function activeChat(){return chats.find(c=>c.id===activeId)}
 function cancelActiveRequest(){
@@ -485,14 +494,19 @@ function renderMessages(){
  $("welcome").style.display=items.length?"none":"flex";
 
  items.forEach(m=>{
-  const row=document.createElement("div");
-  row.className="message "+m.role;
+	  const row=document.createElement("div");
+	  row.className="message "+m.role;
+	  if(m.status)row.dataset.status=m.status;
 
   const bubble=document.createElement("div");
   bubble.className="bubble";
-  bubble.innerHTML=m.role==="assistant"?renderRichText(m.text):escapeHTML(m.text).replace(/\n/g,"<br>");
-  row.appendChild(bubble);
-  host.appendChild(row);
+	  bubble.innerHTML=m.role==="assistant"?renderRichText(m.text):escapeHTML(m.text).replace(/\n/g,"<br>");
+	  row.appendChild(bubble);
+	  if(m.role==="assistant"&&m.status){
+	   const labels={complete:{ar:"اكتمل",en:"Completed",fr:"Terminé"},failed:{ar:"تعذّر الرد",en:"Failed",fr:"Échec"},stopped:{ar:"أُوقف",en:"Stopped",fr:"Arrêté"},disconnected:{ar:"غير متصل",en:"Disconnected",fr:"Déconnecté"}};
+	   const state=document.createElement("span");state.className="message-state";state.textContent=labels[m.status]?.[currentLang]||labels[m.status]?.en||"";state.setAttribute("role",m.status==="failed"||m.status==="disconnected"?"alert":"status");row.appendChild(state);
+	  }
+	  host.appendChild(row);
   if(m.role==="assistant"){
    const actions=document.createElement("div");actions.className="message-actions";
    const copy=document.createElement("button");copy.type="button";copy.textContent=currentLang==="ar"?"نسخ النص":currentLang==="fr"?"Copier":"Copy";
@@ -587,8 +601,9 @@ async function sendMessage(text){
  if(includedUploadedText){localStorage.removeItem("qalam_last_uploaded_text");localStorage.removeItem("qalam_last_uploaded_name");}
  $("messageInput").value=""; $("messageInput").style.height="auto";
  renderMessages(); renderRecent();
- const thinking=document.createElement("div");
- thinking.id="thinkingRow"; thinking.className="message assistant thinking";
+	  const thinking=document.createElement("div");
+	  thinking.id="thinkingRow"; thinking.className="message assistant thinking";
+	  thinking.setAttribute("role","status");thinking.setAttribute("aria-live","polite");thinking.setAttribute("aria-label",t("thinking"));
  const bubble=document.createElement("div"); bubble.className="bubble thinking-bubble";
  const dots=document.createElement("span"); dots.className="thinking-dots";
  for(let i=0;i<3;i++){const dot=document.createElement("i");dots.appendChild(dot);}
@@ -607,14 +622,14 @@ async function sendMessage(text){
   if(requestId!==activeRequestId)return;
   if(!response.ok)throw new Error(data.error||"Server error ("+response.status+").");
   if(!data.answer)throw new Error("The AI returned an empty response. Please try again.");
-  chat.messages.push({role:"assistant",text:data.answer}); save(); renderMessages();
+	  chat.messages.push({role:"assistant",text:data.answer,status:"complete"}); save(); renderMessages();
   if(voiceModeActive) speakVoiceAnswer(data.answer);
  }catch(error){
   if(requestId!==activeRequestId)return;
   if(error.name!=="AbortError"){
    const detail=String(error.message||"");
    const prefix=currentLang==="ar"?"تعذّر الحصول على رد من قلم: ":currentLang==="fr"?"Impossible d’obtenir une réponse de Qalam : ":"Qalam could not respond: ";
-   chat.messages.push({role:"assistant",text:prefix+detail});save();renderMessages();
+	   chat.messages.push({role:"assistant",text:prefix+detail,status:navigator.onLine===false?"disconnected":"failed"});save();renderMessages();
   }
  }finally{
   if(requestId===activeRequestId){
@@ -784,10 +799,11 @@ $("exportAll").addEventListener("click",exportChats);
 
 $("clearChats")?.addEventListener("click",()=>{
  if(confirm(t("confirmClear"))){
-  chats=[];
-  activeId=null;
-  save();
-  renderRecent();
+	  chats=[];
+	  activeId=null;
+	  save();
+	  try{localStorage.removeItem("qalam_chat_recovery_backup_v1");}catch{}
+	  renderRecent();
   renderHistory();
   renderMessages();
   toast(t("deleted"));
@@ -828,12 +844,17 @@ $("voiceModeButton")?.addEventListener("click",toggleVoiceMode);
 $("topVoiceButton")?.addEventListener("click",toggleVoiceMode);
  $("sidebarSearch")?.addEventListener("input",renderRecent);
 
-$("stopButton").addEventListener("click",()=>{
- if(voiceModeActive)stopVoiceMode(false);
- if("speechSynthesis" in window)window.speechSynthesis.cancel();
- cancelActiveRequest();
- toast(currentLang==="ar"?"تم إيقاف الرد":currentLang==="fr"?"Réponse arrêtée":"Response stopped");
-});
+	$("stopButton").addEventListener("click",()=>{
+	 if(voiceModeActive)stopVoiceMode(false);
+	 if("speechSynthesis" in window)window.speechSynthesis.cancel();
+	 const chat=activeChat();
+	 if(activeRequestController&&chat&&chat.messages.at(-1)?.role==="user"){
+	  const stoppedText=currentLang==="ar"?"تم إيقاف الرد.":currentLang==="fr"?"La réponse a été arrêtée.":"Response stopped.";
+	  chat.messages.push({role:"assistant",text:stoppedText,status:"stopped"});save();renderMessages();
+	 }
+	 cancelActiveRequest();
+	 toast(currentLang==="ar"?"تم إيقاف الرد":currentLang==="fr"?"Réponse arrêtée":"Response stopped");
+	});
 
 function loadLocalPreferences(){
  try{
@@ -868,12 +889,11 @@ $("cancelProfileEdit")?.addEventListener("click",()=>{
 
 // Patient contact demo: local-only records; never sends an external SMS or places a call.
 (()=>{
- const key="qalam_patient_demo_v1";
- const read=()=>{try{const x=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(x)?x:[];}catch{return [];}};
- let patients=read(),active=null;
- const count=$("patientDemoCount");if(count)count.textContent=String(patients.length);
- const $=id=>document.getElementById(id);
- const save=()=>localStorage.setItem(key,JSON.stringify(patients));
+	 const key="qalam_patient_demo_v1";
+	 const read=()=>{try{const x=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(x)?x:[];}catch{return [];}};
+	 let patients=read(),active=null;
+	 const count=$("patientDemoCount");if(count)count.textContent=String(patients.length);
+	 const save=()=>localStorage.setItem(key,JSON.stringify(patients));
  const render=()=>{
   const host=$("patientDemoList"),transcript=$("patientDemoTranscript");
   if(!host||!transcript)return;
