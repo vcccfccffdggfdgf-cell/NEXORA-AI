@@ -612,8 +612,7 @@ async function sendMessage(text){
  $("chatForm").classList.add("is-generating");$("chatForm").setAttribute("aria-busy","true");
  try{
   const prefs=(()=>{try{return JSON.parse(localStorage.getItem("qalam_preferences")||"{}");}catch{return {};}})();
-  const sourceHistory=prefs.memory===false?chat.messages.slice(-1):chat.messages.slice(-16);
-  const history=sourceHistory.map(item=>({role:item.role==="assistant"?"model":"user",text:item.text}));
+  const history=window.QalamChatHistory.build(chat.messages,prefs.memory!==false);
   const response=await fetch("/api/chat",{
    method:"POST",headers:{"Content-Type":"application/json"},signal:controller.signal,
    body:JSON.stringify({message:full,messages:history,mode:chat.messages[chat.messages.length-1].mode,responseStyle:prefs.responseStyle||"balanced",customInstructions:localStorage.getItem("qalam_custom_instructions")||"",image:imageForRequest})
