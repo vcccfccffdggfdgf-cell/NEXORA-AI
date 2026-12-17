@@ -809,3 +809,44 @@ body.qalam-sheet-open{overflow:hidden}
 }
 #chatForm .send-button{background:#dfc47f!important;color:#151922!important;border:1px solid #ead69f!important}
 #chatForm .send-button:hover{background:#f0d995!important}
+
+
+/* Qalam UI consistency pass — assistant replies, icon surfaces and one-click actions. */
+.message.assistant .bubble{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  color:var(--q-text,#f2f3f5)!important;
+  padding:5px 2px!important;
+}
+.message.assistant .bubble h1,
+.message.assistant .bubble h2,
+.message.assistant .bubble h3{color:#f2f3f5!important}
+.message.assistant .bubble strong{color:#dfc47f!important}
+.message.assistant .bubble code{background:#202b3b!important;color:#f1dca5!important}
+.message-actions{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.message-actions button{
+  background:transparent!important;
+  border:1px solid #344257!important;
+  color:#aebbd0!important;
+  box-shadow:none!important;
+}
+.message-actions button:hover{background:#1b2a3c!important;color:#f2f5fa!important}
+.reference-icon,.reference-link .reference-icon,
+.settings-row-icon,.settings-reference-row .settings-row-icon{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  color:#d8bd78!important;
+}
+.reference-icon svg,.reference-link .reference-icon svg,
+.settings-row-icon svg,.settings-reference-row .settings-row-icon svg{
+  color:#d8bd78!important;
+  stroke:#d8bd78!important;
+  fill:none!important;
+}
+.manager-department-links button>span,
+.manager-quick-actions button>span{
+  color:#d8bd78!important;
+  background:transparent!important;
+}
