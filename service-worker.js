@@ -1,4 +1,4 @@
-const CACHE = "qalam-shell-v62";
+const CACHE = "qalam-shell-v63";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const APP_SHELL = [
   "./reference.css",
   "./business.css",
   "./qalam-polish.css",
+  "./qalam-mobile-fix.css",
   "./qalam-interactions.js",
   "./app.js",
   "./business.js",
