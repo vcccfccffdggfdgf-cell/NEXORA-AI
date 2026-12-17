@@ -34,6 +34,14 @@ Working branch: `main`
 - Implementation commit: `d693700a20c082650d1d8408861e38bbbf96e970`.
 - GitHub push: confirmed on `origin/main`; fetched remote SHA matched the local SHA.
 
+### Stage 3 — patient workflow data foundation
+
+- Added `migrations/0001_patient_workflow.sql` with patient request/conversation/message/appointment/audit tables, constrained states, indexes, foreign keys, and database triggers that reject overlapping confirmed appointments.
+- Added `PATIENT-WORKFLOW-SETUP.md` documenting the intended patient-to-manager review flow and clearly stating that this migration is not applied and that real patient data must not be used yet.
+- Tests: executed the migration against an in-memory SQLite database; validated constraints, appointment overlap rejection, and cancellation/rebooking behavior. `git diff --check` passed.
+- Implementation commit: `54d60194ac2be365a10374b3e619ed9d4d4f45e4`.
+- GitHub push: confirmed on `origin/main`; fetched remote SHA matched the local SHA. No Cloudflare database was accessed.
+
 ## Remaining known gaps
 
 - No real staff authentication, backend authorization, D1-backed records, manager inbox, or server-persisted conversation history was found in the repository during the initial scan.
@@ -43,4 +51,4 @@ Working branch: `main`
 
 ## Exact next task
 
-Audit the repository's client-side manager/patient data screens for unsafe real-data use and misleading claims, then improve the data-handling warning and empty-state behavior without adding fake records. Add a regression test if practical, run all checks, commit and push, and update this progress record before starting another stage.
+Implement the server-side security foundation required by the new schema: AES-256-GCM field encryption, strict Cloudflare Access JWT verification plus manager email authorization, and no-store response helpers. Add focused tests using synthetic data, run syntax/tests, commit and push that stage, and update this progress record before adding public request or manager UI routes.
