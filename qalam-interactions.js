@@ -37,3 +37,16 @@ document.addEventListener("click",event=>{
  else if(action==="chat")$("newChat")?.click();
 },true);
 })();
+
+/* Reliable delegated navigation for the sidebar, including the Overview entry. */
+document.addEventListener("click",event=>{
+ const link=event.target.closest(".reference-link[data-page]");
+ if(!link)return;
+ event.preventDefault();
+ event.stopImmediatePropagation();
+ const page=link.dataset.page;
+ if(typeof window.setPage==="function")window.setPage(page);
+ else document.getElementById(page+"Page")?.classList.add("active");
+ document.getElementById("sidebar")?.classList.remove("open");
+ document.getElementById("overlay")?.classList.remove("show");
+},true);
