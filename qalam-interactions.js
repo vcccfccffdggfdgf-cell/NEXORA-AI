@@ -22,4 +22,18 @@ sheet?.querySelectorAll("[data-attach-action]").forEach(button=>button.addEventL
  }
 }));
 file?.addEventListener("change",()=>{file.removeAttribute("capture");file.accept="image/*,.txt,.csv,.json,.md,.pdf,.doc,.docx,.xls,.xlsx";});
+
+/* Keep dashboard shortcuts responsive even if another page script fails to bind. */
+document.addEventListener("click",event=>{
+ const button=event.target.closest("[data-dashboard-action]");
+ if(!button)return;
+ event.preventDefault();
+ event.stopImmediatePropagation();
+ const action=button.dataset.dashboardAction;
+ const go=page=>window.setPage?.(page);
+ if(action==="task"){go("tasks");setTimeout(()=>$("newTaskInput")?.focus(),120);}
+ else if(action==="schedule"){go("schedule");setTimeout(()=>$("scheduleTitle")?.focus(),120);}
+ else if(action==="file"){go("files");setTimeout(()=>$("knowledgeFile")?.click(),120);}
+ else if(action==="chat")$("newChat")?.click();
+},true);
 })();
