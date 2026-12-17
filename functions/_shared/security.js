@@ -4,6 +4,7 @@ const ACCESS_CLOCK_SKEW_SECONDS = 60;
 const ACCESS_TIMEOUT_MS = 5000;
 let cachedAccessKeys = { domain: "", keys: [], expiresAt: 0 };
 let cachedEncryptionKey = { encoded: "", key: null };
+let cachedRateLimitKey = { encoded: "", key: null };
 
 export class HttpError extends Error {
   constructor(status, message) {
@@ -160,4 +161,30 @@ export async function requireManager(request, env) {
 export function errorResponse(error) {
   if (error instanceof HttpError) return jsonResponse({ error: error.message }, error.status);
   return jsonResponse({ error: "The request could not be completed." }, 500);
+}
+
+export async function enforcePatientRateLimit(request, env) {
+  if (!env?.PATIENT_REQUEST_LIMITER || typeof env.PATIENT_REQUEST_LIMITER.limit !== "function") {
+    throw new HttpError(503, "Patient request protection is not configured.");
+  }
+  const ip = request.headers.get("cf-connecting-ip");
+  if (!ip || ip.length > 64) throw new HttpError(503, "Patient request protection is not available.");
+  const encoded = env.PATIENT_RATE_LIMIT_KEY;
+  if (typeof encoded !== "string" || !/^[A-Za-z0-9+/]{43}=$/.test(encoded)) {
+    throw new HttpError(503, "Patient request protection is not configured.");
+  }
+  try {
+    if (cachedRateLimitKey.encoded !== encoded || !cachedRateLimitKey.key) {
+      const raw = Uint8Array.from(atob(encoded), character => character.charCodeAt(0));
+      if (raw.byteLength !== 32) throw new Error("Invalid rate-limit key size.");
+      const key = await crypto.subtle.importKey("raw", raw, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+      cachedRateLimitKey = { encoded, key };
+    }
+    const digest = await crypto.subtle.sign("HMAC", cachedRateLimitKey.key, textEncoder.encode(`qalam-public-request-v1:${ip}`));
+    const result = await env.PATIENT_REQUEST_LIMITER.limit({ key: encodeBase64Url(new Uint8Array(digest)) });
+    if (!result || result.success !== true) throw new HttpError(429, "Too many requests. Please wait and try again.");
+  } catch (error) {
+    if (error instanceof HttpError) throw error;
+    throw new HttpError(503, "Patient request protection is temporarily unavailable.");
+  }
 }
